@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Demo Web App Kustom — Portal Internal</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  .app { display: grid; grid-template-columns: 210px 1fr; min-height: 560px; }
+  .app aside { background: #111827; color: #cbd5e1; padding: 16px 12px; }
+  .app aside b { color: #fff; display: block; margin: 0 6px 14px; }
+  .app aside button { display: block; width: 100%; text-align: left; background: none; border: 0; color: inherit; padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: .9rem; }
+  .app aside button.on { background: rgba(255,255,255,.1); color: #fff; font-weight: 700; }
+  .app aside .me { font-size: .78rem; margin: 18px 6px 0; color: #94a3b8; }
+  .app .main { padding: 18px 20px; background: #f8fafc; }
+  .app h3 { margin: 0 0 12px; }
+  .roles { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 8px 0 12px; }
+  .slot { border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: 8px; text-align: center; cursor: pointer; font-weight: 700; font-size: .88rem; }
+  .slot.on { border-color: var(--brand); background: rgba(99,102,241,.08); }
+  .slot:disabled { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
+  .f label { display: block; font-size: .8rem; font-weight: 700; margin: 10px 0 4px; }
+  .f input, .f select { width: 100%; max-width: 380px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  table.t { width: 100%; border-collapse: collapse; font-size: .86rem; background: #fff; }
+  table.t th, table.t td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  table.t th { font-size: .74rem; text-transform: uppercase; color: var(--muted); letter-spacing: .05em; }
+  .perm td:not(:first-child), .perm th:not(:first-child) { text-align: center; }
+  @media (max-width: 800px) { .app { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-root="../" data-title="Web App Kustom (Growth)" data-codes="W-04" data-desc="Contoh aplikasi web booking servis untuk “Bengkel Maju Jaya (contoh)”. Satu sistem, tiga peran dengan hak akses berbeda. Booking dari pelanggan langsung muncul di layar staf & admin.">
+<header id="kit-top"></header>
+<main class="dwrap">
+  <div id="kit-head"></div>
+  <div class="roles" style="margin-bottom:12px"><b style="margin-right:6px">Masuk sebagai:</b>
+    <button class="btn btn--sm" data-role="pelanggan">👤 Pelanggan</button>
+    <button class="btn btn--sm btn--ghost" data-role="staf">🔧 Staf / Mekanik</button>
+    <button class="btn btn--sm btn--ghost" data-role="admin">🛡️ Admin / Pemilik</button>
+  </div>
+  <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><div class="browser__url" id="url">app.majujaya-contoh.id</div></div>
+    <div class="app"><aside id="side"></aside><div class="main" id="main"></div></div></div>
+</main>
+<script src="../assets/data.enc.js"></script>
+<script src="../assets/auth.js"></script>
+<script src="../assets/demo-kit.js"></script>
+<script>
+(function () {
+  if (!window.Kit) return;
+  var $ = Kit.$, esc = Kit.esc, rp = Kit.rp;
+  var role = "pelanggan", menu = null, sel = null;
+  var SVC = [["Servis Rutin", 85000], ["Ganti Oli", 65000], ["Tune Up", 150000], ["Servis CVT", 120000]];
+  var MECH = ["Andi", "Rudi", "Joko"];
+  var SLOTS = ["08:00", "09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00"];
+  var B = [
+    { id: 201, nama: "Dewi (contoh)", plat: "D 1234 AB", svc: 0, jam: "08:00", mek: "Andi", st: "Selesai" },
+    { id: 202, nama: "Fajar (contoh)", plat: "D 5678 CD", svc: 2, jam: "09:00", mek: "Rudi", st: "Dikerjakan" },
+    { id: 203, nama: "Lina (contoh)", plat: "D 9012 EF", svc: 1, jam: "11:00", mek: "Andi", st: "Menunggu" }
+  ];
+  var LOG = ["08:02 · Andi mengubah #201 → Dikerjakan", "08:47 · Andi mengubah #201 → Selesai", "09:05 · Rudi mengubah #202 → Dikerjakan"];
+  var MENUS = { pelanggan: [["book", "📅 Booking Servis"], ["mine", "🧾 Riwayat Saya"]], staf: [["jobs", "🔧 Pekerjaan Saya"], ["all", "📋 Antrian Hari Ini"]], admin: [["dash", "📊 Dashboard"], ["all", "📋 Semua Booking"], ["users", "🔐 Pengguna & Hak Akses"], ["log", "🕘 Log Aktivitas"]] };
+  var WHO = { pelanggan: "Rina (contoh pelanggan)", staf: "Andi (mekanik)", admin: "Pak Hendra (pemilik)" };
+  var myName = "Rina (contoh)";
+  var now = function () { var d = new Date(); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); };
+  var pill = function (s) { return '<span class="pill pill--' + (s === "Selesai" ? "ok" : s === "Dikerjakan" ? "info" : "warn") + '">' + s + "</span>"; };
+
+  function table(rows, actions) {
+    return '<table class="t"><tr><th>#</th><th>Pelanggan</th><th>Plat</th><th>Layanan</th><th>Jam</th><th>Mekanik</th><th>Status</th>' + (actions ? "<th>Aksi</th>" : "") + "</tr>" +
+      rows.map(function (b) { return "<tr><td>" + b.id + "</td><td>" + esc(b.nama) + "</td><td>" + esc(b.plat) + "</td><td>" + SVC[b.svc][0] + "</td><td>" + b.jam + "</td><td>" + (b.mek || "–") + "</td><td>" + pill(b.st) + "</td>" + (actions ? "<td>" + actions(b) + "</td>" : "") + "</tr>"; }).join("") + "</table>";
+  }
+  function render() {
+    var M = MENUS[role]; if (!menu || !M.some(function (m) { return m[0] === menu; })) menu = M[0][0];
+    $("#side").innerHTML = "<b>🏍️ Maju Jaya</b>" + M.map(function (m) { return '<button data-m="' + m[0] + '" class="' + (menu === m[0] ? "on" : "") + '">' + m[1] + "</button>"; }).join("") + '<div class="me">Login: ' + WHO[role] + "</div>";
+    $("#url").textContent = "app.majujaya-contoh.id/" + role + "/" + menu;
+    var h = "";
+    if (menu === "book") {
+      var taken = B.map(function (b) { return b.jam; });
+      h = '<h3>Booking servis hari ini</h3><div class="f"><label>Pilih jam</label></div><div class="slots">' + SLOTS.map(function (s) { return '<button class="slot' + (sel === s ? " on" : "") + '" data-slot="' + s + '"' + (taken.indexOf(s) >= 0 ? " disabled" : "") + ">" + s + "</button>"; }).join("") +
+        '</div><div class="f"><label>Layanan</label><select id="svc">' + SVC.map(function (s, i) { return '<option value="' + i + '">' + s[0] + " — " + rp(s[1]) + "</option>"; }).join("") +
+        '</select><label>Nomor plat</label><input id="plat" value="D 4321 XY"></div><button class="btn" id="doBook" style="margin-top:14px">Konfirmasi booking</button>';
+    } else if (menu === "mine") {
+      var mine = B.filter(function (b) { return b.nama === myName; });
+      h = "<h3>Riwayat booking saya</h3>" + (mine.length ? table(mine) : '<p class="notice">Belum ada booking. Coba buat di menu Booking Servis.</p>');
+    } else if (menu === "jobs") {
+      h = "<h3>Pekerjaan untuk Andi</h3>" + table(B.filter(function (b) { return b.mek === "Andi"; }), function (b) { return b.st === "Menunggu" ? '<button class="btn btn--sm" data-st="' + b.id + '|Dikerjakan">Mulai</button>' : b.st === "Dikerjakan" ? '<button class="btn btn--sm" data-st="' + b.id + '|Selesai">Selesai</button>' : "✔"; });
+    } else if (menu === "all") {
+      h = "<h3>Antrian hari ini</h3>" + table(B, role === "admin" ? function (b) { return '<select data-mek="' + b.id + '">' + ["–"].concat(MECH).map(function (m) { return "<option" + (b.mek === m ? " selected" : "") + ">" + m + "</option>"; }).join("") + "</select>"; } : null) +
+        (role === "staf" ? '<p class="notice" style="margin-top:10px">🔒 Staf hanya bisa melihat antrian. Menugaskan mekanik hanya bisa dilakukan Admin.</p>' : "");
+    } else if (menu === "dash") {
+      var done = B.filter(function (b) { return b.st === "Selesai"; });
+      var omzet = done.reduce(function (a, b) { return a + SVC[b.svc][1]; }, 0);
+      h = '<h3>Dashboard pemilik</h3><div class="grid-cards"><div class="mini"><small>Booking hari ini</small><b>' + B.length + '</b></div><div class="mini"><small>Selesai</small><b>' + done.length + '</b></div><div class="mini"><small>Pendapatan hari ini</small><b class="num">' + rp(omzet) + '</b></div><div class="mini"><small>Slot tersisa</small><b>' + (SLOTS.length - B.length) + "/" + SLOTS.length + '</b></div></div>' +
+        '<div class="card" style="margin-top:14px"><h2>Booking 14 hari terakhir <small>— arahkan kursor ke grafik</small></h2><div id="ch"></div></div>';
+    } else if (menu === "users") {
+      var perm = [["Buat booking", 1, 0, 1], ["Lihat semua antrian", 0, 1, 1], ["Ubah status pekerjaan", 0, 1, 1], ["Tugaskan mekanik", 0, 0, 1], ["Lihat pendapatan", 0, 0, 1], ["Kelola pengguna", 0, 0, 1]];
+      h = '<h3>Pengguna & hak akses</h3><table class="t perm"><tr><th>Fitur</th><th>Pelanggan</th><th>Staf</th><th>Admin</th></tr>' + perm.map(function (p) { return "<tr><td>" + p[0] + "</td>" + p.slice(1).map(function (v) { return "<td>" + (v ? "✅" : "—") + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>" +
+        '<p class="notice" style="margin-top:10px">Hak akses dirancang sesuai alur bisnis klien (role-based access control). Coba ganti peran di atas untuk melihat menu yang berbeda.</p>';
+    } else if (menu === "log") {
+      h = "<h3>Log aktivitas</h3><div class=\"console\">" + LOG.slice().reverse().map(esc).join("\n") + "</div>";
+    }
+    $("#main").innerHTML = h;
+    if (menu === "dash") {
+      var pts = [], d = new Date();
+      var base = [9, 11, 8, 12, 14, 10, 6, 9, 13, 12, 15, 11, 7];
+      for (var i = 13; i >= 0; i--) { var x = new Date(d - i * 864e5); pts.push({ x: x.getDate() + "/" + (x.getMonth() + 1), y: i ? base[13 - i] : B.length }); }
+      Kit.lineChart($("#ch"), pts, { min: 0, label: "Jumlah booking per hari", fmtTip: function (v) { return v + " booking"; } });
+    }
+  }
+  document.querySelector(".roles").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-role]"); if (!b) return; role = b.dataset.role; menu = null;
+    Kit.$$("[data-role]").forEach(function (x) { x.classList.toggle("btn--ghost", x !== b); }); render();
+  });
+  $("#side").addEventListener("click", function (e) { var b = e.target.closest("[data-m]"); if (b) { menu = b.dataset.m; render(); } });
+  $("#main").addEventListener("click", function (e) {
+    var s = e.target.closest("[data-slot]"); if (s) { sel = s.dataset.slot; render(); return; }
+    if (e.target.id === "doBook") {
+      if (!sel) { Kit.toast("Pilih jam terlebih dahulu."); return; }
+      var nb = { id: 200 + B.length + 1, nama: myName, plat: $("#plat").value || "-", svc: +$("#svc").value, jam: sel, mek: "Andi", st: "Menunggu" };
+      B.push(nb); LOG.push(now() + " · " + myName + " membuat booking #" + nb.id + " jam " + sel); sel = null;
+      Kit.toast("✅ Booking #" + nb.id + " dikonfirmasi. Notifikasi WhatsApp terkirim (simulasi)."); menu = "mine"; render();
+    }
+    var st = e.target.closest("[data-st]");
+    if (st) { var p = st.dataset.st.split("|"), b = B.filter(function (x) { return x.id === +p[0]; })[0]; b.st = p[1]; LOG.push(now() + " · Andi mengubah #" + b.id + " → " + p[1]); Kit.toast("Status #" + b.id + " → " + p[1] + (p[1] === "Selesai" ? ". Pelanggan diberi tahu motor siap diambil." : "")); render(); }
+  });
+  $("#main").addEventListener("change", function (e) {
+    var m = e.target.closest("[data-mek]"); if (!m) return;
+    var b = B.filter(function (x) { return x.id === +m.dataset.mek; })[0]; b.mek = m.value === "–" ? null : m.value;
+    LOG.push(now() + " · Admin menugaskan #" + b.id + " ke " + m.value); Kit.toast("#" + b.id + " ditugaskan ke " + m.value);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

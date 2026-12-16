@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Demo UI/UX Design — Portal Internal</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  .cmp { position: relative; height: 440px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; user-select: none; }
+  .cmp .layer { position: absolute; inset: 0; padding: 22px; }
+  .cmp .final { clip-path: inset(0 0 0 var(--x, 50%)); }
+  .cmp .handle { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 3px; background: var(--brand); pointer-events: none; }
+  .cmp .handle::after { content: "⇆"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); background: var(--brand); color: #fff; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; }
+  .wf * { color: #94a3b8 !important; }
+  .wf .blk { background: #e2e8f0; border: 2px dashed #cbd5e1; border-radius: 6px; }
+  .tag { position: absolute; top: 10px; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: #0f172a; color: #fff; z-index: 3; }
+  .lay-nav { display: flex; gap: 14px; align-items: center; margin-bottom: 26px; font-size: .85rem; }
+  .lay-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; }
+  .lay-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 26px; }
+  .final .card2 { border-radius: 12px; padding: 14px; background: #fff7ed; font-size: .82rem; }
+  .proto { width: 300px; height: 560px; border-radius: 34px; background: #0b1020; padding: 10px; margin: 0 auto; }
+  .proto .scr { background: #fff; border-radius: 26px; height: 100%; overflow: hidden; display: flex; flex-direction: column; }
+  .hot { outline: 2px dashed transparent; cursor: pointer; transition: outline-color .2s; }
+  .show-hot .hot { outline-color: #f59e0b; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  .sw div { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); font-size: .78rem; }
+  .sw i { display: block; height: 64px; }
+  .sw span { display: block; padding: 6px 8px; }
+  .pin { position: absolute; width: 26px; height: 26px; border-radius: 50% 50% 50% 0; background: #ef4444; color: #fff; font-weight: 800; font-size: .75rem; display: grid; place-items: center; transform: translate(-50%, -100%) rotate(-45deg); z-index: 4; }
+  .pin span { transform: rotate(45deg); }
+</style>
+</head>
+<body data-root="../" data-title="UI/UX Design" data-codes="U-01, U-02" data-desc="Proses desain yang dilihat klien: wireframe → desain final, prototipe yang bisa diklik sebelum coding, design system, dan putaran revisi dengan komentar langsung di desain.">
+<header id="kit-top"></header>
+<main class="dwrap">
+  <div id="kit-head"></div>
+  <div class="dtabs" role="tablist">
+    <button data-tab="wireframe">Wireframe → Final <small>U-01</small></button>
+    <button data-tab="prototipe">Prototipe klik <small>U-02</small></button>
+    <button data-tab="system">Design system <small>U-02</small></button>
+    <button data-tab="revisi">Revisi & komentar</button>
+  </div>
+
+  <section data-panel="wireframe">
+    <p class="notice" style="margin-top:0">Geser untuk membandingkan wireframe (struktur) dengan desain final klien fiktif “Kopi Senja (contoh)”.</p>
+    <div class="cmp" id="cmp">
+      <span class="tag" style="left:10px">Wireframe</span><span class="tag" style="right:10px;background:var(--brand)">Desain final</span>
+      <div class="layer wf" id="wfLayer"></div>
+      <div class="layer final" id="finLayer"></div>
+      <div class="handle"></div>
+    </div>
+    <input type="range" id="cmpR" min="0" max="100" value="50" style="width:100%;margin-top:10px;accent-color:var(--brand)" aria-label="Geser perbandingan">
+  </section>
+
+  <section data-panel="prototipe">
+    <div class="split">
+      <div><div class="proto"><div class="scr" id="proto"></div></div></div>
+      <aside class="side-note"><h3>Prototipe interaktif</h3><p style="margin:0 0 8px">Klien bisa mencoba alur aplikasi di HP sendiri <b>sebelum</b> satu baris kode ditulis — perubahan di tahap ini jauh lebih murah.</p>
+        <label style="font-size:.88rem"><input type="checkbox" id="hot"> Tampilkan area yang bisa diklik</label>
+        <p class="notice" style="font-size:.82rem" id="protoStep"></p></aside>
+    </div>
+  </section>
+
+  <section data-panel="system">
+    <div class="card"><h2>Warna</h2><div class="sw" id="sw"></div></div>
+    <div class="split--even split" style="margin-top:14px">
+      <div class="card"><h2>Tipografi</h2><div id="type"></div></div>
+      <div class="card"><h2>Komponen</h2>
+        <div class="row-btns" style="margin-bottom:12px"><button class="btn" style="background:#b45309">Tombol utama</button><button class="btn btn--ghost">Sekunder</button><button class="btn" disabled style="background:#b45309">Nonaktif</button></div>
+        <div class="f" style="max-width:320px"><label>Input</label><input placeholder="Cari menu…"></div>
+        <div class="row-btns" style="margin-top:12px"><span class="pill pill--ok">Tersedia</span><span class="pill pill--warn">Hampir habis</span><span class="pill pill--bad">Habis</span></div>
+        <p class="notice" style="font-size:.82rem;margin-top:12px">Diserahkan ke developer sebagai file desain + token, sehingga tampilan konsisten di semua halaman.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-panel="revisi">
+    <div class="split">
+      <div class="cmp" id="revBox" style="cursor:crosshair"><div class="layer final" style="clip-path:none" id="revLayer"></div></div>
+      <aside class="side-note"><h3>Komentar klien <span class="pill pill--info" id="revRound">Revisi 1 dari 2</span></h3>
+        <p class="notice" style="font-size:.85rem;margin:0 0 8px">Klik di mana saja pada desain untuk menaruh komentar.</p>
+        <ol id="pins" style="padding-left:18px;font-size:.88rem"></ol>
+        <button class="btn btn--sm" id="sendRev">Kirim revisi ke desainer</button></aside>
+    </div>
+  </section>
+</main>
+<script src="../assets/data.enc.js"></script>
+<script src="../assets/auth.js"></script>
+<script src="../assets/demo-kit.js"></script>
+<script>
+(function () {
+  if (!window.Kit) return;
+  var $ = Kit.$, esc = Kit.esc;
+  function page(wf) {
+    var B = function (w, h, txt) { return wf ? '<div class="blk" style="width:' + w + ";height:" + h + 'px"></div>' : txt; };
+    return '<div class="lay-nav">' + (wf ? '<div class="blk" style="width:90px;height:22px"></div><span style="margin-left:auto">Menu · Menu · Menu</span>' : '<b style="color:#b45309;font-size:1.1rem">☕ Kopi Senja</b><span style="margin-left:auto">Menu</span><span>Lokasi</span><span>Pesan</span>') + "</div>" +
+      '<div class="lay-hero"><div>' + (wf ? '<div class="blk" style="height:30px;width:90%;margin-bottom:8px"></div><div class="blk" style="height:30px;width:70%;margin-bottom:14px"></div><div class="blk" style="height:12px;width:80%;margin-bottom:6px"></div><div class="blk" style="height:12px;width:60%;margin-bottom:16px"></div><div class="blk" style="height:38px;width:140px"></div>'
+        : '<h2 style="font-size:2rem;margin:0 0 10px;color:#1c1917;line-height:1.1">Kopi lokal, diseduh pelan untuk sore Anda</h2><p style="color:#57534e;margin:0 0 16px">Biji pilihan dari petani Nusantara. Pesan online, ambil tanpa antre.</p><button class="btn" style="background:#b45309">Pesan sekarang</button>') +
+      "</div>" + (wf ? '<div class="blk" style="height:200px"></div>' : '<div style="height:200px;border-radius:18px;background:linear-gradient(135deg,#fbbf24,#b45309);display:grid;place-items:center;font-size:5rem">☕</div>') + "</div>" +
+      '<div class="lay-cards">' + ["Es Kopi Susu", "Kopi Tubruk", "Teh Rempah"].map(function (n) { return wf ? '<div class="blk" style="height:70px"></div>' : '<div class="card2"><b>' + n + "</b><br>Mulai Rp 18.000</div>"; }).join("") + "</div>";
+  }
+  $("#wfLayer").innerHTML = page(true); $("#finLayer").innerHTML = page(false); $("#revLayer").innerHTML = page(false);
+  function setX(v) { $("#cmp").style.setProperty("--x", v + "%"); }
+  $("#cmpR").addEventListener("input", function () { setX(this.value); });
+  $("#cmp").addEventListener("mousemove", function (e) { if (e.buttons !== 1) return; var r = this.getBoundingClientRect(), v = Math.round((e.clientX - r.left) / r.width * 100); $("#cmpR").value = v; setX(v); });
+
+  // Prototype
+  var P = { s: "home", item: null, qty: 1 };
+  var MENU = [["Es Kopi Susu", 22000, "🧋"], ["Kopi Tubruk", 18000, "☕"], ["Teh Rempah", 20000, "🍵"], ["Roti Bakar", 25000, "🍞"]];
+  function proto() {
+    var h = "";
+    if (P.s === "home") h = '<div style="padding:18px 16px 8px"><small class="notice">Selamat sore 👋</small><h3 style="margin:2px 0 10px">Mau ngopi apa?</h3></div><div style="padding:0 16px;flex:1;overflow:auto">' + MENU.map(function (m, i) { return '<div class="hot" data-it="' + i + '" style="display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#fff7ed;margin-bottom:8px"><span style="font-size:1.6rem">' + m[2] + "</span><b style=\"flex:1;font-size:.9rem\">" + m[0] + '</b><small>' + Kit.rp(m[1]) + "</small></div>"; }).join("") + "</div>";
+    if (P.s === "detail") { var m = MENU[P.item]; h = '<div style="padding:14px 16px"><span class="hot" data-s="home">← Kembali</span></div><div style="text-align:center;font-size:5rem">' + m[2] + '</div><div style="padding:0 16px;flex:1"><h3 style="margin:8px 0 2px">' + m[0] + '</h3><p class="notice" style="margin:0 0 14px">' + Kit.rp(m[1]) + '</p><div style="display:flex;gap:14px;align-items:center;justify-content:center"><button class="btn btn--ghost btn--sm hot" data-q="-1">−</button><b>' + P.qty + '</b><button class="btn btn--ghost btn--sm hot" data-q="1">+</button></div></div><div style="padding:16px"><button class="btn hot" data-s="ok" style="width:100%;background:#b45309">Pesan · ' + Kit.rp(m[1] * P.qty) + "</button></div>"; }
+    if (P.s === "ok") h = '<div style="flex:1;display:grid;place-items:center;text-align:center;padding:20px"><div><div style="font-size:4rem">✅</div><h3>Pesanan diterima!</h3><p class="notice">Ambil di kasir dalam ±10 menit.<br>Nomor antrean <b>A-27</b></p><button class="btn btn--ghost hot" data-s="home">Kembali ke menu</button></div></div>';
+    $("#proto").innerHTML = h;
+    $("#protoStep").textContent = "Layar: " + { home: "1/3 Daftar menu", detail: "2/3 Detail & jumlah", ok: "3/3 Konfirmasi" }[P.s];
+  }
+  $("#proto").addEventListener("click", function (e) {
+    var it = e.target.closest("[data-it]"), s = e.target.closest("[data-s]"), q = e.target.closest("[data-q]");
+    if (it) { P.item = +it.dataset.it; P.qty = 1; P.s = "detail"; }
+    else if (s) P.s = s.dataset.s; else if (q) P.qty = Math.max(1, P.qty + +q.dataset.q); else { $(".proto").classList.add("show-hot"); setTimeout(function () { if (!$("#hot").checked) $(".proto").classList.remove("show-hot"); }, 700); return; }
+    proto();
+  });
+  $("#hot").addEventListener("change", function () { $(".proto").classList.toggle("show-hot", this.checked); });
+  proto();
+
+  // Design system
+  $("#sw").innerHTML = [["Primary", "#b45309"], ["Primary soft", "#fff7ed"], ["Teks", "#1c1917"], ["Teks redup", "#57534e"], ["Sukses", "#15803d"], ["Peringatan", "#a16207"], ["Bahaya", "#b91c1c"], ["Latar", "#fafaf9"]].map(function (c) { return '<div><i style="background:' + c[1] + '"></i><span><b>' + c[0] + "</b><br>" + c[1] + "</span></div>"; }).join("");
+  $("#type").innerHTML = [["Judul H1", "2rem", 800], ["Judul H2", "1.4rem", 700], ["Isi teks", "1rem", 400], ["Keterangan", ".8rem", 500]].map(function (t) { return '<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--line);padding:8px 0"><span style="font-size:' + t[1] + ";font-weight:" + t[2] + '">' + t[0] + '</span><small class="notice">' + t[1] + " / " + t[2] + "</small></div>"; }).join("");
+
+  // Revisions
+  var pins = [], round = 1, MAXR = 2;
+  var SAMPLE = ["Logo dibuat lebih besar", "Warna tombol lebih terang", "Tambahkan foto barista", "Ganti kalimat judul", "Harga ditampilkan lebih jelas"];
+  $("#revBox").addEventListener("click", function (e) {
+    if (e.target.closest(".pin")) return;
+    var r = this.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    var note = SAMPLE[pins.length % SAMPLE.length];
+    pins.push({ x: x, y: y, t: note });
+    var p = document.createElement("div"); p.className = "pin"; p.style.left = x + "px"; p.style.top = y + "px"; p.innerHTML = "<span>" + pins.length + "</span>"; this.appendChild(p);
+    $("#pins").innerHTML = pins.map(function (p) { return '<li><input value="' + esc(p.t) + '" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:4px 6px"></li>'; }).join("");
+  });
+  $("#sendRev").addEventListener("click", function () {
+    if (!pins.length) { Kit.toast("Taruh minimal 1 komentar di desain."); return; }
+    Kit.toast("📨 " + pins.length + " komentar dikirim. Desainer merevisi (contoh: 1–2 hari kerja).");
+    pins = []; Kit.$$("#revBox .pin").forEach(function (p) { p.remove(); }); $("#pins").innerHTML = "";
+    round++;
+    $("#revRound").textContent = round <= MAXR ? "Revisi " + round + " dari " + MAXR : "Kuota revisi habis";
+    $("#revRound").className = "pill " + (round <= MAXR ? "pill--info" : "pill--warn");
+    if (round > MAXR) { $("#sendRev").textContent = "Revisi tambahan (add-on A-03)"; }
+  });
+
+  var mode = Kit.param("mode") === "app" ? "prototipe" : "wireframe";
+  Kit.tabs(null, mode);
+})();
+</script>
+</body>
+</html>

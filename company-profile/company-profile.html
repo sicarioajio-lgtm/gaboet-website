@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Company Profile — Kode Nusa Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root {
+    --brand: #6366f1; --brand-2: #06b6d4; --brand-3: #a855f7;
+    --ink: #0f172a; --ink-2: #334155; --muted: #64748b; --line: #e5e7ef; --bg-alt: #f6f7fb;
+    --dark: #0b1020; --dark-2: #121933;
+    --grad: linear-gradient(120deg, #6366f1 0%, #a855f7 50%, #06b6d4 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif; color: var(--ink); background: #888; line-height: 1.55; font-size: 10.5pt; }
+  ul, ol { list-style: none; }
+  h1, h2, h3 { letter-spacing: -.02em; line-height: 1.15; }
+
+  .page {
+    width: 297mm; height: 210mm; position: relative; overflow: hidden; background: #fff;
+    page-break-after: always; break-after: page; padding: 16mm 18mm 14mm;
+    display: flex; flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media screen { .page { margin: 10mm auto; box-shadow: 0 10px 30px rgba(0,0,0,.3); } }
+
+  .dark { background: var(--dark); color: #fff; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; }
+  .grid-lines { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 14mm 14mm; }
+
+  /* Running header / footer */
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9mm; position: relative; z-index: 2; }
+  .logo { display: inline-flex; align-items: center; gap: 3mm; font-weight: 700; font-size: 12pt; }
+  .logo__mark { width: 9mm; height: 9mm; border-radius: 2.6mm; display: grid; place-items: center; background: var(--grad); color: #fff; font-size: 8pt; font-weight: 800; letter-spacing: -.05em; }
+  .logo b { color: #8b5cf6; font-weight: 700; }
+  .dark .logo b { color: #a5b4fc; }
+  .page > .eyebrow { align-self: flex-start; }
+  .pageno { font-size: 8.5pt; color: var(--muted); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .dark .pageno { color: rgba(255,255,255,.55); }
+  .foot { margin-top: auto; padding-top: 5mm; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); position: relative; z-index: 2; }
+  .dark .foot { border-color: rgba(255,255,255,.12); color: rgba(255,255,255,.55); }
+
+  .eyebrow { display: inline-block; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--brand); background: rgba(99,102,241,.1); padding: 1.4mm 3.6mm; border-radius: 99px; margin-bottom: 4mm; }
+  .dark .eyebrow { color: #c7d2fe; background: rgba(255,255,255,.1); }
+  .title { font-size: 25pt; font-weight: 800; margin-bottom: 3.5mm; }
+  .lead { font-size: 11pt; color: var(--muted); max-width: 175mm; }
+  .dark .lead { color: rgba(255,255,255,.72); }
+  .grad-text { background: linear-gradient(120deg, #a5b4fc, #c084fc 45%, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grad-text--ink { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ---------- COVER ---------- */
+  .cover { padding: 18mm 20mm; }
+  .cover__body { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: 1.3fr .7fr; gap: 12mm; align-items: center; }
+  .cover h1 { font-size: 35pt; font-weight: 800; margin: 6mm 0 6mm; }
+  .cover h1 span { display: block; } .cover h1 span.grad-text { display: inline-block; padding-bottom: 1mm; }
+  .cover .lead { font-size: 12.5pt; max-width: 150mm; }
+  .badge { display: inline-flex; align-items: center; gap: 2.5mm; padding: 2mm 4.5mm; border-radius: 99px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); font-size: 9pt; }
+  .badge i { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 1.2mm rgba(34,197,94,.25); }
+  .cover__pills { display: flex; flex-wrap: wrap; gap: 2.5mm; margin-top: 9mm; }
+  .cover__pills li { padding: 2mm 4.5mm; border-radius: 99px; border: 1px solid rgba(255,255,255,.2); font-size: 9pt; font-weight: 600; color: rgba(255,255,255,.85); }
+  .cover__doc { font-size: 9pt; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.55); font-weight: 700; }
+
+  .code-card { background: rgba(18,25,51,.9); border: 1px solid rgba(255,255,255,.12); border-radius: 5mm; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+  .code-card__bar { display: flex; align-items: center; gap: 1.8mm; padding: 3.5mm 4.5mm; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 8pt; color: rgba(255,255,255,.5); }
+  .code-card__bar i { width: 2.8mm; height: 2.8mm; border-radius: 50%; background: #f87171; }
+  .code-card__bar i:nth-child(2) { background: #fbbf24; } .code-card__bar i:nth-child(3) { background: #4ade80; margin-right: 2mm; }
+  .code-card pre { padding: 5mm 5.5mm 6mm; font: 500 9.5pt/1.85 Consolas, "Cascadia Code", monospace; color: #e2e8f0; white-space: pre; }
+  .c-k { color: #93c5fd; } .c-s { color: #86efac; } .c-v { color: #fcd34d; } .c-ok { color: #f0abfc; font-weight: 700; }
+
+  /* ---------- ABOUT ---------- */
+  .about { flex: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 14mm; }
+  .about p + p { margin-top: 3.5mm; }
+  .about .body { font-size: 10.5pt; color: var(--ink-2); }
+  .vm { display: grid; gap: 5mm; align-content: start; }
+  .vm__card { border-radius: 5mm; padding: 6mm 7mm; border: 1px solid var(--line); background: var(--bg-alt); }
+  .vm__card--dark { background: var(--dark); color: #fff; border: 0; position: relative; overflow: hidden; }
+  .vm__card h3 { font-size: 12.5pt; margin-bottom: 2.5mm; }
+  .vm__card ul { display: grid; gap: 2mm; }
+  .vm__card li { position: relative; padding-left: 6mm; font-size: 9.8pt; color: var(--ink-2); }
+  .vm__card li::before { content: ""; position: absolute; left: 0; top: 1.8mm; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--grad); }
+  .vm__card--dark p { color: rgba(255,255,255,.85); font-size: 11pt; font-weight: 500; position: relative; }
+  .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 7mm; }
+  .values div { border-top: 2px solid var(--brand); padding-top: 3mm; }
+  .values b { display: block; font-size: 10.5pt; margin-bottom: 1mm; }
+  .values span { font-size: 8.8pt; color: var(--muted); }
+
+  /* ---------- SERVICES ---------- */
+  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4.5mm; margin-top: 7mm; }
+  .svc { border: 1px solid var(--line); border-radius: 4.5mm; padding: 5mm 5mm 4.5mm; position: relative; overflow: hidden; background: #fff; }
+  .svc::before { content: ""; position: absolute; inset: 0 0 auto; height: 1mm; background: var(--grad); }
+  .svc__icon { width: 11mm; height: 11mm; border-radius: 3mm; display: grid; place-items: center; margin-bottom: 3.5mm; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
+  .svc__icon svg { width: 5.6mm; height: 5.6mm; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc h3 { font-size: 10.8pt; margin-bottom: 1.8mm; }
+  .svc p { font-size: 8.6pt; color: var(--muted); line-height: 1.5; margin-bottom: 3mm; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.4mm; }
+  .tags li { font-size: 7pt; font-weight: 600; padding: .8mm 2.4mm; border-radius: 99px; background: var(--bg-alt); color: var(--ink-2); }
+
+  /* ---------- WHY + INDUSTRIES ---------- */
+  .two { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; }
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; margin-top: 6mm; }
+  .feat { padding: 5mm; border-radius: 4.5mm; border: 1px solid var(--line); background: #fff; }
+  .feat__n { font-size: 17pt; font-weight: 800; margin-bottom: 1mm; color: var(--brand); }
+  .feat h3 { font-size: 10.8pt; margin-bottom: 1.5mm; }
+  .feat p { font-size: 8.8pt; color: var(--muted); }
+  .ind { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 6mm; }
+  .ind li { display: flex; align-items: center; gap: 3mm; padding: 3.4mm 4mm; border-radius: 3.5mm; border: 1px solid var(--line); background: #fff; font-weight: 600; font-size: 9.6pt; }
+  .ind li i { width: 8mm; height: 8mm; border-radius: 2.4mm; background: rgba(99,102,241,.1); display: grid; place-items: center; font-style: normal; font-size: 11pt; flex-shrink: 0; }
+  .panel { background: var(--bg-alt); border-radius: 6mm; padding: 8mm; }
+
+  /* ---------- PROCESS + TECH ---------- */
+  .process { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5mm; margin-top: 14mm; position: relative; }
+  .process::before { content: ""; position: absolute; top: 7mm; left: 8%; right: 8%; height: .6mm; background: var(--grad); opacity: .35; }
+  .step { text-align: center; position: relative; }
+  .step__n { width: 14mm; height: 14mm; border-radius: 50%; margin: 0 auto 4mm; display: grid; place-items: center; background: #fff; border: .6mm solid var(--brand); color: var(--brand); font-weight: 800; font-size: 13pt; box-shadow: 0 0 0 2.5mm #fff; }
+  .step h3 { font-size: 11pt; margin-bottom: 1.5mm; }
+  .step p { font-size: 8.8pt; color: var(--muted); }
+  .step .time { display: inline-block; margin-top: 2.5mm; font-size: 7.5pt; font-weight: 700; color: var(--brand); background: rgba(99,102,241,.1); padding: .8mm 2.6mm; border-radius: 99px; }
+  .tech { margin-top: 16mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+  .tech div { border-radius: 4mm; padding: 4.5mm 5mm; background: var(--bg-alt); }
+  .tech b { display: block; font-size: 8pt; text-transform: uppercase; letter-spacing: .12em; color: var(--brand); margin-bottom: 2mm; }
+  .tech span { font-size: 9.4pt; color: var(--ink-2); font-weight: 500; }
+
+  /* ---------- PACKAGES ---------- */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 7mm; }
+  .plan { border: 1px solid var(--line); border-radius: 5mm; padding: 6mm; display: flex; flex-direction: column; position: relative; }
+  .plan--hot { background: var(--dark); color: #fff; border: 0; }
+  .plan__rib { position: absolute; top: -3mm; right: 6mm; background: var(--grad); color: #fff; font-size: 7.5pt; font-weight: 700; padding: 1.2mm 3.6mm; border-radius: 99px; }
+  .plan h3 { font-size: 13pt; }
+  .plan .desc { font-size: 8.8pt; color: var(--muted); margin: 1.2mm 0 4mm; min-height: 9mm; }
+  .plan--hot .desc, .plan--hot .price small { color: rgba(255,255,255,.6); }
+  .price { font-size: 19pt; font-weight: 800; letter-spacing: -.02em; margin-bottom: 4mm; }
+  .price small { display: block; font-size: 7.8pt; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+  .price .tax { display: block; font-size: 7.8pt; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: .8mm; }
+  .plan--hot .price .tax { color: rgba(255,255,255,.6); }
+  .price em { font-style: normal; font-size: 10pt; font-weight: 600; color: var(--muted); margin-left: 1.5mm; }
+  .plan--hot .price em { color: rgba(255,255,255,.55); }
+  .plan ul { display: grid; gap: 1.8mm; }
+  .plan li { position: relative; padding-left: 5.5mm; font-size: 9pt; }
+  .plan li::before { content: "✓"; position: absolute; left: 0; top: .2mm; width: 3.8mm; height: 3.8mm; border-radius: 50%; display: grid; place-items: center; background: rgba(99,102,241,.12); color: var(--brand); font-size: 6.5pt; font-weight: 800; }
+  .plan--hot li::before { background: rgba(255,255,255,.15); color: #a5f3fc; }
+  .models { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 6mm; }
+  .models div { padding: 4mm 5mm; border-radius: 4mm; background: var(--bg-alt); }
+  .models b { font-size: 10pt; display: block; margin-bottom: .8mm; }
+  .models span { font-size: 8.6pt; color: var(--muted); }
+  .note { margin-top: 4mm; font-size: 8pt; color: var(--muted); }
+
+  /* ---------- CONTACT ---------- */
+  .contact { flex: 1; position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr .9fr; gap: 14mm; align-items: center; }
+  .contact h2 { font-size: 30pt; font-weight: 800; margin-bottom: 5mm; }
+  .clist { display: grid; gap: 3mm; margin-top: 7mm; }
+  .clist li { display: flex; align-items: center; gap: 4mm; }
+  .clist .ci { width: 12mm; height: 12mm; border-radius: 3.5mm; background: rgba(255,255,255,.08); display: grid; place-items: center; flex-shrink: 0; }
+  .clist .ci svg { width: 5.5mm; height: 5.5mm; fill: none; stroke: #c7d2fe; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .clist small { display: block; font-size: 8pt; color: rgba(255,255,255,.55); }
+  .clist span { font-size: 11.5pt; font-weight: 600; }
+  .next { background: #fff; color: var(--ink); border-radius: 6mm; padding: 8mm; }
+  .next h3 { font-size: 13pt; margin-bottom: 4mm; }
+  .next ol { display: grid; gap: 3.5mm; counter-reset: n; }
+  .next li { counter-increment: n; display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; font-size: 9.4pt; color: var(--ink-2); }
+  .next li::before { content: counter(n); width: 8mm; height: 8mm; border-radius: 50%; background: var(--grad); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 9pt; }
+  .next li b { display: block; color: var(--ink); font-size: 10pt; }
+  .next .cta { margin-top: 6mm; display: block; text-align: center; padding: 3.5mm; border-radius: 99px; background: var(--grad); color: #fff; font-weight: 700; text-decoration: none; font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<!-- ================= 1. COVER ================= -->
+<section class="page dark cover">
+  <div class="blob" style="width:150mm;height:150mm;background:#4f46e5;top:-50mm;left:-40mm"></div>
+  <div class="blob" style="width:130mm;height:130mm;background:#0891b2;bottom:-60mm;right:-30mm"></div>
+  <div class="grid-lines"></div>
+
+  <div class="top">
+    <span class="logo"><span class="logo__mark">&lt;/&gt;</span>Kode Nusa <b>Digital</b></span>
+    <span class="cover__doc">Company Profile · 2026</span>
+  </div>
+
+  <div class="cover__body">
+    <div>
+      <span class="badge"><i></i>Melayani klien di Indonesia &amp; mancanegara</span>
+      <h1><span>Partner teknologi untuk</span><span class="grad-text">bisnis yang ingin tumbuh</span></h1>
+      <p class="lead">Kami merancang, membangun, dan mengelola website, aplikasi mobile, software kustom, serta infrastruktur Cloud/DevOps — cepat, aman, dan siap berkembang bersama bisnis Anda.</p>
+      <ul class="cover__pills">
+        <li>Website &amp; Web App</li><li>Aplikasi Mobile</li><li>Software Kustom</li><li>Cloud &amp; DevOps</li><li>UI/UX Design</li>
+      </ul>
+    </div>
+    <div class="code-card">
+      <div class="code-card__bar"><i></i><i></i><i></i>project.yml</div>
+<pre><span class="c-k">company</span>:   <span class="c-s">"Kode Nusa Digital"</span>
+<span class="c-k">mission</span>:   <span class="c-s">"build → launch → grow"</span>
+<span class="c-k">services</span>:  <span class="c-v">[web, mobile, cloud]</span>
+<span class="c-k">markets</span>:   <span class="c-v">[indonesia, global]</span>
+<span class="c-k">languages</span>: <span class="c-v">[id, en]</span>
+<span class="c-k">status</span>:    <span class="c-ok">ready for you 🚀</span></pre>
+    </div>
+  </div>
+
+  <div class="foot"><span>Dari Indonesia untuk dunia</span><span>www.example.com</span></div>
+</section>
+
+<!-- ================= 2. ABOUT ================= -->
+<section class="page">
+  <div class="top">
+    <span class="logo"><span class="logo__mark">&lt;/&gt;</span>Kode Nusa <b>Digital</b></span>
+    <span class="pageno">01 — Tentang Kami</span>
+  </div>
+
+  <div class="about">
+    <div>
+      <span class="eyebrow">Tentang Kami</span>
+      <h2 class="title">Satu tim untuk seluruh kebutuhan <span class="grad-text--ink">teknologi</span> Anda</h2>
+      <div class="body">
+        <p><b>Kode Nusa Digital</b> adalah perusahaan pengembangan software asal Indonesia yang membantu bisnis — dari UMKM, startup, hingga korporasi — membangun produk digital yang andal dan berdampak nyata pada pertumbuhan bisnis.</p>
+        <p>Kami menangani seluruh siklus produk: riset dan desain, pengembangan website dan aplikasi, integrasi sistem, hingga infrastruktur cloud dan pemeliharaan jangka panjang. Dengan satu partner, Anda tidak perlu mengoordinasikan banyak vendor.</p>
+        <p>Kami bekerja dengan standar engineering internasional, berkomunikasi dalam Bahasa Indonesia maupun Inggris, dan terbiasa berkolaborasi jarak jauh dengan klien lintas zona waktu.</p>
+      </div>
+      <div class="values">
+        <div><b>Transparan</b><span>Estimasi jelas &amp; laporan rutin</span></div>
+        <div><b>Berkualitas</b><span>Code review &amp; pengujian otomatis</span></div>
+        <div><b>Cepat</b><span>Sprint Agile 1–2 minggu</span></div>
+        <div><b>Bertanggung jawab</b><span>Garansi &amp; dukungan purna jual</span></div>
+      </div>
+    </div>
+
+    <div class="vm">
+      <div class="vm__card vm__card--dark">
+        <div class="blob" style="width:70mm;height:70mm;background:#4f46e5;top:-30mm;right:-25mm;opacity:.45"></div>
+        <span class="eyebrow">Visi</span>
+        <p>Menjadi partner teknologi terpercaya yang membawa bisnis Indonesia bersaing di pasar global, dan menghadirkan kualitas engineering Indonesia bagi klien di seluruh dunia.</p>
+      </div>
+      <div class="vm__card">
+        <h3>Misi</h3>
+        <ul>
+          <li>Membangun solusi digital yang menyelesaikan masalah bisnis nyata, bukan sekadar fitur.</li>
+          <li>Menerapkan praktik terbaik dalam desain, keamanan, dan arsitektur cloud.</li>
+          <li>Bekerja secara terbuka, tepat waktu, dan dengan biaya yang masuk akal.</li>
+          <li>Mendampingi klien jangka panjang melalui pemeliharaan dan pengembangan berkelanjutan.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Kode Nusa Digital — Company Profile</span><span>2</span></div>
+</section>
+
+<!-- ================= 3. SERVICES ================= -->
+<section class="page">
+  <div class="top">
+    <span class="logo"><span class="logo__mark">&lt;/&gt;</span>Kode Nusa <b>Digital</b></span>
+    <span class="pageno">02 — Layanan</span>
+  </div>
+
+  <span class="eyebrow">Layanan Kami</span>
+  <h2 class="title">Dari ide hingga produk yang berjalan di produksi</h2>
+  <p class="lead">Delapan layanan inti yang dapat diambil terpisah maupun sebagai satu paket menyeluruh.</p>
+
+  <div class="services">
+    <div class="svc"><div class="svc__icon" style="--c:#6366f1"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div>
+      <h3>Pengembangan Website</h3><p>Company profile, landing page, e-commerce, hingga web app yang cepat, SEO-friendly, dan responsif.</p><ul class="tags"><li>Next.js</li><li>Laravel</li><li>WordPress</li></ul></div>
+    <div class="svc"><div class="svc__icon" style="--c:#06b6d4"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+      <h3>Aplikasi Mobile</h3><p>Aplikasi Android &amp; iOS native maupun cross-platform, siap rilis ke Play Store &amp; App Store.</p><ul class="tags"><li>Flutter</li><li>React Native</li><li>Kotlin</li></ul></div>
+    <div class="svc"><div class="svc__icon" style="--c:#a855f7"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+      <h3>Software Kustom &amp; Sistem Bisnis</h3><p>ERP, CRM, POS, inventori, dashboard, dan otomasi alur kerja sesuai proses bisnis Anda.</p><ul class="tags"><li>ERP</li><li>CRM</li><li>Dashboard</li></ul></div>
+    <div class="svc"><div class="svc__icon" style="--c:#22c55e"><svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19h11.5z"/></svg></div>
+      <h3>Cloud &amp; DevOps</h3><p>Migrasi cloud, CI/CD, container, Infrastructure as Code, monitoring 24/7, dan optimasi biaya.</p><ul class="tags"><li>AWS</li><li>GCP</li><li>Kubernetes</li></ul></div>
+    <div class="svc"><div class="svc__icon" style="--c:#f43f5e"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18M3 12h18"/></svg></div>
+      <h3>UI/UX Design</h3><p>Riset pengguna, wireframe, prototipe interaktif, dan design system yang mudah dipakai.</p><ul class="tags"><li>Figma</li><li>Prototype</li><li>Design System</li></ul></div>
+    <div class="svc"><div class="svc__icon" style="--c:#f59e0b"><svg viewBox="0 0 24 24"><path d="M4 7h6v6H4zM14 11h6v6h-6zM10 10h4M7 13v4h7"/></svg></div>
+      <h3>API &amp; Integrasi Sistem</h3><p>Integrasi payment gateway, marketplace, WhatsApp, ERP pihak ketiga, serta REST/GraphQL API.</p><ul class="tags"><li>REST</li><li>GraphQL</li><li>Webhook</li></ul></div>
+    <div class="svc"><div class="svc__icon" style="--c:#0ea5e9"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <h3>Keamanan &amp; Maintenance</h3><p>Audit keamanan, backup otomatis, pembaruan rutin, perbaikan bug, dan SLA dukungan.</p><ul class="tags"><li>SLA</li><li>Backup</li><li>Security Audit</li></ul></div>
+    <div class="svc"><div class="svc__icon" style="--c:#ec4899"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 21h6"/></svg></div>
+      <h3>Konsultasi IT &amp; Tim Dedikasi</h3><p>Arsitektur sistem, transformasi digital, hingga developer dedikasi sebagai perpanjangan tim Anda.</p><ul class="tags"><li>Architecture</li><li>Staff Aug</li><li>CTO-as-a-Service</li></ul></div>
+  </div>
+
+  <div class="foot"><span>Kode Nusa Digital — Company Profile</span><span>3</span></div>
+</section>
+
+<!-- ================= 4. WHY + INDUSTRIES ================= -->
+<section class="page">
+  <div class="top">
+    <span class="logo"><span class="logo__mark">&lt;/&gt;</span>Kode Nusa <b>Digital</b></span>
+    <span class="pageno">03 — Keunggulan &amp; Industri</span>
+  </div>
+
+  <div class="two">
+    <div>
+      <span class="eyebrow">Mengapa Kami</span>
+      <h2 class="title">Partner teknologi, bukan sekadar vendor</h2>
+      <div class="why">
+        <div class="feat"><div class="feat__n">01</div><h3>Transparan &amp; terukur</h3><p>Estimasi jelas di awal, laporan progres mingguan, dan akses langsung ke board proyek.</p></div>
+        <div class="feat"><div class="feat__n">02</div><h3>Pengiriman cepat</h3><p>Sprint 1–2 minggu, sehingga Anda melihat hasil nyata sejak awal proyek.</p></div>
+        <div class="feat"><div class="feat__n">03</div><h3>Kualitas standar global</h3><p>Code review, automated testing, dan dokumentasi lengkap di setiap proyek.</p></div>
+        <div class="feat"><div class="feat__n">04</div><h3>Kode sumber milik Anda</h3><p>Seluruh kode, aset desain, dan dokumentasi diserahkan penuh setelah pelunasan.</p></div>
+      </div>
+    </div>
+    <div class="panel">
+      <span class="eyebrow">Industri</span>
+      <h2 class="title" style="font-size:20pt">Solusi untuk berbagai sektor</h2>
+      <p class="lead" style="font-size:9.6pt">Pengalaman lintas industri membantu kami memahami proses bisnis Anda lebih cepat.</p>
+      <ul class="ind">
+        <li><i>🛒</i>Retail &amp; E-commerce</li>
+        <li><i>🏦</i>Keuangan &amp; Fintech</li>
+        <li><i>🏥</i>Kesehatan</li>
+        <li><i>🎓</i>Pendidikan</li>
+        <li><i>🚚</i>Logistik</li>
+        <li><i>🏭</i>Manufaktur</li>
+        <li><i>🏨</i>Pariwisata &amp; F&amp;B</li>
+        <li><i>🏛️</i>Pemerintahan &amp; NGO</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot"><span>Kode Nusa Digital — Company Profile</span><span>4</span></div>
+</section>
+
+<!-- ================= 5. PROCESS + TECH ================= -->
+<section class="page">
+  <div class="top">
+    <span class="logo"><span class="logo__mark">&lt;/&gt;</span>Kode Nusa <b>Digital</b></span>
+    <span class="pageno">04 — Proses &amp; Teknologi</span>
+  </div>
+
+  <span class="eyebrow">Cara Kami Bekerja</span>
+  <h2 class="title">Proses sederhana, hasil maksimal</h2>
+  <p class="lead">Setiap tahap memiliki hasil yang jelas dan persetujuan Anda sebelum kami melangkah ke tahap berikutnya.</p>
+
+  <ol class="process">
+    <li class="step"><div class="step__n">1</div><h3>Konsultasi</h3><p>Memahami tujuan bisnis, pengguna, dan kebutuhan Anda.</p><span class="time">Gratis</span></li>
+    <li class="step"><div class="step__n">2</div><h3>Perencanaan</h3><p>Ruang lingkup, arsitektur, timeline, dan penawaran harga.</p><span class="time">Proposal tertulis</span></li>
+    <li class="step"><div class="step__n">3</div><h3>Desain</h3><p>Wireframe &amp; prototipe UI/UX yang Anda setujui.</p><span class="time">Prototipe interaktif</span></li>
+    <li class="step"><div class="step__n">4</div><h3>Pengembangan</h3><p>Sprint berkala dengan demo rutin dan pengujian otomatis.</p><span class="time">Demo tiap sprint</span></li>
+    <li class="step"><div class="step__n">5</div><h3>Rilis &amp; Dukungan</h3><p>Deploy, pelatihan tim, garansi, dan maintenance.</p><span class="time">Garansi &amp; SLA</span></li>
+  </ol>
+
+  <div class="tech">
+    <div><b>Frontend</b><span>React · Next.js · Vue · Tailwind</span></div>
+    <div><b>Backend</b><span>Node.js · Laravel · Go · Python</span></div>
+    <div><b>Mobile</b><span>Flutter · React Native · Kotlin · Swift</span></div>
+    <div><b>Cloud &amp; DevOps</b><span>AWS · Google Cloud · Azure · Docker · Kubernetes · Terraform</span></div>
+  </div>
+
+  <div class="foot"><span>Kode Nusa Digital — Company Profile</span><span>5</span></div>
+</section>
+
+<!-- ================= 6. PACKAGES ================= -->
+<section class="page">
+  <div class="top">
+    <span class="logo"><span class="logo__mark">&lt;/&gt;</span>Kode Nusa <b>Digital</b></span>
+    <span class="pageno">05 — Paket &amp; Kerja Sama</span>
+  </div>
+
+  <span class="eyebrow">Paket</span>
+  <h2 class="title">Pilih titik awal yang sesuai</h2>
+
+  <div class="plans">
+    <div class="plan">
+      <h3>Starter</h3><p class="desc">Untuk UMKM &amp; startup yang ingin hadir online secara profesional.</p>
+      <p class="price"><small>Mulai dari</small>Rp 9,15 jt<em>/ $650</em><span class="tax">Belum termasuk PPN 11%</span></p>
+      <ul><li>Website company profile / landing page</li><li>Desain responsif &amp; SEO dasar</li><li>Domain, hosting &amp; SSL 1 tahun</li><li>Garansi perbaikan 1 bulan</li></ul>
+    </div>
+    <div class="plan plan--hot">
+      <span class="plan__rib">Paling Diminati</span>
+      <h3>Growth</h3><p class="desc">Untuk bisnis yang butuh web app atau aplikasi mobile kustom.</p>
+      <p class="price"><small>Mulai dari</small>Rp 58 jt<em>/ $4,000</em><span class="tax">Belum termasuk PPN 11%</span></p>
+      <ul><li>Web app atau aplikasi mobile (Android &amp; iOS)</li><li>UI/UX design &amp; prototipe</li><li>Dashboard admin &amp; integrasi API</li><li>Deploy cloud + CI/CD</li><li>Garansi 3 bulan</li></ul>
+    </div>
+    <div class="plan">
+      <h3>Enterprise</h3><p class="desc">Untuk sistem skala besar, migrasi cloud, dan tim dedikasi.</p>
+      <p class="price"><small>Harga</small>Custom<span class="tax">Belum termasuk PPN 11%</span></p>
+      <ul><li>Software kustom / ERP / integrasi kompleks</li><li>Arsitektur cloud, Kubernetes &amp; DevOps</li><li>SLA, monitoring 24/7 &amp; security audit</li><li>Project manager &amp; tim dedikasi</li></ul>
+    </div>
+  </div>
+
+  <div class="models">
+    <div><b>Fixed Price</b><span>Ruang lingkup jelas, harga dan timeline tetap. Pembayaran per milestone.</span></div>
+    <div><b>Time &amp; Material</b><span>Fleksibel untuk kebutuhan yang terus berkembang. Ditagih sesuai jam kerja.</span></div>
+    <div><b>Dedicated Team</b><span>Tim developer khusus untuk Anda dengan biaya bulanan tetap.</span></div>
+  </div>
+  <p class="note">* Harga di atas adalah gambaran awal dan <b>belum termasuk PPN 11%</b>; harga final mengikuti ruang lingkup yang disepakati. Klien internasional dapat membayar dalam USD.</p>
+
+  <div class="foot"><span>Kode Nusa Digital — Company Profile</span><span>6</span></div>
+</section>
+
+<!-- ================= 7. CONTACT ================= -->
+<section class="page dark">
+  <div class="blob" style="width:160mm;height:160mm;background:#4f46e5;top:-70mm;right:-50mm;opacity:.4"></div>
+  <div class="blob" style="width:110mm;height:110mm;background:#0891b2;bottom:-50mm;left:-30mm;opacity:.35"></div>
+  <div class="grid-lines"></div>
+
+  <div class="top">
+    <span class="logo"><span class="logo__mark">&lt;/&gt;</span>Kode Nusa <b>Digital</b></span>
+    <span class="pageno">06 — Hubungi Kami</span>
+  </div>
+
+  <div class="contact">
+    <div>
+      <span class="eyebrow">Mari Berkolaborasi</span>
+      <h2>Ceritakan ide Anda,<br><span class="grad-text">kami bantu mewujudkannya.</span></h2>
+      <p class="lead">Dapatkan konsultasi dan estimasi biaya gratis. Kami biasanya membalas dalam 1×24 jam kerja.</p>
+      <ul class="clist">
+        <li><span class="ci"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5A8.4 8.4 0 1 1 21 11.5z"/></svg></span><div><small>WhatsApp</small><span>+62 800-0000-0000</span></div></li>
+        <li><span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>Email</small><span>hello@example.com</span></div></li>
+        <li><span class="ci"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/></svg></span><div><small>Website</small><span>www.example.com</span></div></li>
+        <li><span class="ci"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Lokasi</small><span>Indonesia · Melayani seluruh dunia (remote)</span></div></li>
+      </ul>
+    </div>
+    <div class="next">
+      <h3>Langkah selanjutnya</h3>
+      <ol>
+        <li><div><b>Hubungi kami</b>Kirim kebutuhan Anda via WhatsApp atau email.</div></li>
+        <li><div><b>Sesi konsultasi gratis</b>Diskusi 30–60 menit secara online maupun tatap muka.</div></li>
+        <li><div><b>Terima proposal</b>Ruang lingkup, timeline, dan penawaran harga tertulis.</div></li>
+        <li><div><b>Proyek dimulai</b>Tim kami langsung bekerja bersama Anda.</div></li>
+      </ol>
+      <a class="cta" href="https://wa.me/6280000000000">Jadwalkan Konsultasi Gratis →</a>
+    </div>
+  </div>
+
+  <div class="foot"><span>© 2026 Kode Nusa Digital · Dari Indonesia untuk dunia</span><span>7</span></div>
+</section>
+
+</body>
+</html>

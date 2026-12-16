@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Demo Add-on — Portal Internal</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  .mnav { display: flex; gap: 14px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: .9rem; }
+  .mnav b { margin-right: auto; color: #0f766e; }
+  .mnav span.new { color: var(--brand-dark); font-weight: 700; }
+  .serp { font-family: Arial, sans-serif; max-width: 600px; }
+  .serp .u { font-size: .8rem; color: #202124; }
+  .serp .t { color: #1a0dab; font-size: 1.2rem; margin: 2px 0; }
+  .serp .d { color: #4d5156; font-size: .88rem; }
+  .gbp { border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-family: Arial, sans-serif; font-size: .86rem; }
+  .gbp h4 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 400; }
+  .chk li { list-style: none; margin: 6px 0; font-size: .9rem; }
+  .chk { padding: 0; }
+  .steps3 { display: flex; gap: 8px; margin: 10px 0; }
+  .steps3 div { flex: 1; text-align: center; padding: 8px; border-radius: 10px; background: var(--bg); font-size: .82rem; font-weight: 700; color: var(--muted); }
+  .steps3 div.on { background: var(--brand); color: #fff; }
+  .steps3 div.done { background: var(--ok-bg); color: var(--ok); }
+</style>
+</head>
+<body data-root="../" data-title="Add-on" data-codes="A-01, A-02, A-03, A-04, A-05" data-desc="Layanan tambahan yang bisa dipasang di atas paket apa pun: halaman, bahasa, revisi tambahan, perpanjangan domain/hosting, serta SEO & Google Business Profile.">
+<header id="kit-top"></header>
+<main class="dwrap">
+  <div id="kit-head"></div>
+  <div class="dtabs" role="tablist">
+    <button data-tab="halaman">A-01 Halaman</button>
+    <button data-tab="bahasa">A-02 Bahasa</button>
+    <button data-tab="revisi">A-03 Revisi</button>
+    <button data-tab="domain">A-04 Domain & hosting</button>
+    <button data-tab="seo">A-05 SEO & Google Business</button>
+  </div>
+
+  <section data-panel="halaman">
+    <div class="split">
+      <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><div class="browser__url">senyumsehat-contoh.id</div></div><div class="mnav" id="mnav"></div>
+        <div style="padding:30px 18px;min-height:200px" id="mpage"></div></div>
+      <div class="side-note f"><h3>Tambah halaman</h3><p class="notice" style="font-size:.85rem;margin:0">Paket Starter mencakup s.d. 5 halaman.</p>
+        <label for="pg">Nama halaman</label><input id="pg" value="Promo Bulan Ini"><button class="btn" id="pgGo" style="margin-top:8px;width:100%">+ Tambah</button>
+        <div class="grid-cards" style="margin-top:12px;grid-template-columns:1fr 1fr" id="pgKpi"></div></div>
+    </div>
+  </section>
+
+  <section data-panel="bahasa">
+    <div class="split">
+      <div class="card" id="langCard"><div class="row-btns" id="langBtns"></div><div id="langBody" style="margin-top:16px"></div></div>
+      <div class="side-note"><h3>Tambah bahasa</h3><div class="row-btns" id="addLang"></div>
+        <p class="notice" style="font-size:.82rem;margin-top:10px">Termasuk terjemahan profesional, penyesuaian tata letak (mis. Arab ditulis kanan-ke-kiri), dan tag SEO per bahasa.</p></div>
+    </div>
+  </section>
+
+  <section data-panel="revisi">
+    <div class="card" style="max-width:760px">
+      <h2>Permintaan perubahan</h2>
+      <div class="steps3" id="rvSteps"><div>1. Ajukan</div><div>2. Estimasi</div><div>3. Disetujui klien</div><div>4. Dikerjakan</div></div>
+      <div class="f" id="rvBody"></div>
+    </div>
+  </section>
+
+  <section data-panel="domain">
+    <div class="card"><h2>Aset online klien <small>— contoh</small></h2><div style="overflow:auto"><table class="t" id="dm"></table></div>
+      <p class="notice" style="font-size:.85rem">Pengingat otomatis dikirim H-30, H-14, dan H-7 sebelum jatuh tempo, sehingga website tidak pernah mati karena lupa perpanjang.</p></div>
+  </section>
+
+  <section data-panel="seo">
+    <div class="split--even split">
+      <div class="card f"><h2>Cek SEO halaman</h2>
+        <label for="kw">Kata kunci utama</label><input id="kw" value="dokter gigi bandung">
+        <label for="ti">Judul halaman (title)</label><input id="ti" value="Klinik Gigi">
+        <label for="de">Deskripsi (meta description)</label><textarea id="de" rows="3">Selamat datang di website kami.</textarea>
+        <button class="btn btn--sm btn--ghost" id="fix" style="margin-top:10px">✨ Terapkan optimasi kami</button>
+        <ul class="chk" id="chk" style="margin-top:12px"></ul></div>
+      <div><div class="card"><h2>Pratinjau di Google <small>— skor <b id="sc">0</b>/100</small></h2><div class="serp" id="serp"></div></div>
+        <div class="card" style="margin-top:14px"><h2>Google Business Profile</h2><div class="gbp" id="gbp"></div></div></div>
+    </div>
+  </section>
+</main>
+<script src="../assets/data.enc.js"></script>
+<script src="../assets/auth.js"></script>
+<script src="../assets/demo-kit.js"></script>
+<script>
+(function () {
+  if (!window.Kit) return;
+  var $ = Kit.$, esc = Kit.esc, sleep = Kit.sleep;
+
+  // A-01
+  var PAGES = ["Beranda", "Tentang", "Layanan", "Galeri", "Kontak"], BASE = 5, cur = 0;
+  function renderPages() {
+    $("#mnav").innerHTML = "<b>🦷 Senyum Sehat</b>" + PAGES.map(function (p, i) { return '<span class="' + (i >= BASE ? "new" : "") + '" data-p="' + i + '" style="cursor:pointer;' + (i === cur ? "text-decoration:underline" : "") + '">' + esc(p) + "</span>"; }).join("");
+    $("#mpage").innerHTML = "<h2 style=\"margin:0 0 8px\">" + esc(PAGES[cur]) + '</h2><p class="notice">' + (cur >= BASE ? "Halaman tambahan (add-on A-01): desain mengikuti template website, langsung masuk menu & sitemap." : "Halaman bawaan paket.") + "</p>";
+    var extra = Math.max(0, PAGES.length - BASE);
+    $("#pgKpi").innerHTML = '<div class="mini"><small>Halaman total</small><b>' + PAGES.length + '</b></div><div class="mini"><small>Add-on A-01</small><b>' + extra + "×</b><span>halaman tambahan</span></div>";
+  }
+  $("#mnav").addEventListener("click", function (e) { var s = e.target.closest("[data-p]"); if (s) { cur = +s.dataset.p; renderPages(); } });
+  $("#pgGo").addEventListener("click", function () { var v = $("#pg").value.trim(); if (!v) return; PAGES.push(v); cur = PAGES.length - 1; renderPages(); $("#pg").value = ["Karier", "Testimoni", "FAQ", "Blog"][PAGES.length % 4]; Kit.toast("Halaman “" + v + "” ditambahkan."); });
+  renderPages();
+
+  // A-02
+  var TR = {
+    id: { n: "Indonesia", h: "Senyum sehat dimulai dari perawatan yang nyaman", p: "Dokter gigi berpengalaman dan jadwal fleksibel untuk seluruh keluarga.", b: "Buat janji" },
+    en: { n: "English", h: "A healthy smile starts with comfortable care", p: "Experienced dentists and flexible schedules for the whole family.", b: "Book now" },
+    ja: { n: "日本語", h: "健康な笑顔は、快適なケアから始まります", p: "経験豊富な歯科医と、ご家族全員のための柔軟なスケジュール。", b: "予約する" },
+    ar: { n: "العربية", h: "الابتسامة الصحية تبدأ برعاية مريحة", p: "أطباء أسنان ذوو خبرة ومواعيد مرنة لجميع أفراد العائلة.", b: "احجز الآن", rtl: true },
+    zh: { n: "中文", h: "健康的笑容始于舒适的护理", p: "经验丰富的牙医，为全家提供灵活的预约时间。", b: "立即预约" }
+  };
+  var active = ["id", "en"], langNow = "id";
+  function renderLang() {
+    $("#langBtns").innerHTML = active.map(function (k) { return '<button class="btn btn--sm ' + (k === langNow ? "" : "btn--ghost") + '" data-l="' + k + '">' + TR[k].n + "</button>"; }).join("");
+    var t = TR[langNow];
+    $("#langBody").innerHTML = '<div dir="' + (t.rtl ? "rtl" : "ltr") + '" lang="' + langNow + '" style="background:linear-gradient(135deg,#ecfdf5,#f0f9ff);border-radius:12px;padding:26px"><h2 style="margin:0 0 8px">' + t.h + '</h2><p style="margin:0 0 14px;color:#475569">' + t.p + '</p><button class="btn" style="background:#0f766e">' + t.b + '</button></div><p class="notice" style="font-size:.8rem;margin-top:8px">URL: senyumsehat-contoh.id/' + langNow + "/ · " + active.length + " bahasa aktif" + (active.length > 2 ? " · " + (active.length - 2) + "× add-on A-02" : "") + "</p>";
+    $("#addLang").innerHTML = Object.keys(TR).filter(function (k) { return active.indexOf(k) < 0; }).map(function (k) { return '<button class="btn btn--sm btn--ghost" data-add="' + k + '">+ ' + TR[k].n + "</button>"; }).join("") || '<span class="notice">Semua bahasa contoh sudah ditambahkan.</span>';
+  }
+  $("#langBtns").addEventListener("click", function (e) { var b = e.target.closest("[data-l]"); if (b) { langNow = b.dataset.l; renderLang(); } });
+  $("#addLang").addEventListener("click", function (e) { var b = e.target.closest("[data-add]"); if (b) { active.push(b.dataset.add); langNow = b.dataset.add; renderLang(); Kit.toast("Bahasa " + TR[langNow].n + " ditambahkan."); } });
+  renderLang();
+
+  // A-03
+  var rv = { step: 0, txt: "Ubah warna utama website menjadi biru dan ganti semua foto di halaman Layanan" };
+  function renderRv() {
+    Kit.$$("#rvSteps div").forEach(function (d, i) { d.className = i < rv.step ? "done" : i === rv.step ? "on" : ""; });
+    var h = "";
+    if (rv.step === 0) h = '<label for="rvT">Apa yang ingin diubah?</label><textarea id="rvT" rows="3">' + esc(rv.txt) + '</textarea><button class="btn" id="rvGo" style="margin-top:10px">Ajukan</button>';
+    if (rv.step === 1) h = '<p><b>Hasil review tim:</b></p><table class="t"><tr><th>Item</th><th>Status</th><th>Estimasi</th></tr><tr><td>Ganti foto halaman Layanan</td><td><span class="pill pill--ok">Termasuk kuota revisi</span></td><td>—</td></tr><tr><td>Ubah warna utama seluruh website</td><td><span class="pill pill--warn">Di luar ruang lingkup</span></td><td>1 putaran revisi tambahan (A-03)</td></tr></table><p class="notice" style="font-size:.85rem">Kuota revisi paket sudah terpakai 2 dari 2. Perubahan desain menyeluruh dihitung sebagai putaran tambahan.</p><div class="row-btns"><button class="btn" id="rvOk">Setujui estimasi</button><button class="btn btn--ghost" id="rvNo">Hanya kerjakan yang termasuk kuota</button></div>';
+    if (rv.step === 2) h = '<p>✅ Disetujui klien. Jadwal pengerjaan: 2 hari kerja.</p><button class="btn" id="rvDo">Simulasikan selesai</button>';
+    if (rv.step >= 3) h = '<p>🎉 Revisi selesai & sudah tayang. Riwayat perubahan tersimpan untuk referensi.</p><button class="btn btn--ghost" id="rvReset">Ajukan permintaan lain</button>';
+    $("#rvBody").innerHTML = h;
+  }
+  $("#rvBody").addEventListener("click", async function (e) {
+    var id = e.target.id;
+    if (id === "rvGo") { rv.txt = $("#rvT").value; rv.step = 1; renderRv(); }
+    if (id === "rvOk") { rv.step = 2; renderRv(); Kit.toast("Persetujuan tercatat — tidak ada tagihan kejutan."); }
+    if (id === "rvNo") { rv.step = 3; renderRv(); Kit.toast("Hanya item dalam kuota yang dikerjakan."); }
+    if (id === "rvDo") { e.target.disabled = true; await sleep(900); rv.step = 3; renderRv(); }
+    if (id === "rvReset") { rv.step = 0; renderRv(); }
+  });
+  renderRv();
+
+  // A-04
+  var today = new Date();
+  var addD = function (n) { return new Date(today.getTime() + n * 864e5); };
+  var DM = [{ n: "Domain senyumsehat-contoh.id", exp: addD(21) }, { n: "Hosting (paket cloud 10 GB)", exp: addD(21) }, { n: "SSL (auto-renew)", exp: addD(68) }, { n: "Email bisnis 5 akun", exp: addD(190) }];
+  function renderDm() {
+    $("#dm").innerHTML = "<tr><th>Layanan</th><th>Jatuh tempo</th><th>Sisa</th><th>Status</th><th></th></tr>" + DM.map(function (d, i) {
+      var left = Math.round((d.exp - today) / 864e5), st = left <= 30 ? ["warn", "⚠️ Segera perpanjang"] : ["ok", "✔ Aktif"];
+      return "<tr><td>" + d.n + "</td><td>" + d.exp.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) + '</td><td class="num">' + left + ' hari</td><td><span class="pill pill--' + st[0] + '">' + st[1] + "</span></td><td>" + (left <= 30 ? '<button class="btn btn--sm" data-rn="' + i + '">Perpanjang 1 tahun</button>' : "") + "</td></tr>";
+    }).join("");
+  }
+  $("#dm").addEventListener("click", function (e) { var b = e.target.closest("[data-rn]"); if (!b) return; var d = DM[+b.dataset.rn]; d.exp = new Date(d.exp.getTime() + 365 * 864e5); renderDm(); Kit.toast(d.n + " diperpanjang 1 tahun (simulasi)."); });
+  renderDm();
+
+  // A-05
+  function seo() {
+    var kw = $("#kw").value.trim().toLowerCase(), ti = $("#ti").value.trim(), de = $("#de").value.trim();
+    var C = [
+      [ti.toLowerCase().indexOf(kw) >= 0 && kw, "Kata kunci ada di judul"],
+      [ti.length >= 30 && ti.length <= 60, "Panjang judul 30–60 karakter (sekarang " + ti.length + ")"],
+      [de.toLowerCase().indexOf(kw) >= 0 && kw, "Kata kunci ada di deskripsi"],
+      [de.length >= 120 && de.length <= 160, "Panjang deskripsi 120–160 karakter (sekarang " + de.length + ")"],
+      [/bandung|jakarta|surabaya|medan|semarang/i.test(ti + de), "Menyebut lokasi (penting untuk SEO lokal)"],
+      [/hubungi|buat janji|pesan|daftar|konsultasi/i.test(de), "Ada ajakan bertindak (call to action)"]
+    ];
+    var ok = C.filter(function (c) { return c[0]; }).length, score = Math.round(ok / C.length * 100);
+    $("#chk").innerHTML = C.map(function (c) { return "<li>" + (c[0] ? "✅ " : "❌ ") + c[1] + "</li>"; }).join("");
+    $("#sc").textContent = score;
+    $("#serp").innerHTML = '<div class="u">senyumsehat-contoh.id › layanan</div><div class="t">' + esc(ti.length > 60 ? ti.slice(0, 57) + "…" : ti || "(tanpa judul)") + '</div><div class="d">' + esc(de.length > 160 ? de.slice(0, 157) + "…" : de) + "</div>";
+    $("#gbp").innerHTML = "<h4>Klinik Gigi Senyum Sehat</h4>" + (score >= 80 ? '<div>⭐ 4,8 (126 ulasan, contoh) · Dokter gigi</div><div style="margin:6px 0">📍 Jl. Contoh No. 1, Bandung · 🕘 Buka hingga 20.00</div><div class="row-btns"><span class="pill pill--info">Telepon</span><span class="pill pill--info">Rute</span><span class="pill pill--info">Situs web</span><span class="pill pill--info">WhatsApp</span></div>' : '<div class="notice">Profil belum diverifikasi — alamat, jam buka & foto belum lengkap.</div>');
+  }
+  ["#kw", "#ti", "#de"].forEach(function (s) { $(s).addEventListener("input", seo); });
+  $("#fix").addEventListener("click", function () {
+    $("#ti").value = "Dokter Gigi Bandung — Klinik Senyum Sehat, Buka s.d. 20.00";
+    $("#de").value = "Dokter gigi Bandung untuk seluruh keluarga: scaling, tambal estetik, kawat gigi & perawatan anak. Buat janji via WhatsApp hari ini.";
+    seo(); Kit.toast("Judul & deskripsi dioptimalkan + Google Business Profile diverifikasi.");
+  });
+  seo();
+  Kit.tabs(null, "halaman");
+})();
+</script>
+</body>
+</html>

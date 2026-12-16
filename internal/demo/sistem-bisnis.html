@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Demo Sistem Bisnis / ERP — Portal Internal</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body data-root="../" data-title="Sistem Bisnis Kustom / ERP" data-codes="S-02, S-03, P-05" data-desc="Contoh sistem untuk distributor fiktif “CV Sumber Rejeki (contoh)” dengan 3 cabang: CRM penjualan, stok multi-cabang, laporan, serta (paket Enterprise) persetujuan bertingkat & audit log.">
+<header id="kit-top"></header>
+<main class="dwrap">
+  <div id="kit-head"></div>
+  <div class="row-btns" style="margin-bottom:12px"><b>Paket:</b>
+    <button class="btn btn--sm" data-tier="menengah">S-02 Menengah</button>
+    <button class="btn btn--sm btn--ghost" data-tier="enterprise">S-03 Enterprise / ERP</button>
+    <span class="notice" style="font-size:.85rem">S-01 (sistem dasar) → lihat <a href="../demo-minimarket.html">Demo Minimarket</a></span>
+  </div>
+  <div class="dtabs" role="tablist">
+    <button data-tab="crm">🤝 CRM Penjualan</button>
+    <button data-tab="cabang">🏬 Stok Multi-Cabang</button>
+    <button data-tab="laporan">📈 Laporan</button>
+    <button data-tab="approval">✅ Persetujuan <small>Enterprise</small></button>
+    <button data-tab="audit">🕘 Audit Log <small>Enterprise</small></button>
+  </div>
+
+  <section data-panel="crm">
+    <p class="notice" style="margin-top:0">Geser prospek ke tahap berikutnya dengan tombol →. Nilai pipeline dihitung otomatis.</p>
+    <div class="grid-cards" id="crmKpi" style="margin-bottom:12px"></div>
+    <div class="kanban" id="kanban"></div>
+  </section>
+
+  <section data-panel="cabang">
+    <div class="split">
+      <div class="card"><h2>Stok per cabang</h2><div style="overflow:auto"><table class="t" id="stokTbl"></table></div></div>
+      <div class="card f"><h2>Transfer stok antar cabang</h2>
+        <label for="tfItem">Barang</label><select id="tfItem"></select>
+        <label for="tfFrom">Dari</label><select id="tfFrom"></select>
+        <label for="tfTo">Ke</label><select id="tfTo"></select>
+        <label for="tfQty">Jumlah</label><input id="tfQty" type="number" min="1" value="20">
+        <button class="btn" id="tfGo" style="margin-top:12px;width:100%">Buat transfer</button>
+        <p class="notice" id="tfNote" style="font-size:.82rem"></p>
+      </div>
+    </div>
+  </section>
+
+  <section data-panel="laporan">
+    <div class="card"><h2>Penjualan 12 bulan <small>— semua cabang, data contoh</small></h2>
+      <div class="row-btns" style="margin-bottom:8px"><button class="btn btn--sm btn--ghost" id="tblToggle">Lihat sebagai tabel</button><button class="btn btn--sm" id="csv">⬇ Export CSV (Excel)</button></div>
+      <div id="salesChart"></div><div id="salesTbl" class="hidden"></div>
+    </div>
+  </section>
+
+  <section data-panel="approval">
+    <div id="apLock" class="locked-note hidden">🔒 Persetujuan bertingkat termasuk paket S-03 Enterprise. Pilih paket Enterprise di atas untuk mencoba.</div>
+    <div id="apBody">
+      <div class="split">
+        <div class="card"><h2>Purchase Order menunggu persetujuan</h2><div style="overflow:auto"><table class="t" id="poTbl"></table></div></div>
+        <div class="card f"><h2>Ajukan PO baru</h2>
+          <label for="poSup">Supplier</label><input id="poSup" value="PT Pemasok Contoh">
+          <label for="poVal">Nilai PO (Rp)</label><input id="poVal" type="number" value="75000000">
+          <p class="notice" style="font-size:.8rem">Aturan contoh: ≤ Rp 25 jt cukup Manajer Gudang; &gt; Rp 25 jt perlu Manajer Gudang → Direktur Keuangan.</p>
+          <button class="btn" id="poNew" style="width:100%">Ajukan</button>
+          <label for="asWho" style="margin-top:16px">Bertindak sebagai</label><select id="asWho"><option>Manajer Gudang</option><option>Direktur Keuangan</option></select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-panel="audit">
+    <div id="auLock" class="locked-note hidden">🔒 Audit log termasuk paket S-03 Enterprise.</div>
+    <div class="card" id="auBody"><h2>Audit log <small>— siapa mengubah apa & kapan (tidak bisa dihapus)</small></h2><div class="console" id="audit"></div></div>
+  </section>
+</main>
+<script src="../assets/data.enc.js"></script>
+<script src="../assets/auth.js"></script>
+<script src="../assets/demo-kit.js"></script>
+<script>
+(function () {
+  if (!window.Kit) return;
+  var $ = Kit.$, esc = Kit.esc, rp = Kit.rp;
+  var tier = Kit.param("tier") === "enterprise" ? "enterprise" : "menengah";
+  var LOG = [];
+  function log(user, act) { var d = new Date(); LOG.push(("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2) + "  " + user.padEnd(18) + act); renderAudit(); }
+
+  // CRM
+  var STG = ["Prospek", "Penawaran", "Negosiasi", "Deal"];
+  var DEALS = [
+    { n: "Toko Makmur (contoh)", v: 18500000, s: 0, sales: "Wati" }, { n: "Warung Bu Siti (contoh)", v: 6200000, s: 0, sales: "Bayu" },
+    { n: "Minimarket Sejahtera (contoh)", v: 42000000, s: 1, sales: "Wati" }, { n: "Kios Pasar Baru (contoh)", v: 9800000, s: 2, sales: "Bayu" },
+    { n: "Grosir Abadi (contoh)", v: 65000000, s: 2, sales: "Wati" }, { n: "Toko Berkah (contoh)", v: 23000000, s: 3, sales: "Bayu" }
+  ];
+  function renderCrm() {
+    var open = DEALS.filter(function (d) { return d.s < 3; }), won = DEALS.filter(function (d) { return d.s === 3; });
+    $("#crmKpi").innerHTML = '<div class="mini"><small>Nilai pipeline aktif</small><b class="num">' + rp(open.reduce(function (a, d) { return a + d.v; }, 0)) + '</b></div><div class="mini"><small>Deal bulan ini</small><b class="num">' + rp(won.reduce(function (a, d) { return a + d.v; }, 0)) + '</b><span>' + won.length + ' pelanggan</span></div><div class="mini"><small>Win rate</small><b>' + Math.round(won.length / DEALS.length * 100) + "%</b></div>";
+    $("#kanban").innerHTML = STG.map(function (s, k) {
+      var ds = DEALS.map(function (d, i) { d.i = i; return d; }).filter(function (d) { return d.s === k; });
+      return '<div class="kcol"><h4>' + s + "<span>" + ds.length + "</span></h4>" + ds.map(function (d) {
+        return '<div class="kcard"><b>' + esc(d.n) + "</b><small>Sales: " + d.sales + '</small><div class="row"><span class="num">' + rp(d.v) + "</span>" + (k < 3 ? '<button class="btn btn--sm btn--ghost" data-mv="' + d.i + '" aria-label="Pindahkan ke ' + STG[k + 1] + '">→</button>' : "🎉") + "</div></div>";
+      }).join("") + "</div>";
+    }).join("");
+  }
+  $("#kanban").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-mv]"); if (!b) return; var d = DEALS[+b.dataset.mv]; d.s++;
+    log(d.sales + " (sales)", "CRM: " + d.n + " → " + STG[d.s]);
+    if (d.s === 3) Kit.toast("🎉 Deal! Faktur penjualan dibuat otomatis untuk " + d.n);
+    renderCrm();
+  });
+
+  // Stok multi-cabang
+  var BR = ["Gudang Pusat", "Cabang Timur", "Cabang Barat"];
+  var IT = [{ n: "Beras Premium 5kg", q: [420, 35, 60], min: 40 }, { n: "Minyak Goreng 2L", q: [300, 80, 18], min: 30 }, { n: "Gula Pasir 1kg", q: [510, 120, 95], min: 50 }, { n: "Tepung Terigu 1kg", q: [260, 22, 40], min: 30 }, { n: "Susu UHT 1L (dus)", q: [90, 14, 25], min: 15 }];
+  function renderStok() {
+    $("#stokTbl").innerHTML = "<tr><th>Barang</th>" + BR.map(function (b) { return "<th>" + b + "</th>"; }).join("") + "<th>Total</th></tr>" + IT.map(function (it) {
+      return "<tr><td>" + esc(it.n) + "</td>" + it.q.map(function (q) { return '<td class="num">' + q + (q < it.min ? ' <span class="pill pill--warn">⚠ Menipis</span>' : "") + "</td>"; }).join("") + '<td class="num"><b>' + it.q.reduce(function (a, b) { return a + b; }, 0) + "</b></td></tr>";
+    }).join("");
+  }
+  $("#tfItem").innerHTML = IT.map(function (it, i) { return '<option value="' + i + '">' + esc(it.n) + "</option>"; }).join("");
+  $("#tfFrom").innerHTML = BR.map(function (b, i) { return '<option value="' + i + '">' + b + "</option>"; }).join("");
+  $("#tfTo").innerHTML = BR.map(function (b, i) { return '<option value="' + i + '"' + (i === 2 ? " selected" : "") + ">" + b + "</option>"; }).join("");
+  $("#tfItem").value = "1";
+  $("#tfGo").addEventListener("click", function () {
+    var it = IT[+$("#tfItem").value], f = +$("#tfFrom").value, t = +$("#tfTo").value, q = Math.floor(+$("#tfQty").value);
+    if (f === t) { Kit.toast("Cabang asal dan tujuan tidak boleh sama."); return; }
+    if (!(q > 0) || q > it.q[f]) { Kit.toast("Jumlah tidak valid / melebihi stok di " + BR[f] + "."); return; }
+    it.q[f] -= q; it.q[t] += q; renderStok();
+    $("#tfNote").textContent = "✔ Surat jalan TRF-" + (300 + LOG.length) + " dibuat: " + q + " × " + it.n + " dari " + BR[f] + " ke " + BR[t] + ".";
+    log("Admin Gudang", "Transfer " + q + " × " + it.n + " " + BR[f] + " → " + BR[t]);
+  });
+
+  // Laporan
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  var SALES = [612, 580, 655, 702, 690, 744, 768, 731, 805, 842, 870, 915].map(function (v) { return v * 1e6; });
+  var pts = SALES.map(function (v, i) { return { x: MONTHS[i], y: v }; });
+  function jt(v) { return "Rp " + Math.round(v / 1e6) + " jt"; }
+  function drawSales() { Kit.lineChart($("#salesChart"), pts, { height: 240, min: 500e6, max: 1000e6, padLeft: 76, label: "Penjualan bulanan 2026", fmtY: jt, fmtTip: function (v) { return rp(v); } }); }
+  $("#salesTbl").innerHTML = '<table class="t"><tr><th>Bulan</th><th>Penjualan</th></tr>' + pts.map(function (p) { return "<tr><td>" + p.x + ' 2026</td><td class="num">' + rp(p.y) + "</td></tr>"; }).join("") + "</table>";
+  $("#tblToggle").addEventListener("click", function () { var on = $("#salesTbl").classList.toggle("hidden"); $("#salesChart").classList.toggle("hidden", !on); this.textContent = on ? "Lihat sebagai tabel" : "Lihat sebagai grafik"; });
+  $("#csv").addEventListener("click", function () {
+    var csv = "Bulan;Penjualan (Rp)\n" + pts.map(function (p) { return p.x + " 2026;" + p.y; }).join("\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" })); a.download = "laporan-penjualan-contoh.csv"; a.click();
+    log("Pak Hendra (owner)", "Export laporan penjualan 12 bulan (CSV)"); Kit.toast("File CSV diunduh — bisa dibuka di Excel.");
+  });
+
+  // Approval
+  var PO = [{ no: "PO-0081", sup: "PT Pemasok Contoh", v: 18000000, need: ["Manajer Gudang"], ok: [] }, { no: "PO-0082", sup: "UD Sumber Contoh", v: 96000000, need: ["Manajer Gudang", "Direktur Keuangan"], ok: ["Manajer Gudang"] }];
+  function renderPo() {
+    $("#poTbl").innerHTML = "<tr><th>No.</th><th>Supplier</th><th>Nilai</th><th>Alur persetujuan</th><th>Aksi</th></tr>" + PO.map(function (p, i) {
+      var done = p.ok.length === p.need.length, rej = p.rej, next = p.need[p.ok.length];
+      return "<tr><td><b>" + p.no + "</b></td><td>" + esc(p.sup) + '</td><td class="num">' + rp(p.v) + "</td><td>" + p.need.map(function (n) { return (p.ok.indexOf(n) >= 0 ? "✅ " : rej ? "⛔ " : "⏳ ") + n; }).join("<br>") + "</td><td>" +
+        (rej ? '<span class="pill pill--bad">Ditolak</span>' : done ? '<span class="pill pill--ok">Disetujui</span>' : '<div class="row-btns"><button class="btn btn--sm" data-ap="' + i + '">Setujui</button><button class="btn btn--sm btn--danger" data-rj="' + i + '">Tolak</button></div><small class="notice">Menunggu: ' + next + "</small>") + "</td></tr>";
+    }).join("");
+  }
+  $("#poTbl").addEventListener("click", function (e) {
+    var a = e.target.closest("[data-ap]"), r = e.target.closest("[data-rj]"), who = $("#asWho").value;
+    var p = PO[a ? +a.dataset.ap : r ? +r.dataset.rj : -1]; if (!p) return;
+    var next = p.need[p.ok.length];
+    if (who !== next) { Kit.toast("⛔ Akses ditolak: " + p.no + " saat ini menunggu " + next + ", bukan " + who + "."); log(who, "GAGAL menyetujui " + p.no + " (bukan gilirannya)"); return; }
+    if (a) { p.ok.push(who); log(who, "Menyetujui " + p.no + " (" + rp(p.v) + ")"); Kit.toast(p.ok.length === p.need.length ? "✅ " + p.no + " disetujui penuh. PO dikirim ke supplier." : "Disetujui. Diteruskan ke " + p.need[p.ok.length] + "."); }
+    else { p.rej = true; log(who, "Menolak " + p.no); Kit.toast(p.no + " ditolak."); }
+    renderPo();
+  });
+  $("#poNew").addEventListener("click", function () {
+    var v = +$("#poVal").value; if (!(v > 0)) return;
+    var p = { no: "PO-00" + (83 + PO.length - 2), sup: $("#poSup").value, v: v, need: v > 25e6 ? ["Manajer Gudang", "Direktur Keuangan"] : ["Manajer Gudang"], ok: [] };
+    PO.push(p); log("Staf Pembelian", "Mengajukan " + p.no + " " + rp(v)); renderPo(); Kit.toast(p.no + " diajukan · perlu " + p.need.length + " level persetujuan.");
+  });
+
+  function renderAudit() { var el = $("#audit"); if (el) el.textContent = LOG.length ? LOG.slice().reverse().join("\n") : "Belum ada aktivitas. Coba lakukan sesuatu di tab lain."; }
+
+  function applyTier() {
+    var ent = tier === "enterprise";
+    Kit.$$("[data-tier]").forEach(function (b) { b.classList.toggle("btn--ghost", b.dataset.tier !== tier); });
+    $("#apLock").classList.toggle("hidden", ent); $("#apBody").classList.toggle("lock", !ent);
+    $("#auLock").classList.toggle("hidden", ent); $("#auBody").classList.toggle("lock", !ent);
+  }
+  Kit.$$("[data-tier]").forEach(function (b) { b.addEventListener("click", function () { tier = b.dataset.tier; applyTier(); }); });
+  log("Sistem", "Sesi demo dimulai");
+  renderCrm(); renderStok(); renderPo(); applyTier();
+  Kit.tabs(function (n) { if (n === "laporan") drawSales(); }, "crm");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Demo Website Company Profile — Portal Internal</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  .site { font-family: Georgia, "Times New Roman", serif; color: #1f2a37; }
+  .site nav { display: flex; align-items: center; gap: 18px; padding: 14px 26px; border-bottom: 1px solid #eee; position: sticky; top: 0; background: #fff; z-index: 2; font-family: var(--font); }
+  .site nav .brand { font-weight: 800; color: #0f766e; margin-right: auto; }
+  .site nav a { color: #334155; text-decoration: none; font-size: .9rem; cursor: pointer; }
+  .site nav a.on { color: #0f766e; font-weight: 700; }
+  .site .lang { border: 1px solid #ccc; border-radius: 6px; padding: 2px 8px; font-size: .78rem; cursor: pointer; background: #fff; }
+  .site .hero { padding: 56px 26px; background: linear-gradient(135deg, #ecfdf5, #f0f9ff); }
+  .site .hero h2 { font-size: 2.1rem; margin: 0 0 10px; max-width: 560px; line-height: 1.15; }
+  .site .hero p { margin: 0 0 18px; max-width: 520px; font-family: var(--font); color: #475569; }
+  .site .cta { background: #0f766e; color: #fff; border: 0; padding: 11px 18px; border-radius: 10px; font-family: var(--font); font-weight: 700; cursor: pointer; }
+  .site section { padding: 34px 26px; font-family: var(--font); }
+  .site h3 { font-family: Georgia, serif; font-size: 1.4rem; margin: 0 0 14px; }
+  .site .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .site .box { border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; font-size: .88rem; }
+  .site .box b { display: block; margin-bottom: 4px; }
+  .site .quote { background: #f8fafc; border-left: 4px solid #0f766e; padding: 12px 16px; font-style: italic; margin: 0 0 10px; }
+  .site form { display: grid; gap: 8px; max-width: 420px; }
+  .site input, .site textarea { border: 1px solid #d1d5db; border-radius: 8px; padding: 9px 11px; }
+  .site footer { background: #0f172a; color: #cbd5e1; padding: 18px 26px; font-family: var(--font); font-size: .8rem; }
+  .site .wa { position: sticky; bottom: 14px; margin: -60px 14px 14px auto; width: 48px; height: 48px; border-radius: 50%; background: #22c55e; color: #fff; display: grid; place-items: center; font-size: 1.3rem; box-shadow: 0 8px 18px rgba(0,0,0,.25); cursor: pointer; border: 0; }
+  .site .post { border-bottom: 1px solid #eee; padding: 10px 0; }
+  .site .post small { color: #64748b; }
+  .cms label { display: block; font-size: .8rem; font-weight: 700; margin: 10px 0 4px; color: var(--ink-2); }
+  .cms input, .cms textarea, .cms select { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .browser--mobile .site .hero h2 { font-size: 1.5rem; }
+  .browser--mobile .site nav a:not(.brand) { display: none; }
+  .browser--mobile .site nav .burger { display: inline; }
+  .site nav .burger { display: none; }
+</style>
+</head>
+<body data-root="../" data-title="Website Company Profile" data-codes="W-01, W-02, A-01" data-desc="Contoh website untuk klien fiktif “Klinik Gigi Senyum Sehat”. Pilih paket untuk melihat bedanya: Starter (s.d. 5 halaman, isi dikelola tim kami) vs Profesional (s.d. 10 halaman, CMS, 2 bahasa, blog).">
+<header id="kit-top"></header>
+<main class="dwrap">
+  <div id="kit-head"></div>
+  <div class="dtabs" role="tablist">
+    <button data-tab="starter">W-01 Starter <small>s.d. 5 halaman</small></button>
+    <button data-tab="pro">W-02 Profesional <small>CMS + 2 bahasa + blog</small></button>
+  </div>
+  <div data-panel="starter"></div><div data-panel="pro"></div>
+  <div class="split">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div class="viewport-toggle"><button class="btn btn--sm" id="vDesk">🖥️ Desktop</button><button class="btn btn--sm btn--ghost" id="vMob">📱 HP</button></div>
+        <span class="pill pill--info" id="tierPill"></span>
+      </div>
+      <div class="browser" id="browser">
+        <div class="browser__bar"><i></i><i></i><i></i><div class="browser__url" id="url">senyumsehat-contoh.id</div></div>
+        <div class="browser__body"><div class="site" id="site"></div></div>
+      </div>
+    </div>
+    <aside>
+      <div class="side-note" id="cmsBox">
+        <h3>✏️ Panel CMS (admin klien)</h3>
+        <div class="cms" id="cms"></div>
+      </div>
+      <div class="side-note" style="margin-top:12px">
+        <h3>Yang didapat klien</h3>
+        <ul id="incl"></ul>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="../assets/data.enc.js"></script>
+<script src="../assets/auth.js"></script>
+<script src="../assets/demo-kit.js"></script>
+<script>
+(function () {
+  if (!window.Kit) return;
+  var $ = Kit.$, esc = Kit.esc;
+  var tier = Kit.param("paket") === "pro" ? "pro" : "starter", lang = "id", page = "home";
+  var C = {
+    title: { id: "Senyum sehat dimulai dari perawatan yang nyaman", en: "A healthy smile starts with comfortable care" },
+    tag: { id: "Dokter gigi berpengalaman, peralatan modern, dan jadwal fleksibel untuk seluruh keluarga.", en: "Experienced dentists, modern equipment and flexible schedules for the whole family." },
+    services: [["Scaling & Pembersihan", "Cleaning & Scaling"], ["Tambal Gigi Estetik", "Aesthetic Fillings"], ["Kawat Gigi", "Braces"], ["Perawatan Anak", "Kids Dental Care"]],
+    posts: [{ t: "5 Kebiasaan Sederhana Menjaga Gigi Anak", d: "12 Nov 2026" }, { t: "Kapan Waktu Tepat Scaling?", d: "28 Okt 2026" }],
+    pages: []
+  };
+  var T = { id: { home: "Beranda", about: "Tentang", svc: "Layanan", blog: "Blog", contact: "Kontak", book: "Buat Janji via WhatsApp", ours: "Layanan Kami", say: "Kata Pasien", send: "Kirim Pesan", name: "Nama", msg: "Pesan" },
+            en: { home: "Home", about: "About", svc: "Services", blog: "Blog", contact: "Contact", book: "Book via WhatsApp", ours: "Our Services", say: "Patient Stories", send: "Send Message", name: "Name", msg: "Message" } };
+  function t(k) { return T[lang][k]; }
+  function L(o) { return tier === "pro" ? o[lang] : o.id; }
+
+  function render() {
+    var s = $("#site"), h = "";
+    var navItems = tier === "pro" ? ["home", "about", "svc", "blog", "contact"] : [];
+    h += '<nav><span class="brand">🦷 Senyum Sehat</span>' +
+      (tier === "pro" ? navItems.map(function (k) { return '<a data-go="' + k + '" class="' + (page === k ? "on" : "") + '">' + t(k) + "</a>"; }).join("") +
+        C.pages.map(function (p, i) { return '<a data-go="x' + i + '" class="' + (page === "x" + i ? "on" : "") + '">' + esc(p) + "</a>"; }).join("") +
+        '<button class="lang" id="langBtn">' + (lang === "id" ? "EN" : "ID") + "</button>"
+        : '<a href="#layanan" data-scroll="lay">Layanan</a><a data-scroll="kon">Kontak</a>') + '<span class="burger">☰</span></nav>';
+    var showAll = tier === "starter" || page === "home";
+    if (showAll || page === "about") h += '<div class="hero"><h2>' + esc(L(C.title)) + "</h2><p>" + esc(L(C.tag)) + '</p><button class="cta" data-wa="1">' + (tier === "pro" ? t("book") : "Buat Janji via WhatsApp") + "</button></div>";
+    if (page === "about") h += "<section><h3>" + t("about") + "</h3><p>" + (lang === "id" ? "Berdiri sejak 2015, melayani lebih dari 8.000 pasien (data contoh)." : "Founded in 2015, serving 8,000+ patients (sample data).") + "</p></section>";
+    if (showAll || page === "svc") h += '<section id="lay"><h3>' + (tier === "pro" ? t("ours") : "Layanan Kami") + '</h3><div class="cols">' +
+      C.services.map(function (x) { return '<div class="box"><b>' + esc(tier === "pro" && lang === "en" ? x[1] : x[0]) + "</b>" + (lang === "id" ? "Konsultasi gratis untuk pasien baru." : "Free consultation for new patients.") + "</div>"; }).join("") + "</div></section>";
+    if (showAll) h += "<section><h3>" + (tier === "pro" ? t("say") : "Kata Pasien") + '</h3><p class="quote">“Dokternya ramah, anak saya tidak takut lagi ke dokter gigi.” — Ibu R. (contoh)</p></section>';
+    if (tier === "pro" && (page === "blog" || page === "home")) h += "<section><h3>" + t("blog") + "</h3>" + C.posts.map(function (p) { return '<div class="post"><b>' + esc(p.t) + "</b><br><small>" + esc(p.d) + "</small></div>"; }).join("") + "</section>";
+    if (/^x\d+$/.test(page)) h += "<section><h3>" + esc(C.pages[+page.slice(1)]) + "</h3><p>Halaman baru hasil add-on A-01. Isi dapat diedit dari CMS.</p></section>";
+    if (showAll || page === "contact") h += '<section id="kon"><h3>' + (tier === "pro" ? t("contact") : "Kontak") + '</h3><form id="cform"><input required placeholder="' + (tier === "pro" ? t("name") : "Nama") + '"><textarea required rows="3" placeholder="' + (tier === "pro" ? t("msg") : "Pesan") + '"></textarea><button class="cta">' + (tier === "pro" ? t("send") : "Kirim Pesan") + "</button></form></section>";
+    h += "<footer>© 2026 Klinik Gigi Senyum Sehat (klien contoh) · Jl. Contoh No. 1 · Dibuat oleh Kode Nusa Digital</footer><button class=\"wa\" data-wa=\"1\" aria-label=\"WhatsApp\">💬</button>";
+    s.innerHTML = h;
+    $("#url").textContent = "senyumsehat-contoh.id" + (tier === "pro" ? (lang === "en" ? "/en" : "") + (page !== "home" ? "/" + page : "") : "");
+  }
+  $("#site").addEventListener("click", function (e) {
+    var a = e.target.closest("[data-go]"), w = e.target.closest("[data-wa]"), sc = e.target.closest("[data-scroll]");
+    if (a) { page = a.getAttribute("data-go"); render(); }
+    if (w) Kit.toast("📲 Membuka WhatsApp klinik dengan pesan: “Halo, saya ingin buat janji…”");
+    if (sc) { e.preventDefault(); var el = $("#" + sc.getAttribute("data-scroll")); if (el) el.scrollIntoView({ behavior: "smooth" }); }
+    if (e.target.id === "langBtn") { lang = lang === "id" ? "en" : "id"; render(); }
+  });
+  $("#site").addEventListener("submit", function (e) { e.preventDefault(); e.target.reset(); Kit.toast("✅ Pesan terkirim ke email klinik (simulasi)."); });
+
+  function renderCms() {
+    var box = $("#cms");
+    if (tier === "starter") {
+      box.innerHTML = '<div class="locked-note">🔒 Paket Starter tidak termasuk CMS. Perubahan konten dikerjakan tim kami. Upgrade ke W-02 untuk edit sendiri.</div>';
+    } else {
+      box.innerHTML = '<label>Judul utama (' + lang.toUpperCase() + ')</label><input id="eTitle"><label>Deskripsi (' + lang.toUpperCase() + ')</label><textarea id="eTag" rows="3"></textarea>' +
+        '<label>Tulis artikel blog</label><input id="ePost" placeholder="Judul artikel…"><button class="btn btn--sm" id="addPost" style="margin-top:8px">Terbitkan artikel</button>' +
+        '<label>Add-on A-01: tambah halaman</label><input id="ePage" placeholder="mis. Promo, Galeri, Karier"><button class="btn btn--sm btn--ghost" id="addPage" style="margin-top:8px">+ Tambah halaman</button>';
+      $("#eTitle").value = C.title[lang]; $("#eTag").value = C.tag[lang];
+      $("#eTitle").addEventListener("input", function () { C.title[lang] = this.value; render(); });
+      $("#eTag").addEventListener("input", function () { C.tag[lang] = this.value; render(); });
+      $("#addPost").addEventListener("click", function () { var v = $("#ePost").value.trim(); if (!v) return; C.posts.unshift({ t: v, d: "Hari ini" }); page = "blog"; $("#ePost").value = ""; render(); Kit.toast("Artikel terbit dan langsung tampil di website."); });
+      $("#addPage").addEventListener("click", function () { var v = $("#ePage").value.trim(); if (!v) return; C.pages.push(v); page = "x" + (C.pages.length - 1); $("#ePage").value = ""; render(); Kit.toast("Halaman “" + v + "” ditambahkan ke menu."); });
+    }
+    $("#incl").innerHTML = (tier === "starter"
+      ? ["S.d. 5 halaman, desain responsif", "Tombol WhatsApp & form kontak", "SEO dasar", "Domain + hosting + SSL 1 tahun"]
+      : ["S.d. 10 halaman", "CMS: klien edit konten & blog sendiri", "2 bahasa (ID/EN)", "Blog", "SEO on-page"]
+    ).map(function (x) { return "<li>" + x + "</li>"; }).join("");
+    $("#tierPill").textContent = tier === "pro" ? "Paket W-02 Profesional" : "Paket W-01 Starter";
+  }
+  Kit.tabs(function (name) { tier = name; page = "home"; if (tier === "starter") lang = "id"; render(); renderCms(); }, tier);
+  $("#vDesk").addEventListener("click", function () { $("#browser").classList.remove("browser--mobile"); this.classList.remove("btn--ghost"); $("#vMob").classList.add("btn--ghost"); });
+  $("#vMob").addEventListener("click", function () { $("#browser").classList.add("browser--mobile"); this.classList.remove("btn--ghost"); $("#vDesk").classList.add("btn--ghost"); });
+  // re-render CMS fields when language toggles
+  $("#site").addEventListener("click", function (e) { if (e.target.id === "langBtn") renderCms(); });
+})();
+</script>
+</body>
+</html>

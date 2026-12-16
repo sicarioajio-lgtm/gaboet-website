@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Galeri Demo Layanan — Portal Internal Kode Nusa Digital</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/portal.css">
+<link rel="stylesheet" href="assets/demo.css">
+<style>
+  .gal-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .gal-tools input, .gal-tools select { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: #fff; min-width: 220px; }
+  .gal-cat { margin: 22px 0 10px; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .gcard { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s, box-shadow .15s; }
+  .gcard:hover, .gcard:focus-visible { border-color: var(--brand); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .gcard b { font-size: 1rem; }
+  .gcard p { margin: 0; color: var(--ink-2); font-size: .88rem; flex: 1; }
+  .gcard .go { color: var(--brand-dark); font-weight: 700; font-size: .88rem; }
+  .howto { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; font-size: .9rem; color: var(--ink-2); }
+</style>
+</head>
+<body data-root="" data-title="Galeri Demo Layanan" data-desc="Satu demo interaktif untuk setiap item yang kita tawarkan. Pakai saat presentasi ke calon klien: buka demo item yang sedang dibahas, lalu biarkan klien mencobanya." data-codes="34 item">
+<header id="kit-top"></header>
+<main class="dwrap">
+  <div id="kit-head"></div>
+  <div class="howto"><b>Tips presentasi:</b> semua data di demo adalah <b>contoh</b> (bukan klien nyata) dan tidak menampilkan harga internal, jadi aman diperlihatkan ke klien lewat layar. Demo berjalan di browser tanpa server; data contoh direset saat halaman dimuat ulang.</div>
+  <div class="gal-tools" style="margin-top:16px">
+    <input id="q" type="search" placeholder="Cari kode / nama layanan…" aria-label="Cari demo">
+    <select id="cat" aria-label="Filter kategori"><option value="">Semua kategori</option></select>
+  </div>
+  <div id="list"></div>
+</main>
+<script src="assets/data.enc.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/demos.js"></script>
+<script src="assets/demo-kit.js"></script>
+<script>
+(function () {
+  if (!window.Kit) return;
+  var D = window.KND_DEMOS, cats = [];
+  D.forEach(function (d) { if (cats.indexOf(d.kategori) < 0) cats.push(d.kategori); });
+  Kit.$("#cat").innerHTML += cats.map(function (c) { return "<option>" + Kit.esc(c) + "</option>"; }).join("");
+  function render() {
+    var q = Kit.$("#q").value.trim().toLowerCase(), c = Kit.$("#cat").value, html = "", last = null, open = false;
+    D.forEach(function (d) {
+      if (c && d.kategori !== c) return;
+      if (q && (d.kode + " " + d.nama + " " + d.coba).toLowerCase().indexOf(q) < 0) return;
+      if (d.kategori !== last) { if (open) html += "</div>"; html += '<div class="gal-cat">' + Kit.esc(d.kategori) + '</div><div class="gal">'; open = true; last = d.kategori; }
+      html += '<a class="gcard" href="' + Kit.esc(d.url) + '"><span class="pill pill--info" style="align-self:flex-start">' + Kit.esc(d.kode) + "</span><b>" + Kit.esc(d.nama) +
+        "</b><p>" + Kit.esc(d.coba) + '</p><span class="go">Buka demo →</span></a>';
+    });
+    if (open) html += "</div>";
+    Kit.$("#list").innerHTML = html || '<p class="howto">Tidak ada demo yang cocok.</p>';
+  }
+  Kit.$("#q").addEventListener("input", render);
+  Kit.$("#cat").addEventListener("change", render);
+  render();
+})();
+</script>
+</body>
+</html>

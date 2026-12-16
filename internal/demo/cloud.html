@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Demo Cloud &amp; DevOps — Portal Internal</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  .checks li { list-style: none; margin: 7px 0; font-size: .9rem; }
+  .checks { padding: 0; margin: 0; }
+  .pods { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; margin-top: 12px; }
+  .pod { border: 2px solid #22c55e; background: var(--ok-bg); border-radius: 10px; padding: 8px 6px; text-align: center; font-size: .74rem; font-weight: 700; transition: all .3s; }
+  .pod.new { border-color: var(--brand); background: rgba(99,102,241,.08); }
+  .pod.dead { border-color: #ef4444; background: var(--bad-bg); }
+  .pod b { display: block; font-size: 1rem; }
+  input[type=range] { width: 100%; accent-color: var(--brand); }
+  .mig li { list-style: none; display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: .9rem; }
+  .mig { padding: 0; margin: 0 0 12px; }
+  .mig .ic { width: 24px; text-align: center; }
+</style>
+</head>
+<body data-root="../" data-title="Cloud &amp; DevOps" data-codes="C-01, C-02, C-03, C-04" data-desc="Simulasi pekerjaan infrastruktur yang biasanya “tidak terlihat” oleh klien: menyiapkan server, otomatisasi rilis, migrasi, dan autoscaling.">
+<header id="kit-top"></header>
+<main class="dwrap">
+  <div id="kit-head"></div>
+  <div class="dtabs" role="tablist">
+    <button data-tab="server">C-01 Setup Server</button>
+    <button data-tab="cicd">C-02 CI/CD</button>
+    <button data-tab="migrasi">C-03 Migrasi Cloud</button>
+    <button data-tab="kubernetes">C-04 Autoscaling</button>
+  </div>
+
+  <section data-panel="server" class="split--even split">
+    <div class="card"><h2>Checklist hardening & deployment</h2><ul class="checks" id="chk"></ul>
+      <button class="btn" id="runSetup" style="margin-top:14px">▶ Jalankan setup server</button></div>
+    <div><div class="console" id="con1">$ menunggu perintah…</div><div class="grid-cards" id="health" style="margin-top:12px"></div></div>
+  </section>
+
+  <section data-panel="cicd">
+    <div class="card">
+      <h2>Pipeline otomatis setiap kode di-push</h2>
+      <div class="row-btns"><button class="btn" id="push">⤴ git push (rilis fitur baru)</button>
+        <label style="font-size:.9rem"><input type="checkbox" id="bug"> Sisipkan bug (lihat pipeline menghentikan rilis)</label></div>
+      <div class="pipe" id="pipe"></div>
+      <div class="console" id="con2" style="min-height:160px">$ belum ada rilis</div>
+    </div>
+  </section>
+
+  <section data-panel="migrasi">
+    <div class="split--even split">
+      <div class="card"><h2>Rencana migrasi: server kantor → cloud</h2><ul class="mig" id="mig"></ul>
+        <div class="progress"><span id="migBar" style="width:0"></span></div>
+        <p class="notice" id="migTxt" style="font-size:.85rem">Data contoh: 1 aplikasi web + database 48 GB + file 120 GB.</p>
+        <button class="btn" id="migGo">▶ Mulai migrasi</button></div>
+      <div class="card"><h2>Hasil</h2><div class="grid-cards" id="migRes"><div class="mini"><small>Status</small><b>Belum mulai</b></div></div>
+        <p class="notice" style="font-size:.85rem;margin-top:12px">Data disalin di latar belakang saat sistem lama tetap berjalan. Downtime hanya saat “cutover” (perpindahan akhir), dijadwalkan di luar jam kerja.</p></div>
+    </div>
+  </section>
+
+  <section data-panel="kubernetes">
+    <div class="split">
+      <div class="card"><h2>Trafik pengguna <small>— geser untuk mensimulasikan promo / jam sibuk</small></h2>
+        <input type="range" id="traffic" min="100" max="6000" step="100" value="600" aria-label="Pengguna aktif">
+        <div class="grid-cards" id="k8kpi" style="margin-top:12px"></div>
+        <div class="pods" id="pods"></div>
+        <button class="btn btn--danger btn--sm" id="kill" style="margin-top:12px">💥 Simulasi 1 server mati</button>
+      </div>
+      <aside class="side-note"><h3>Cara kerjanya</h3><ul><li>Setiap kotak = 1 instance aplikasi (pod).</li><li>Target CPU 60%. Jika lebih, sistem menambah pod otomatis; jika sepi, dikurangi agar hemat biaya.</li><li>Jika satu pod mati, Kubernetes menggantinya sendiri (self-healing).</li><li>Biaya cloud mengikuti pemakaian.</li></ul></aside>
+    </div>
+  </section>
+</main>
+<script src="../assets/data.enc.js"></script>
+<script src="../assets/auth.js"></script>
+<script src="../assets/demo-kit.js"></script>
+<script>
+(function () {
+  if (!window.Kit) return;
+  var $ = Kit.$, sleep = Kit.sleep;
+  function out(el, line, cls) { var c = $(el); if (c.textContent.indexOf("$ ") === 0 && c.children.length === 0) c.textContent = ""; var s = document.createElement("div"); if (cls) s.className = cls; s.textContent = line; c.appendChild(s); c.scrollTop = 1e6; }
+
+  // C-01
+  var CH = ["Buat server cloud (2 vCPU, 4 GB, Ubuntu LTS)", "Update sistem & buat user non-root", "Firewall: hanya port 22, 80, 443", "Login SSH pakai kunci (password dimatikan)", "Pasang Nginx + SSL gratis (auto-renew)", "Deploy aplikasi + database", "Backup otomatis harian ke storage terpisah", "Monitoring uptime + notifikasi"];
+  function drawChk(n) { $("#chk").innerHTML = CH.map(function (c, i) { return "<li>" + (i < n ? "✅" : "⬜") + " " + c + "</li>"; }).join(""); }
+  drawChk(0);
+  $("#runSetup").addEventListener("click", async function () {
+    var b = this; b.disabled = true; $("#con1").textContent = ""; $("#health").innerHTML = "";
+    var L = [["$ provision server --region jakarta", "info"], ["✔ server 10.0.0.12 siap", "ok"], ["$ apt update && apt upgrade -y", "info"], ["✔ 142 paket diperbarui · user deploy dibuat", "ok"], ["$ ufw allow 22,80,443 && ufw enable", "info"], ["✔ firewall aktif", "ok"], ["$ sshd: PasswordAuthentication no", "info"], ["✔ login password dimatikan", "ok"], ["$ certbot --nginx -d contoh-klien.id", "info"], ["✔ SSL aktif, berlaku 90 hari, auto-renew", "ok"], ["$ deploy app v1.0.0", "info"], ["✔ aplikasi online di https://contoh-klien.id", "ok"], ["$ backup schedule daily 02:00", "info"], ["✔ backup pertama berhasil (1,2 GB)", "ok"], ["$ monitor add https://contoh-klien.id", "info"], ["✔ notifikasi ke WhatsApp/email tim aktif", "ok"]];
+    for (var i = 0; i < L.length; i++) { out("#con1", L[i][0], L[i][1]); if (i % 2) drawChk((i + 1) / 2); await sleep(380); }
+    $("#health").innerHTML = '<div class="mini"><small>Status</small><b>🟢 Online</b></div><div class="mini"><small>SSL</small><b>A+</b><span>contoh hasil uji</span></div><div class="mini"><small>Waktu muat</small><b>0,8 dtk</b></div>';
+    Kit.toast("Server siap produksi."); b.disabled = false;
+  });
+
+  // C-02
+  var ST = [["Build", "kompilasi & paket"], ["Test", "128 tes otomatis"], ["Scan keamanan", "dependensi & secret"], ["Staging", "uji di server tiruan"], ["Produksi", "rilis tanpa downtime"]];
+  var ver = 14;
+  function drawPipe(state) { $("#pipe").innerHTML = ST.map(function (s, i) { return '<div class="stage ' + (state[i] || "") + '"><b>' + s[0] + "</b><small>" + s[1] + "</small></div>" + (i < ST.length - 1 ? '<span class="arr">→</span>' : ""); }).join(""); }
+  drawPipe([]);
+  $("#push").addEventListener("click", async function () {
+    var b = this, bug = $("#bug").checked, state = []; b.disabled = true; ver++;
+    $("#con2").textContent = ""; out("#con2", "$ git push origin main  (v1." + ver + ".0)", "info");
+    for (var i = 0; i < ST.length; i++) {
+      state[i] = "run"; drawPipe(state); out("#con2", "▶ " + ST[i][0] + "…", "dim"); await sleep(900);
+      if (bug && i === 1) { state[i] = "fail"; drawPipe(state); out("#con2", "✖ 3 dari 128 tes gagal: checkout_total_test", "err"); out("#con2", "⛔ Rilis dihentikan. Produksi tetap aman di versi sebelumnya. Developer dapat notifikasi.", "warn"); Kit.toast("Bug tertangkap sebelum sampai ke pelanggan."); b.disabled = false; return; }
+      state[i] = "done"; drawPipe(state); out("#con2", "✔ " + ST[i][0] + " selesai", "ok");
+    }
+    out("#con2", "🚀 v1." + ver + ".0 live di produksi (rolling update, 0 detik downtime)", "ok"); Kit.toast("Rilis otomatis berhasil."); b.disabled = false;
+  });
+
+  // C-03
+  var MG = ["Audit sistem lama & rencana", "Siapkan infrastruktur cloud", "Salin data awal (168 GB)", "Sinkronisasi perubahan terakhir", "Cutover: arahkan domain ke cloud", "Verifikasi & monitoring 7 hari"];
+  function drawMig(n, run) { $("#mig").innerHTML = MG.map(function (m, i) { return '<li><span class="ic">' + (i < n ? "✅" : i === n && run ? "⏳" : "⬜") + "</span>" + m + "</li>"; }).join(""); }
+  drawMig(0);
+  $("#migGo").addEventListener("click", async function () {
+    var b = this; b.disabled = true;
+    for (var i = 0; i < MG.length; i++) {
+      drawMig(i, true);
+      if (i === 2) { for (var g = 0; g <= 168; g += 12) { $("#migBar").style.width = (g / 168 * 100) + "%"; $("#migTxt").textContent = "Menyalin data: " + g + " / 168 GB · sistem lama tetap melayani pengguna"; await sleep(120); } }
+      else await sleep(700);
+      if (i === 4) $("#migTxt").textContent = "Cutover Minggu 01:00 — downtime 4 menit 12 detik (contoh)";
+    }
+    drawMig(MG.length); $("#migBar").style.width = "100%";
+    $("#migRes").innerHTML = '<div class="mini"><small>Status</small><b>✅ Selesai</b></div><div class="mini"><small>Downtime</small><b>4m 12d</b><span>di luar jam kerja</span></div><div class="mini"><small>Data hilang</small><b>0</b></div><div class="mini"><small>Kecepatan aplikasi</small><b>2,3× lebih cepat</b><span>contoh hasil</span></div>';
+    b.disabled = false; Kit.toast("Migrasi selesai tanpa kehilangan data.");
+  });
+
+  // C-04
+  var pods = [], dead = -1;
+  function k8() {
+    var u = +$("#traffic").value, need = Math.min(20, Math.max(2, Math.ceil(u / 300)));
+    while (pods.length < need) pods.push({ n: pods.length, fresh: true });
+    if (pods.length > need) pods.length = need;
+    var cpu = Math.min(95, Math.round(u / pods.length / 300 * 60));
+    $("#k8kpi").innerHTML = '<div class="mini"><small>Pengguna aktif</small><b class="num">' + Kit.fmt.format(u) + '</b></div><div class="mini"><small>Pod berjalan</small><b>' + pods.length + '</b><span>min 2 · maks 20</span></div><div class="mini"><small>CPU rata-rata</small><b>' + cpu + '%</b><span>target 60%</span></div><div class="mini"><small>Waktu respons</small><b>' + (180 + Math.round(cpu * 1.2)) + ' ms</b></div>';
+    $("#pods").innerHTML = pods.map(function (p, i) { return '<div class="pod' + (i === dead ? " dead" : p.fresh ? " new" : "") + '"><b>' + (i === dead ? "✖" : "▣") + "</b>pod-" + (i + 1) + "<br>" + (i === dead ? "mati" : cpu + "%") + "</div>"; }).join("");
+    setTimeout(function () { pods.forEach(function (p) { p.fresh = false; }); }, 600);
+  }
+  $("#traffic").addEventListener("input", k8);
+  $("#kill").addEventListener("click", async function () {
+    dead = Math.floor(Math.random() * pods.length); k8(); Kit.toast("pod-" + (dead + 1) + " mati! Mendeteksi…"); await sleep(1500);
+    pods[dead].fresh = true; dead = -1; k8(); Kit.toast("✅ Pod pengganti dibuat otomatis. Pengguna tidak merasakan gangguan.");
+  });
+  k8();
+  Kit.tabs(null, "server");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Demo Maintenance &amp; Support — Portal Internal</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  .tl { list-style: none; padding: 0; margin: 0; border-left: 3px solid var(--line); }
+  .tl li { position: relative; padding: 4px 0 12px 16px; font-size: .88rem; }
+  .tl li::before { content: ""; position: absolute; left: -8px; top: 8px; width: 13px; height: 13px; border-radius: 50%; background: var(--brand); border: 2px solid #fff; }
+  .tl li.bad::before { background: #ef4444; } .tl li.ok::before { background: #22c55e; }
+  .tl b { display: block; }
+  .quota { display: flex; justify-content: space-between; font-size: .82rem; margin-bottom: 4px; }
+</style>
+</head>
+<body data-root="../" data-title="Maintenance &amp; Support Bulanan" data-codes="R-01, R-02, R-03, P-04" data-desc="Portal yang dilihat klien setiap bulan: kesehatan sistem, backup, tiket bantuan, dan bagaimana tim merespons insiden sesuai paket SLA.">
+<header id="kit-top"></header>
+<main class="dwrap">
+  <div id="kit-head"></div>
+  <div class="dtabs" role="tablist">
+    <button data-tab="basic">R-01 Basic</button>
+    <button data-tab="standard">R-02 Standard</button>
+    <button data-tab="premium">R-03 Premium SLA 24/7</button>
+  </div>
+  <div data-panel="basic"></div><div data-panel="standard"></div><div data-panel="premium"></div>
+
+  <div class="grid-cards" id="kpi"></div>
+  <div class="split" style="margin-top:14px">
+    <div class="card"><h2>Waktu respons server 30 hari <small>— arahkan kursor</small></h2>
+      <button class="btn btn--sm btn--ghost" id="tblT" style="margin-bottom:8px">Lihat sebagai tabel</button>
+      <div id="chart"></div><div id="tbl" class="hidden" style="max-height:260px;overflow:auto"></div></div>
+    <div class="card"><h2>Simulasi insiden</h2>
+      <p class="notice" style="font-size:.85rem;margin-top:0">Skenario: website klien down hari Minggu pukul 02:00.</p>
+      <button class="btn btn--danger" id="inc">💥 Jalankan skenario</button>
+      <ul class="tl" id="tl" style="margin-top:14px"></ul></div>
+  </div>
+  <div class="split--even split" style="margin-top:14px">
+    <div class="card"><h2>Backup</h2><div style="overflow:auto"><table class="t" id="bk"></table></div></div>
+    <div class="card"><h2>Tiket bantuan</h2>
+      <div class="quota"><span>Kuota jam perbaikan bulan ini</span><b id="qTxt"></b></div><div class="progress"><span id="qBar"></span></div>
+      <div class="f"><label for="tk">Ajukan tiket</label><input id="tk" value="Tambah banner promo di halaman depan"></div>
+      <button class="btn btn--sm" id="tkGo" style="margin-top:8px">Kirim tiket</button>
+      <table class="t" id="tkTbl" style="margin-top:10px"></table></div>
+  </div>
+</main>
+<script src="../assets/data.enc.js"></script>
+<script src="../assets/auth.js"></script>
+<script src="../assets/demo-kit.js"></script>
+<script>
+(function () {
+  if (!window.Kit) return;
+  var $ = Kit.$, esc = Kit.esc, sleep = Kit.sleep;
+  var T = {
+    basic: { up: "99,82%", hours: 2, bk: "Mingguan", keep: 4, resp: "2 hari kerja", mon: "Cek manual mingguan", sla: false },
+    standard: { up: "99,93%", hours: 10, bk: "Harian", keep: 14, resp: "1 hari kerja (≤ 8 jam kerja)", mon: "Monitoring otomatis 5 menit", sla: false },
+    premium: { up: "99,98%", hours: 30, bk: "Tiap 6 jam", keep: 30, resp: "< 4 jam, 24/7", mon: "Monitoring 1 menit + on-call", sla: true }
+  };
+  var tier = ["basic", "standard", "premium"].indexOf(Kit.param("tier")) >= 0 ? Kit.param("tier") : "standard";
+  var used = 0, tickets = [];
+  // deterministic sample series
+  var series = []; var d = new Date();
+  for (var i = 29; i >= 0; i--) { var x = new Date(d - i * 864e5); var v = 260 + Math.round(40 * Math.sin(i / 3) + ((i * 37) % 23)); if (i === 11) v = 610; series.push({ x: x.getDate() + "/" + (x.getMonth() + 1), y: v }); }
+
+  function render() {
+    var c = T[tier];
+    $("#kpi").innerHTML = '<div class="mini"><small>Uptime 30 hari</small><b>' + c.up + '</b><span>contoh</span></div><div class="mini"><small>Monitoring</small><b style="font-size:1rem">' + c.mon + '</b></div><div class="mini"><small>Backup</small><b>' + c.bk + "</b><span>disimpan " + c.keep + ' salinan</span></div><div class="mini"><small>Target respon tiket</small><b style="font-size:1rem">' + c.resp + "</b></div>";
+    Kit.lineChart($("#chart"), series, { height: 220, min: 0, max: 800, threshold: 500, padLeft: 60, label: "Waktu respons harian (ms)", fmtY: function (v) { return Math.round(v) + " ms"; }, fmtTip: function (v) { return v + " ms" + (v > 500 ? " · melewati batas 500 ms" : ""); } });
+    $("#tbl").innerHTML = '<table class="t"><tr><th>Tanggal</th><th>Rata-rata respons</th></tr>' + series.map(function (p) { return "<tr><td>" + p.x + '</td><td class="num">' + p.y + " ms</td></tr>"; }).join("") + "</table>";
+    var rows = [], now = new Date(), step = { basic: 7 * 24, standard: 24, premium: 6 }[tier];
+    for (var k = 0; k < 5; k++) { var t = new Date(now - (k * step + 2) * 3600e3); rows.push("<tr><td>" + t.toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) + '</td><td class="num">' + (1.21 + k * 0.01).toFixed(2).replace(".", ",") + ' GB</td><td><span class="pill pill--ok">Berhasil</span></td><td><button class="btn btn--sm btn--ghost" data-rs="' + k + '">Pulihkan</button></td></tr>'); }
+    $("#bk").innerHTML = "<tr><th>Waktu</th><th>Ukuran</th><th>Status</th><th></th></tr>" + rows.join("");
+    renderTk(); $("#tl").innerHTML = "";
+  }
+  function renderTk() {
+    var q = T[tier].hours; $("#qTxt").textContent = used + " / " + q + " jam"; $("#qBar").style.width = Math.min(100, used / q * 100) + "%";
+    $("#qBar").style.background = used > q ? "#ef4444" : "";
+    $("#tkTbl").innerHTML = tickets.length ? "<tr><th>Tiket</th><th>Durasi</th><th>Status</th></tr>" + tickets.map(function (t) { return "<tr><td>" + esc(t.n) + "</td><td>" + t.h + ' jam</td><td><span class="pill pill--' + (t.extra ? "warn" : "ok") + '">' + (t.extra ? "Di luar kuota" : "Selesai") + "</span></td></tr>"; }).join("") : "";
+  }
+  $("#tkGo").addEventListener("click", function () {
+    var n = $("#tk").value.trim() || "Perbaikan kecil", h = [1, 2, 3][tickets.length % 3]; used += h;
+    var extra = used > T[tier].hours; tickets.unshift({ n: n, h: h, extra: extra }); renderTk();
+    Kit.toast(extra ? "Kuota bulan ini habis — kelebihan jam ditagihkan terpisah (dengan persetujuan klien)." : "Tiket diterima. Target respon: " + T[tier].resp + ".");
+    $("#tk").value = ["Ganti foto produk", "Perbaiki form kontak", "Update harga di halaman layanan"][tickets.length % 3];
+  });
+  $("#bk").addEventListener("click", async function (e) { var b = e.target.closest("[data-rs]"); if (!b) return; b.disabled = true; b.textContent = "Memulihkan…"; await sleep(1500); b.textContent = "✔ Dipulihkan"; Kit.toast("Data dikembalikan ke titik backup tersebut (simulasi)."); });
+  $("#tblT").addEventListener("click", function () { var on = $("#tbl").classList.toggle("hidden"); $("#chart").classList.toggle("hidden", !on); this.textContent = on ? "Lihat sebagai tabel" : "Lihat sebagai grafik"; });
+  $("#inc").addEventListener("click", async function () {
+    var b = this; b.disabled = true; var tl = $("#tl"); tl.innerHTML = "";
+    var add = async function (cls, t, s) { var li = document.createElement("li"); li.className = cls; li.innerHTML = "<b>" + t + "</b>" + s; tl.appendChild(li); await sleep(800); };
+    await add("bad", "Min 02:00", "Server tidak merespons.");
+    if (tier === "basic") {
+      await add("", "Min 02:00 – Sen 08:00", "Tidak ada monitoring otomatis; terdeteksi saat klien melapor.");
+      await add("", "Sen 09:30", "Tim mulai menangani di jam kerja.");
+      await add("ok", "Sen 10:15", "Pulih. Total gangguan ± 32 jam.");
+    } else if (tier === "standard") {
+      await add("", "Min 02:05", "Monitoring otomatis kirim alert ke tim & klien.");
+      await add("", "Min 08:00", "Tim piket akhir pekan mulai menangani.");
+      await add("ok", "Min 08:40", "Pulih dari backup harian. Total gangguan ± 6,5 jam.");
+    } else {
+      await add("", "Min 02:01", "Alert otomatis → engineer on-call ditelepon.");
+      await add("", "Min 02:15", "Engineer merespons (target < 4 jam terpenuhi).");
+      await add("", "Min 02:25", "Traffic dialihkan ke server cadangan.");
+      await add("ok", "Min 02:40", "Pulih. Total gangguan ± 40 menit + laporan insiden (RCA) dikirim ke klien.");
+    }
+    b.disabled = false;
+  });
+  Kit.tabs(function (n) { tier = n; used = 0; tickets = []; render(); }, tier);
+})();
+</script>
+</body>
+</html>

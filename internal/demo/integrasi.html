@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Demo API &amp; Integrasi — Portal Internal</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  .flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 6px 0 14px; }
+  .node { flex: 1; min-width: 120px; border: 2px solid var(--line); border-radius: 12px; padding: 12px; text-align: center; background: #fff; font-size: .85rem; transition: all .25s; }
+  .node b { display: block; font-size: 1.4rem; }
+  .node.on { border-color: var(--brand); background: rgba(99,102,241,.08); transform: translateY(-2px); }
+  .node.ok { border-color: #22c55e; background: var(--ok-bg); }
+  .node.bad { border-color: #ef4444; background: var(--bad-bg); }
+  .wa { background: #e5ddd5; border-radius: 12px; padding: 12px; min-height: 140px; }
+  .wa .msg { background: #fff; border-radius: 10px; padding: 9px 11px; font-size: .84rem; max-width: 92%; box-shadow: 0 1px 1px rgba(0,0,0,.1); white-space: pre-wrap; }
+  .wa .msg small { display: block; text-align: right; color: #64748b; font-size: .7rem; }
+  .ep { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .ep select, .ep input { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; }
+  .meth { font: 800 .75rem "Cascadia Mono", Consolas, monospace; padding: 2px 6px; border-radius: 5px; }
+  .GET { background: #dcfce7; color: #15803d; } .POST { background: #dbeafe; color: #1d4ed8; } .DELETE { background: #fee2e2; color: #b91c1c; }
+  .status { font-weight: 800; }
+</style>
+</head>
+<body data-root="../" data-title="API &amp; Integrasi" data-codes="I-01, I-02" data-desc="Menghubungkan sistem klien dengan layanan lain (pembayaran, WhatsApp, akuntansi) dan membangun API sendiri untuk aplikasi/mitra. Semua layanan pihak ketiga di sini adalah simulasi.">
+<header id="kit-top"></header>
+<main class="dwrap">
+  <div id="kit-head"></div>
+  <div class="dtabs" role="tablist">
+    <button data-tab="pihak-ketiga">I-01 Integrasi pihak ketiga</button>
+    <button data-tab="api">I-02 REST API kustom</button>
+  </div>
+
+  <section data-panel="pihak-ketiga">
+    <div class="card">
+      <h2>Alur otomatis saat pelanggan membayar</h2>
+      <div class="flow" id="flow"></div>
+      <div class="row-btns"><button class="btn" id="payBtn">💳 Simulasikan pelanggan membayar Rp 245.000</button>
+        <label style="font-size:.88rem"><input type="checkbox" id="fake"> Kirim webhook palsu (tanda tangan salah)</label></div>
+    </div>
+    <div class="split--even split" style="margin-top:14px">
+      <div class="card"><h2>Webhook diterima sistem</h2><pre class="json" id="hook">// menunggu event…</pre></div>
+      <div class="card"><h2>Notifikasi WhatsApp ke pelanggan</h2><div class="wa" id="wa"><p class="notice" style="margin:0">Belum ada pesan.</p></div>
+        <p class="notice" style="font-size:.8rem">Juga tercatat otomatis ke software akuntansi & email faktur.</p></div>
+    </div>
+  </section>
+
+  <section data-panel="api">
+    <div class="split">
+      <div class="card">
+        <h2>API playground <small>— api.contoh-klien.id/v1</small></h2>
+        <div class="ep">
+          <select id="ep" aria-label="Endpoint"></select>
+          <input id="tok" value="sk_demo_7f3a9c" aria-label="Token API" style="width:170px">
+          <button class="btn" id="send">Kirim request</button>
+        </div>
+        <div class="f" id="bodyWrap"><label for="body">Body (JSON)</label><textarea id="body" rows="5" style="font-family:Consolas,monospace"></textarea></div>
+        <p style="margin:12px 0 6px">Respons: <span class="status" id="status">—</span> <small class="notice" id="lat"></small></p>
+        <pre class="json" id="resp">// tekan "Kirim request"</pre>
+      </div>
+      <aside class="side-note"><h3>Dokumentasi endpoint</h3><div id="docs"></div>
+        <p class="notice" style="font-size:.82rem;margin-top:10px">Coba: kosongkan token → 401. Pesan barang melebihi stok → 422. Batas 60 request/menit per token.</p></aside>
+    </div>
+  </section>
+</main>
+<script src="../assets/data.enc.js"></script>
+<script src="../assets/auth.js"></script>
+<script src="../assets/demo-kit.js"></script>
+<script>
+(function () {
+  if (!window.Kit) return;
+  var $ = Kit.$, esc = Kit.esc, sleep = Kit.sleep;
+  function pretty(o) {
+    return esc(JSON.stringify(o, null, 2)).replace(/(&quot;[^&]*?&quot;)(\s*:)/g, '<span class="k">$1</span>$2').replace(/: (&quot;.*?&quot;)/g, ': <span class="s">$1</span>').replace(/: (-?\d+(\.\d+)?)/g, ': <span class="n">$1</span>');
+  }
+  // I-01
+  var N = [["🛒", "Website / Aplikasi", "buat tagihan"], ["🏦", "Payment Gateway", "pelanggan bayar"], ["🔔", "Webhook", "verifikasi tanda tangan"], ["🗄️", "Sistem Klien", "order → LUNAS"], ["💬", "WhatsApp API", "kirim notifikasi"], ["📒", "Akuntansi", "jurnal otomatis"]];
+  function flow(state) { $("#flow").innerHTML = N.map(function (n, i) { return '<div class="node ' + (state[i] || "") + '"><b>' + n[0] + "</b>" + n[1] + '<br><small class="notice">' + n[2] + "</small></div>" + (i < N.length - 1 ? '<span class="arr" style="color:var(--muted);font-weight:800">→</span>' : ""); }).join(""); }
+  flow([]);
+  var inv = 7001;
+  $("#payBtn").addEventListener("click", async function () {
+    var b = this, fake = $("#fake").checked, st = []; b.disabled = true; inv++;
+    for (var i = 0; i < N.length; i++) {
+      st[i] = "on"; flow(st); await sleep(650);
+      if (i === 2) {
+        var payload = { event: "payment.succeeded", invoice_id: "INV-" + inv, amount: 245000, currency: "IDR", method: "QRIS", paid_at: new Date().toISOString(), signature: fake ? "x9-PALSU-000" : "sha256=8c1f…e42a" };
+        $("#hook").innerHTML = pretty(payload);
+        if (fake) { st[i] = "bad"; flow(st); $("#hook").innerHTML += '\n<span style="color:#fca5a5">✖ 401 Tanda tangan tidak valid — event ditolak & dicatat sebagai percobaan penipuan.</span>'; Kit.toast("Webhook palsu ditolak. Pesanan TIDAK ditandai lunas."); b.disabled = false; return; }
+        $("#hook").innerHTML += '\n<span style="color:#86efac">✔ 200 Tanda tangan valid</span>';
+      }
+      if (i === 4) {
+        var t = new Date(), hh = ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2);
+        $("#wa").innerHTML = '<div class="msg">Halo Kak Rina 👋\nPembayaran *INV-' + inv + '* sebesar *Rp 245.000* sudah kami terima. Pesanan sedang disiapkan.\n\nTerima kasih! — Toko Contoh<small>' + hh + " ✓✓</small></div>";
+      }
+      st[i] = "ok"; flow(st);
+    }
+    Kit.toast("Semua sistem tersinkron otomatis dalam hitungan detik."); b.disabled = false;
+  });
+
+  // I-02
+  var PRODUCTS = [{ id: 1, nama: "Kopi Bubuk 250g", harga: 45000, stok: 22 }, { id: 2, nama: "Gula Aren 350ml", harga: 35000, stok: 8 }, { id: 3, nama: "Teh Melati isi 25", harga: 18000, stok: 60 }];
+  var ORD = 9000, calls = 0;
+  var EP = [
+    { m: "GET", p: "/products", d: "Daftar produk", body: null },
+    { m: "GET", p: "/products/2", d: "Detail produk", body: null },
+    { m: "POST", p: "/orders", d: "Buat pesanan", body: { product_id: 2, qty: 3, customer: "Rina (contoh)" } },
+    { m: "GET", p: "/orders/9001", d: "Status pesanan", body: null },
+    { m: "DELETE", p: "/products/1", d: "Hapus produk (khusus admin)", body: null }
+  ];
+  $("#ep").innerHTML = EP.map(function (e, i) { return '<option value="' + i + '">' + e.m + " " + e.p + "</option>"; }).join("");
+  $("#docs").innerHTML = EP.map(function (e) { return '<div style="padding:6px 0;border-bottom:1px dashed var(--line);font-size:.85rem"><span class="meth ' + e.m + '">' + e.m + "</span> <code>" + e.p + "</code><br><small class=\"notice\">" + e.d + "</small></div>"; }).join("");
+  function syncBody() { var e = EP[+$("#ep").value]; $("#bodyWrap").classList.toggle("hidden", !e.body); if (e.body) $("#body").value = JSON.stringify(e.body, null, 2); }
+  $("#ep").addEventListener("change", syncBody); syncBody();
+  $("#send").addEventListener("click", async function () {
+    var e = EP[+$("#ep").value], tok = $("#tok").value.trim(), code = 200, res;
+    $("#status").textContent = "…"; $("#resp").textContent = "// mengirim " + e.m + " " + e.p; var t0 = performance.now();
+    await sleep(180 + Math.random() * 220); calls++;
+    if (!tok) { code = 401; res = { error: "unauthorized", message: "Header Authorization: Bearer <token> wajib diisi." }; }
+    else if (calls > 60) { code = 429; res = { error: "rate_limited", retry_after: 60 }; }
+    else if (e.m === "GET" && e.p === "/products") res = { data: PRODUCTS, meta: { total: PRODUCTS.length, page: 1 } };
+    else if (e.p === "/products/2" && e.m === "GET") res = { data: PRODUCTS[1] };
+    else if (e.m === "POST") {
+      var b; try { b = JSON.parse($("#body").value); } catch (x) { code = 400; res = { error: "bad_request", message: "Body bukan JSON yang valid." }; }
+      if (b) { var p = PRODUCTS.filter(function (q) { return q.id === b.product_id; })[0];
+        if (!p) { code = 404; res = { error: "not_found", message: "Produk tidak ditemukan." }; }
+        else if (!(b.qty > 0) || b.qty > p.stok) { code = 422; res = { error: "validation_error", fields: { qty: "Harus 1–" + p.stok + " (stok tersedia)." } }; }
+        else { p.stok -= b.qty; ORD++; code = 201; res = { data: { order_id: ORD, product: p.nama, qty: b.qty, total: p.harga * b.qty, status: "PENDING_PAYMENT", payment_url: "https://pay.contoh/" + ORD } }; } }
+    } else if (e.p === "/orders/9001") res = ORD >= 9001 ? { data: { order_id: 9001, status: "PENDING_PAYMENT" } } : (code = 404, { error: "not_found", message: "Buat pesanan dulu lewat POST /orders." });
+    else if (e.m === "DELETE") { code = 403; res = { error: "forbidden", message: "Token ini bukan peran admin." }; }
+    $("#status").textContent = code + " " + { 200: "OK", 201: "Created", 400: "Bad Request", 401: "Unauthorized", 403: "Forbidden", 404: "Not Found", 422: "Unprocessable", 429: "Too Many Requests" }[code];
+    $("#status").style.color = code < 300 ? "var(--ok)" : code < 500 ? "var(--bad)" : "";
+    $("#lat").textContent = Math.round(performance.now() - t0) + " ms";
+    $("#resp").innerHTML = pretty(res);
+  });
+  Kit.tabs(null, "pihak-ketiga");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+
+# Jangan pernah commit data internal mentah atau arsip
+*.xlsx
+*.xls
+*.zip
+*.bak

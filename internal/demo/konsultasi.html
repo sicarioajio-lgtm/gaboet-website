@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Demo Konsultasi &amp; Tim — Portal Internal</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  .score { display: grid; grid-template-columns: 150px 1fr 48px; gap: 10px; align-items: center; margin: 8px 0; font-size: .9rem; }
+  .bar { height: 12px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--brand); border-radius: 0 4px 4px 0; transition: width .6s; }
+  .find { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: .88rem; }
+  .find .pill { flex-shrink: 0; align-self: flex-start; }
+  .big { font-size: 3rem; font-weight: 800; line-height: 1; }
+</style>
+</head>
+<body data-root="../" data-title="Konsultasi, Audit &amp; Tim Dedicated" data-codes="K-01, K-02, K-03" data-desc="Contoh hasil kerja yang diterima klien: laporan audit teknis, laporan harian developer dedicated, dan papan sprint tim dedicated.">
+<header id="kit-top"></header>
+<main class="dwrap">
+  <div id="kit-head"></div>
+  <div class="dtabs" role="tablist">
+    <button data-tab="audit">K-01 Audit teknis</button>
+    <button data-tab="developer">K-02 Dedicated developer</button>
+    <button data-tab="tim">K-03 Dedicated team</button>
+  </div>
+
+  <section data-panel="audit">
+    <div class="split">
+      <div class="card"><h2>Laporan audit — aplikasi klien fiktif “Koperasi Maju (contoh)”</h2>
+        <button class="btn" id="runAudit">▶ Jalankan audit</button>
+        <div id="scores" style="margin-top:14px"></div>
+        <h2 style="margin-top:18px">Temuan & rekomendasi</h2><div id="finds"><p class="notice">Belum dijalankan.</p></div></div>
+      <aside class="side-note"><h3>Skor keseluruhan</h3><div class="big" id="overall">—</div><small class="notice">dari 100</small>
+        <ul style="margin-top:12px"><li>Konsultasi awal tetap gratis.</li><li>Audit berbayar per hari, hasil berupa laporan + sesi presentasi.</li><li>Temuan diurutkan dari yang paling berisiko.</li></ul></aside>
+    </div>
+  </section>
+
+  <section data-panel="developer">
+    <div class="grid-cards" id="devKpi" style="margin-bottom:14px"></div>
+    <div class="split">
+      <div class="card"><h2>Laporan kerja harian <small>— developer: Raka (contoh), mid-level</small></h2><div style="overflow:auto"><table class="t" id="ts"></table></div></div>
+      <div class="card f"><h2>Tambah log hari ini</h2>
+        <label for="lgTask">Pekerjaan</label><input id="lgTask" value="Integrasi notifikasi email">
+        <label for="lgH">Jam</label><input id="lgH" type="number" min="1" max="10" value="7">
+        <button class="btn" id="lgGo" style="margin-top:10px;width:100%">Simpan</button>
+        <p class="notice" style="font-size:.82rem">Klien bisa melihat log ini kapan saja. Developer ikut rapat & tools klien (Slack, Jira, Git, dll).</p></div>
+    </div>
+  </section>
+
+  <section data-panel="tim">
+    <div class="grid-cards" id="spKpi" style="margin-bottom:12px"></div>
+    <div class="kanban" id="board"></div>
+    <div class="card" style="margin-top:14px"><h2>Burndown sprint <small>— sisa story point per hari; idealnya turun ke 0 di akhir sprint</small></h2><div id="burn"></div></div>
+  </section>
+</main>
+<script src="../assets/data.enc.js"></script>
+<script src="../assets/auth.js"></script>
+<script src="../assets/demo-kit.js"></script>
+<script>
+(function () {
+  if (!window.Kit) return;
+  var $ = Kit.$, esc = Kit.esc, sleep = Kit.sleep;
+  // K-01
+  var SC = [["Keamanan", 54], ["Performa", 68], ["Kualitas kode", 72], ["Arsitektur", 63], ["Backup & pemulihan", 40], ["Aksesibilitas & SEO", 77]];
+  var FD = [
+    ["bad", "Kritis", "Password pengguna disimpan dengan hash lemah (MD5).", "Migrasi ke bcrypt/argon2 saat login berikutnya. Estimasi 2 hari."],
+    ["bad", "Kritis", "Backup database tidak pernah diuji pemulihannya.", "Jadwalkan uji restore bulanan + backup di lokasi terpisah."],
+    ["warn", "Tinggi", "Halaman laporan memuat 12.000 baris sekaligus (8 detik).", "Tambah pagination & index database. Target < 1 detik."],
+    ["warn", "Sedang", "Library pihak ketiga 3 versi tertinggal, 2 punya celah keamanan diketahui.", "Update bertahap + tes regresi."],
+    ["info", "Rendah", "Gambar belum dikompres, skor SEO turun.", "Kompres otomatis saat upload."]
+  ];
+  $("#runAudit").addEventListener("click", async function () {
+    var b = this; b.disabled = true; $("#finds").innerHTML = '<p class="notice">Memindai kode, konfigurasi server, dan database…</p>';
+    $("#scores").innerHTML = SC.map(function (s, i) { return '<div class="score"><span>' + s[0] + '</span><div class="bar"><span id="b' + i + '" style="width:0"></span></div><b id="v' + i + '">…</b></div>'; }).join("");
+    for (var i = 0; i < SC.length; i++) { await sleep(350); $("#b" + i).style.width = SC[i][1] + "%"; $("#v" + i).textContent = SC[i][1]; }
+    var avg = Math.round(SC.reduce(function (a, s) { return a + s[1]; }, 0) / SC.length);
+    $("#overall").textContent = avg;
+    $("#finds").innerHTML = FD.map(function (f) { var ic = { bad: "⛔", warn: "⚠️", info: "ℹ️" }[f[0]]; return '<div class="find"><span class="pill pill--' + f[0] + '">' + ic + " " + f[1] + "</span><div><b>" + esc(f[2]) + "</b><br><span class=\"notice\">Rekomendasi: " + esc(f[3]) + "</span></div></div>"; }).join("");
+    b.disabled = false; Kit.toast("Laporan audit siap (contoh).");
+  });
+
+  // K-02
+  var LOGS = [["Sen", "Perbaiki bug kalkulasi diskon di checkout", 7], ["Sel", "Code review + refactor modul laporan", 8], ["Rab", "Fitur export PDF faktur", 8], ["Kam", "Rapat sprint + unit test modul faktur", 6], ["Jum", "Deploy ke staging + dokumentasi API", 7]];
+  function renderDev() {
+    var tot = LOGS.reduce(function (a, l) { return a + l[2]; }, 0);
+    $("#devKpi").innerHTML = '<div class="mini"><small>Jam minggu ini</small><b>' + tot + '</b><span>target ±40 jam</span></div><div class="mini"><small>Tugas selesai</small><b>' + LOGS.length + '</b></div><div class="mini"><small>Commit kode</small><b>' + (LOGS.length * 6 + 3) + '</b><span>contoh</span></div><div class="mini"><small>Kontrak</small><b>Bulan 2 / 3</b><span>min. 3 bulan</span></div>';
+    $("#ts").innerHTML = "<tr><th>Hari</th><th>Pekerjaan</th><th>Jam</th></tr>" + LOGS.map(function (l) { return "<tr><td>" + l[0] + "</td><td>" + esc(l[1]) + '</td><td class="num">' + l[2] + "</td></tr>"; }).join("");
+  }
+  $("#lgGo").addEventListener("click", function () { var h = Math.min(10, Math.max(1, +$("#lgH").value || 1)); LOGS.push(["Hari ini", $("#lgTask").value || "-", h]); renderDev(); Kit.toast("Log tersimpan & terlihat oleh klien."); });
+  renderDev();
+
+  // K-03
+  var COLS = ["To Do", "Dikerjakan", "Review / QA", "Selesai"];
+  var CARDS = [
+    { t: "Halaman login 2FA", p: 5, who: "Dev A", c: 3 }, { t: "API laporan stok", p: 8, who: "Dev B", c: 3 }, { t: "Desain ulang dashboard", p: 5, who: "Dev C", c: 2 },
+    { t: "Export Excel", p: 3, who: "Dev A", c: 1 }, { t: "Notifikasi email", p: 3, who: "Dev B", c: 1 }, { t: "Filter tanggal laporan", p: 2, who: "Dev C", c: 0 },
+    { t: "Perbaikan bug sinkron", p: 5, who: "Dev A", c: 0 }, { t: "Tes otomatis checkout", p: 3, who: "QA", c: 0 }
+  ];
+  var TOTAL = CARDS.reduce(function (a, c) { return a + c.p; }, 0), DAYS = 10, today = 6;
+  var hist = [34, 34, 31, 29, 26, 23];
+  function remaining() { return CARDS.filter(function (c) { return c.c < 3; }).reduce(function (a, c) { return a + c.p; }, 0); }
+  function renderTeam() {
+    var rem = remaining(); hist[today - 1] = rem;
+    $("#spKpi").innerHTML = '<div class="mini"><small>Sprint</small><b>#7</b><span>2 minggu · hari ' + today + " / " + DAYS + '</span></div><div class="mini"><small>Sisa story point</small><b>' + rem + " / " + TOTAL + '</b></div><div class="mini"><small>Tim</small><b style="font-size:1rem">3 developer + PM paruh waktu + QA</b></div>';
+    $("#board").innerHTML = COLS.map(function (col, k) {
+      var cs = CARDS.map(function (c, i) { c.i = i; return c; }).filter(function (c) { return c.c === k; });
+      return '<div class="kcol"><h4>' + col + "<span>" + cs.reduce(function (a, c) { return a + c.p; }, 0) + " SP</span></h4>" + cs.map(function (c) {
+        return '<div class="kcard"><b>' + esc(c.t) + "</b><small>" + c.who + '</small><div class="row"><span class="pill pill--info">' + c.p + " SP</span>" + (k < 3 ? '<button class="btn btn--sm btn--ghost" data-mv="' + c.i + '" aria-label="Pindahkan ke ' + COLS[k + 1] + '">→</button>' : "✔") + "</div></div>";
+      }).join("") + "</div>";
+    }).join("");
+    var pts = [], lbl = []; for (var d = 1; d <= DAYS; d++) { lbl.push("Hari " + d); if (d <= today) pts.push({ x: "Hari " + d, y: hist[d - 1] }); }
+    Kit.lineChart($("#burn"), pts, { height: 200, min: 0, max: 40, xLabels: lbl, label: "Burndown sprint", fmtTip: function (v) { return v + " SP tersisa"; } });
+  }
+  $("#board").addEventListener("click", function (e) { var b = e.target.closest("[data-mv]"); if (!b) return; var c = CARDS[+b.dataset.mv]; c.c++; if (c.c === 3) Kit.toast("✔ “" + c.t + "” selesai — burndown turun " + c.p + " SP."); renderTeam(); });
+  Kit.tabs(function (n) { if (n === "tim") renderTeam(); }, "audit");
+})();
+</script>
+</body>
+</html>

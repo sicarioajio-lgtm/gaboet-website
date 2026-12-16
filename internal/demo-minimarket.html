@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Demo Sistem Minimarket — Portal Internal Kode Nusa Digital</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/portal.css">
+<link rel="stylesheet" href="assets/pos.css">
+<script src="assets/data.enc.js"></script>
+<script src="assets/auth.js"></script>
+<script>if (!KNDAuth.hasSession()) location.replace("index.html");</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="logo" href="index.html"><span class="logo__mark">&lt;/&gt;</span>Kode Nusa <b>Digital</b></a>
+    <span class="badge-int">Internal</span>
+    <nav class="tabs" aria-label="Menu portal">
+      <a href="index.html">Simulasi Harga &amp; Nego</a>
+      <a href="demo-minimarket.html" aria-current="page">Demo Sistem Minimarket</a>
+      <a href="galeri-demo.html">Galeri Demo Layanan</a>
+    </nav>
+    <div class="topbar__right"><button class="btn btn--ghost btn--sm" id="logoutBtn">Keluar</button></div>
+  </div>
+</header>
+
+<div class="demo-bar">
+  <div class="demo-bar__in">
+    <div class="store"><span class="store__dot" id="netDot"></span><b>Toko Demo</b> <span class="notice">· Kasir: Demo · Shift 1 · <span id="today"></span></span></div>
+    <nav class="subtabs" role="tablist" aria-label="Modul">
+      <button role="tab" class="is-on" data-view="kasir" aria-selected="true">🧾 Kasir</button>
+      <button role="tab" data-view="stok" aria-selected="false">📦 Stok <span class="count" id="stokAlert"></span></button>
+      <button role="tab" data-view="member" aria-selected="false">🤝 Member</button>
+      <button role="tab" data-view="dashboard" aria-selected="false">📊 Dashboard Pemilik</button>
+    </nav>
+    <div class="demo-actions">
+      <label class="switch" title="Simulasikan internet putus: kasir tetap jalan, transaksi disinkron saat online">
+        <input type="checkbox" id="offlineToggle"><span>Internet putus</span>
+      </label>
+      <button class="btn btn--ghost btn--sm" id="resetBtn">Reset demo</button>
+    </div>
+  </div>
+</div>
+<div class="offline-banner hidden" id="offlineBanner" role="status"></div>
+
+<main class="pos-wrap">
+  <!-- ================= KASIR ================= -->
+  <section id="view-kasir" class="view">
+    <div class="kasir">
+      <div class="card kasir__products">
+        <div class="scan">
+          <input class="input" id="scan" placeholder="Scan barcode atau ketik nama produk, lalu Enter" aria-label="Scan barcode atau cari produk" autocomplete="off">
+          <button class="btn btn--ghost" id="scanDemo" title="Simulasikan scan barcode acak">📷 Scan acak</button>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="pgrid" id="pgrid"></div>
+      </div>
+
+      <aside class="card cart">
+        <div class="cart__head"><h2>Keranjang</h2><button class="btn btn--ghost btn--sm" id="clearCart">Kosongkan</button></div>
+        <div class="member-box">
+          <input class="input" id="memberHp" placeholder="No. HP member (contoh: 081200000001)" inputmode="numeric" aria-label="Nomor HP member">
+          <button class="btn btn--ghost btn--sm" id="memberFind">Cek</button>
+        </div>
+        <div id="memberInfo" class="member-info hidden"></div>
+        <div class="cart__items" id="cartItems"></div>
+        <div class="cart__sum" id="cartSum"></div>
+        <div class="paybtns">
+          <button class="btn pay" data-pay="Tunai">💵 Tunai</button>
+          <button class="btn pay" data-pay="QRIS">▦ QRIS</button>
+          <button class="btn pay" data-pay="Debit">💳 Debit</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= STOK ================= -->
+  <section id="view-stok" class="view hidden">
+    <div class="kpis" id="stokKpis"></div>
+    <div class="card">
+      <div class="toolbar">
+        <h2 style="margin:0">Daftar stok</h2>
+        <div class="seg" role="group" aria-label="Filter stok">
+          <button class="is-on" data-sf="all">Semua</button><button data-sf="low">Stok menipis</button><button data-sf="exp">Segera kedaluwarsa</button>
+        </div>
+      </div>
+      <div class="tbl-wrap"><table class="tbl" id="stokTable"></table></div>
+    </div>
+  </section>
+
+  <!-- ================= MEMBER ================= -->
+  <section id="view-member" class="view hidden">
+    <div class="member-grid">
+      <div class="card">
+        <h2>Daftar member</h2>
+        <div class="tbl-wrap"><table class="tbl" id="memberTable"></table></div>
+        <p class="notice" style="margin-top:10px">Poin: 1 poin setiap belanja Rp 10.000. Produk bertanda “harga member” otomatis lebih murah saat member dipilih di kasir.</p>
+      </div>
+      <form class="card" id="memberForm">
+        <h2>Daftarkan member baru</h2>
+        <div class="field"><label for="mNama">Nama</label><input class="input" id="mNama" required></div>
+        <div class="field" style="margin-top:10px"><label for="mHp">No. HP</label><input class="input" id="mHp" inputmode="numeric" required placeholder="08xxxxxxxxxx"></div>
+        <button class="btn" style="margin-top:14px;width:100%">Simpan member</button>
+        <p class="notice" id="memberMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section id="view-dashboard" class="view hidden">
+    <p class="notice" style="margin:0 0 12px">Data contoh untuk demo. Transaksi yang Anda buat di kasir langsung masuk ke dashboard ini.</p>
+    <div class="kpis" id="dashKpis"></div>
+    <div class="dash-grid">
+      <div class="card">
+        <div class="toolbar"><h2 style="margin:0">Penjualan per jam <small>data contoh + transaksi Anda</small></h2><button class="btn btn--ghost btn--sm" id="toggleHourTable" aria-expanded="false">Lihat tabel</button></div>
+        <div class="hchart" id="hourChart" role="img" aria-label="Grafik penjualan per jam"></div>
+        <div class="hidden" id="hourTable"></div>
+      </div>
+      <div class="card">
+        <h2>Produk terlaris <small>berdasarkan omzet</small></h2>
+        <div id="topProducts"></div>
+      </div>
+      <div class="card">
+        <h2>Metode pembayaran</h2>
+        <div id="payMethods"></div>
+      </div>
+      <div class="card">
+        <h2>Transaksi terakhir</h2>
+        <div class="tbl-wrap"><table class="tbl" id="recentTrx"></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="tooltip hidden" id="tooltip" role="tooltip"></div>
+
+<!-- Payment dialog -->
+<dialog id="payDialog" class="dlg">
+  <form method="dialog" id="payForm">
+    <h2 id="payTitle">Pembayaran</h2>
+    <div class="pay-total" id="payTotal"></div>
+    <div id="payBody"></div>
+    <div class="dlg__actions">
+      <button class="btn btn--ghost" value="cancel" formnovalidate>Batal</button>
+      <button class="btn" id="payConfirm" value="ok">Selesaikan transaksi</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Receipt dialog -->
+<dialog id="receiptDialog" class="dlg dlg--receipt">
+  <div id="receiptPaper" class="receipt"></div>
+  <div class="dlg__actions">
+    <button class="btn btn--ghost" id="printReceipt">🖨 Cetak struk</button>
+    <button class="btn" id="closeReceipt">Transaksi baru</button>
+  </div>
+</dialog>
+
+<!-- Stock dialog -->
+<dialog id="stockDialog" class="dlg">
+  <form method="dialog" id="stockForm">
+    <h2 id="stockTitle"></h2>
+    <p class="notice" id="stockInfo"></p>
+    <div class="field"><label for="stockQty" id="stockLabel"></label><input class="input num" id="stockQty" type="number" min="0" step="1" required></div>
+    <div class="dlg__actions">
+      <button class="btn btn--ghost" value="cancel" formnovalidate>Batal</button>
+      <button class="btn" value="ok">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast hidden" id="toast" role="status"></div>
+<script src="assets/pos.js"></script>
+</body>
+</html>
