@@ -19,7 +19,7 @@ composer install          # sekali saja (bila folder vendor belum ada)
 php artisan migrate       # membuat/memperbarui tabel database
 php artisan admin:owner   # membuat akun Owner panel admin
 php artisan serve         # buka http://localhost:8000
-php artisan test          # menjalankan 33 pengujian otomatis
+php artisan test          # menjalankan 34 pengujian otomatis
 ```
 
 Lokasi utama proyek: `D:\Software\wamp64\www\kodenusadigital`. Saat WAMP berjalan, situs bisa dibuka
@@ -75,7 +75,8 @@ Butuh PHP 8.3+ (ekstensi pdo_sqlite atau pdo_mysql, curl, intl, mbstring) & Comp
 1. Upload seluruh folder proyek **di luar** `public_html` (mis. `/home/user/kodenusa`).
 2. Arahkan document root domain ke folder `public/` proyek
    (atau salin isi `public/` ke `public_html` dan sesuaikan path di `public_html/index.php`).
-3. Di server: `composer install --no-dev --optimize-autoloader`, salin `.env.example` → `.env`,
+3. Di server: `composer install --no-dev --optimize-autoloader` (tidak perlu bila memakai
+   ZIP *kodenusadigital-siap-upload-hosting.zip*, karena folder `vendor` sudah disertakan), salin `.env.example` → `.env`,
    isi `APP_URL=https://domain-anda`, `APP_ENV=production`, `APP_DEBUG=false`, database (MySQL
    dianjurkan), `MAIL_*`, dan Xendit; lalu `php artisan key:generate`, `php artisan migrate --force`,
    `php artisan admin:owner`, `php artisan optimize`.

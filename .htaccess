@@ -1,6 +1,6 @@
 # =========================================================
-# Menjalankan Laravel dari subfolder WAMP:
-#   http://localhost/kodenusadigital/
+# Menjalankan Laravel dari folder mana pun di bawah document root
+# (WAMP: http://localhost/kodenusadigital/, atau langsung public_html).
 # Semua permintaan diarahkan ke folder public/, sehingga file
 # rahasia di akar proyek (.env, database, vendor, dll.) TIDAK
 # bisa dibuka dari browser. Di hosting, arahkan document root
@@ -19,12 +19,16 @@ Options -Indexes
     RewriteRule ^public/ - [L]
     RewriteRule ^index\.php$ - [L]
 
+    # Cari otomatis URL folder proyek ini (mis. /kodenusadigital/ atau /)
+    RewriteCond %{REQUEST_URI}::$1 ^(.*?/)(.*)::\2$
+    RewriteRule ^(.*)$ - [E=KND_BASE:%1]
+
     # File yang ada di public/ (css, js, gambar, html statis) disajikan langsung
-    RewriteCond %{DOCUMENT_ROOT}/kodenusadigital/public/$1 -f
+    RewriteCond %{DOCUMENT_ROOT}%{ENV:KND_BASE}public/$1 -f
     RewriteRule ^(.*)$ public/$1 [L]
 
     # Folder di public/ yang punya index.html (mis. internal/)
-    RewriteCond %{DOCUMENT_ROOT}/kodenusadigital/public/$1/index.html -f
+    RewriteCond %{DOCUMENT_ROOT}%{ENV:KND_BASE}public/$1/index.html -f
     RewriteRule ^(.+?)/?$ public/$1/index.html [L]
 
     # Selain itu → Laravel

@@ -193,4 +193,12 @@ class AdminPanelTest extends TestCase
             ->call('save')
             ->assertHasFormErrors(['dp_percent', 'invoice_hours']);
     }
+
+    public function test_seeder_creates_no_default_accounts(): void
+    {
+        $this->seed();
+
+        $this->assertSame(0, User::count());
+        $this->assertSame(2, Package::count());
+    }
 }
