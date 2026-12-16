@@ -177,12 +177,12 @@ class AdminPanelTest extends TestCase
     {
         $this->actingAs($this->owner());
         Livewire::test(Settings::class)
-            ->fillForm(['dp_percent' => 40, 'invoice_hours' => 48, 'ppn_percent' => 11, 'ppn_foreign_clients' => true, 'admin_email' => 'order@kodenusa.test'])
+            ->fillForm(['dp_percent' => 40, 'invoice_hours' => 48, 'ppn_percent' => 11, 'ppn_foreign_clients' => true, 'admin_email' => 'order@gaboet.test'])
             ->call('save')
             ->assertHasNoFormErrors();
         $this->assertSame(40, Setting::get('dp_percent'));
         $this->assertTrue(Setting::get('ppn_foreign_clients'));
-        $this->assertSame('order@kodenusa.test', Setting::get('admin_email'));
+        $this->assertSame('order@gaboet.test', Setting::get('admin_email'));
     }
 
     public function test_settings_validation(): void

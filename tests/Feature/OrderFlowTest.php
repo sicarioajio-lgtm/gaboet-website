@@ -93,7 +93,7 @@ class OrderFlowTest extends TestCase
     public function test_demo_payment_marks_order_paid_and_sends_emails(): void
     {
         Mail::fake();
-        Setting::put(['admin_email' => 'admin@kodenusa.test']);
+        Setting::put(['admin_email' => 'admin@gaboet.test']);
         $this->post('/order', $this->form());
         $order = Order::first();
         $inv = $order->invoices()->first();

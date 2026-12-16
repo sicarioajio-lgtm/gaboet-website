@@ -22,10 +22,10 @@ php artisan serve         # buka http://localhost:8000
 php artisan test          # menjalankan 37 pengujian otomatis
 ```
 
-Lokasi utama proyek: `D:\Software\wamp64\www\kodenusadigital`. Saat WAMP berjalan, situs bisa dibuka
-langsung di **http://localhost/kodenusadigital/** (admin: `/kodenusadigital/admin`). Root `.htaccess` dan
+Lokasi utama proyek: `D:\Software\wamp64\www\gaboet`. Saat WAMP berjalan, situs bisa dibuka
+langsung di **http://localhost/gaboet/** (admin: `/gaboet/admin`). Root `.htaccess` dan
 `index.php` meneruskan semua request ke folder `public/`, dan memblokir `.env`, `vendor/`, `database/`, `storage/`.
-`APP_URL` di `.env` = `http://localhost/kodenusadigital`. Bila memakai `php artisan serve`, ubah `APP_URL`
+`APP_URL` di `.env` = `http://localhost/gaboet`. Bila memakai `php artisan serve`, ubah `APP_URL`
 ke `http://localhost:8000` lalu jalankan `php artisan config:clear`.
 
 Database lokal: SQLite (`database/database.sqlite`). Di mode demo (`PAYMENT_MODE=demo`)
@@ -72,11 +72,11 @@ Peran: **Owner** = semua akses. **Staf** = lihat order, ubah tahap, tambah catat
 
 Butuh PHP 8.3+ (ekstensi pdo_sqlite atau pdo_mysql, curl, intl, mbstring) & Composer/SSH bila ada.
 
-1. Upload seluruh folder proyek **di luar** `public_html` (mis. `/home/user/kodenusa`).
+1. Upload seluruh folder proyek **di luar** `public_html` (mis. `/home/user/gaboet`).
 2. Arahkan document root domain ke folder `public/` proyek
    (atau salin isi `public/` ke `public_html` dan sesuaikan path di `public_html/index.php`).
 3. Di server: `composer install --no-dev --optimize-autoloader` (tidak perlu bila memakai
-   ZIP *kodenusadigital-siap-upload-hosting.zip*, karena folder `vendor` sudah disertakan), salin `.env.example` → `.env`,
+   ZIP *gaboet-siap-upload-hosting.zip*, karena folder `vendor` sudah disertakan), salin `.env.example` → `.env`,
    isi `APP_URL=https://domain-anda`, `APP_ENV=production`, `APP_DEBUG=false`, database (MySQL
    dianjurkan), `MAIL_*`, dan Xendit; lalu `php artisan key:generate`, `php artisan migrate --force`,
    `php artisan admin:owner`, `php artisan optimize`.
@@ -87,8 +87,8 @@ Butuh PHP 8.3+ (ekstensi pdo_sqlite atau pdo_mysql, curl, intl, mbstring) & Comp
 ## Yang perlu diganti sebelum online
 
 1. **Kontak** — `public/assets/js/config.js` (WhatsApp & email), juga `6280000000000` dan
-   `hello@example.com` di `public/index.html`.
-2. **Domain** — `https://www.example.com/` di `<head>` `public/index.html`.
+   `hello@gaboet.com` di `public/index.html` (pastikan email ini sudah dibuat di hosting).
+2. **Domain** — sudah diisi `https://gaboet.com/` (`public/index.html`, `public/sitemap.xml`, `public/robots.txt`).
 3. **Harga di halaman depan** — teks harga di `public/index.html` tidak otomatis mengikuti
    menu *Paket & Harga* di admin; ubah keduanya bila harga berubah. Teks "DP 50%" di FAQ juga.
 4. **Ketentuan order** — tinjau 4 poin di `resources/views/order/create.blade.php`

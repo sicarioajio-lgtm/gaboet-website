@@ -5,6 +5,6 @@
 window.SITE_CONFIG = {
   companyName: "Gaboet Nusa Kode",
   whatsapp: "6280000000000",   // contoh: 6281234567890
-  email: "hello@example.com",
+  email: "hello@gaboet.com",
   defaultLang: "id"            // "id" atau "en"
 };
