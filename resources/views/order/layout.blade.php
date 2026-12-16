@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>@yield('title') — Kode Nusa Digital</title>
+  <title>@yield('title') — Gaboet Nusa Kode</title>
   <meta name="robots" content="@yield('robots', 'index,follow')">
   <meta name="theme-color" content="#0b1020">
   <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -18,9 +18,9 @@
   <a class="skip-link" href="#main" data-t="skip">Lewati ke konten</a>
   <header class="header is-scrolled">
     <div class="container header__inner">
-      <a href="{{ url('/') }}" class="logo" aria-label="Kode Nusa Digital — Beranda">
+      <a href="{{ url('/') }}" class="logo" aria-label="Gaboet Nusa Kode — Beranda">
         <span class="logo__mark" aria-hidden="true">&lt;/&gt;</span>
-        <span class="logo__text">Kode Nusa <b>Digital</b></span>
+        <span class="logo__text">Gaboet Nusa <b>Kode</b></span>
       </a>
       <div class="header__actions order-head">
         <a href="{{ url('/') }}#harga" class="order-back" data-t="back">← Kembali ke paket</a>
@@ -38,7 +38,7 @@
 
   <footer class="order-foot">
     <div class="container">
-      <span>© {{ date('Y') }} Kode Nusa Digital</span>
+      <span>© {{ date('Y') }} Gaboet Nusa Kode</span>
       <span class="order-foot__secure">🔒 <span data-t="secure">Pembayaran diproses aman oleh Xendit (berlisensi Bank Indonesia)</span></span>
     </div>
   </footer>

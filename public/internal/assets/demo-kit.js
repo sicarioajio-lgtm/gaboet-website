@@ -1,4 +1,4 @@
-/* Kit bersama untuk halaman demo layanan (Portal Internal Kode Nusa Digital).
+/* Kit bersama untuk halaman demo layanan (Portal Internal Gaboet Nusa Kode).
    Pakai: <body data-root="../" data-title="..." data-codes="W-01, W-02" data-desc="...">
           <header id="kit-top"></header><div id="kit-head"></div> ... */
 (function () {
@@ -18,7 +18,7 @@
   var top = $("#kit-top");
   if (top) {
     top.className = "topbar";
-    top.innerHTML = '<div class="topbar__in"><a class="logo" href="' + root + 'index.html"><span class="logo__mark">&lt;/&gt;</span>Kode Nusa <b>Digital</b></a>' +
+    top.innerHTML = '<div class="topbar__in"><a class="logo" href="' + root + 'index.html"><span class="logo__mark">&lt;/&gt;</span>Gaboet Nusa <b>Kode</b></a>' +
       '<span class="badge-int">Internal</span><nav class="tabs" aria-label="Menu portal">' +
       '<a href="' + root + 'index.html">Simulasi Harga &amp; Nego</a>' +
       '<a href="' + root + 'demo-minimarket.html">Demo Sistem Minimarket</a>' +

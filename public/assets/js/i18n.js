@@ -46,7 +46,7 @@ window.I18N_EN = {
   "svc.consult.t": "IT Consulting & Dedicated Teams",
   "svc.consult.d": "System architecture, digital transformation and dedicated developers who work as an extension of your team.",
 
-  "why.eyebrow": "Why Kode Nusa Digital",
+  "why.eyebrow": "Why Gaboet Nusa Kode",
   "why.title": "A technology partner, not just a vendor",
   "why.lead": "We work transparently, focus on business outcomes and follow international engineering standards — at a sensible price.",
   "why.cta": "Discuss Your Needs",

@@ -76,7 +76,7 @@ class OrderService
             for ($i = 0; $i < 6; $i++) {
                 $rand .= $alphabet[random_int(0, strlen($alphabet) - 1)];
             }
-            $code = 'KND-' . now()->format('Ymd') . '-' . $rand;
+            $code = 'GNK-' . now()->format('Ymd') . '-' . $rand;
         } while (Order::where('code', $code)->exists());
 
         return $code;

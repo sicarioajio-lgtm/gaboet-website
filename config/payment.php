@@ -18,5 +18,5 @@ return [
         'base_url' => 'https://api.xendit.co',
     ],
 
-    'company' => env('COMPANY_NAME', 'Kode Nusa Digital'),
+    'company' => env('COMPANY_NAME', 'Gaboet Nusa Kode'),
 ];

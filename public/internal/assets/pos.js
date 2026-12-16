@@ -1,4 +1,4 @@
-/* Demo Sistem Minimarket — Portal Internal Kode Nusa Digital
+/* Demo Sistem Minimarket — Portal Internal Gaboet Nusa Kode
    Semua data adalah DATA CONTOH dan hanya disimpan di browser ini (localStorage). */
 (function () {
   "use strict";

@@ -29,7 +29,7 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-# Kode Nusa: jangan pernah commit data internal mentah, arsip, atau kunci
+# Gaboet Nusa Kode: jangan pernah commit data internal mentah, arsip, atau kunci
 *.xlsx
 *.xls
 *.zip

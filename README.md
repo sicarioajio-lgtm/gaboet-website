@@ -1,4 +1,4 @@
-# Kode Nusa Digital — Website, Order Online & Panel Admin
+# Gaboet Nusa Kode — Website, Order Online & Panel Admin
 
 Aplikasi **Laravel 13** + **Filament 5** (panel admin) dengan payment gateway **Xendit**.
 
@@ -82,7 +82,7 @@ Butuh PHP 8.3+ (ekstensi pdo_sqlite atau pdo_mysql, curl, intl, mbstring) & Comp
    `php artisan admin:owner`, `php artisan optimize`.
 4. Pastikan HTTPS aktif (wajib untuk pembayaran).
 
-**Jangan** upload/commit file `.env` (berisi kunci rahasia) dan folder *Kode Nusa Digital - INTERNAL*.
+**Jangan** upload/commit file `.env` (berisi kunci rahasia) dan folder *Gaboet Nusa Kode - INTERNAL*.
 
 ## Yang perlu diganti sebelum online
 
@@ -111,4 +111,4 @@ tests/Feature/       pengujian otomatis (alur order, Xendit, panel admin)
 Simulasi Harga & Nego (data terenkripsi, butuh password tim), Demo Sistem Minimarket, dan
 Galeri Demo Layanan (34 demo). Tidak ditautkan dari website publik dan tidak diindeks Google.
 Cara memperbarui data & mengganti password: lihat
-`Documents\Kode Nusa Digital - INTERNAL\portal-tools\README.md`.
+`Documents\Gaboet Nusa Kode - INTERNAL\portal-tools\README.md`.

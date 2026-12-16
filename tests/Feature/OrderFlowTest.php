@@ -45,8 +45,8 @@ class OrderFlowTest extends TestCase
         $this->assertSame('+6281234567890', $order->customer_phone);
         $this->assertSame(PaymentStatus::Pending, $order->status);
         $this->assertSame(OrderStage::MenungguDp, $order->stage);
-        $this->assertMatchesRegularExpression('/^KND-\d{8}-[A-HJ-NP-Z2-9]{6}$/', $order->code);
-        $this->assertStringStartsWith('KND-' . now()->format('Ymd') . '-', $order->code);
+        $this->assertMatchesRegularExpression('/^GNK-\d{8}-[A-HJ-NP-Z2-9]{6}$/', $order->code);
+        $this->assertStringStartsWith('GNK-' . now()->format('Ymd') . '-', $order->code);
         $this->assertSame(32_190_000, $order->invoices()->first()->amount);
     }
 

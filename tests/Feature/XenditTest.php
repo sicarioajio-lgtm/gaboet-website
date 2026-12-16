@@ -46,7 +46,7 @@ class XenditTest extends TestCase
             && $req['currency'] === 'IDR'
             && $req['customer']['mobile_number'] === '+6281234567890'
             && count($req['items']) === 2
-            && str_contains($req['success_redirect_url'], '/order/KND-'));
+            && str_contains($req['success_redirect_url'], '/order/GNK-'));
     }
 
     public function test_webhook_rejects_wrong_token(): void

@@ -1,4 +1,4 @@
-/* Simulasi Harga & Negosiasi — Portal Internal Kode Nusa Digital */
+/* Simulasi Harga & Negosiasi — Portal Internal Gaboet Nusa Kode */
 (function () {
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
@@ -209,7 +209,7 @@
     if (!lines.length) return;
     var t = totals(), base = offerBase(t); if (base == null) base = t.pub;
     var ppn = Math.round(base * DATA.asumsi.ppn), disc = t.pub - base;
-    var txt = ["Penawaran Kode Nusa Digital", ""];
+    var txt = ["Penawaran Gaboet Nusa Kode", ""];
     lines.forEach(function (l) {
       var i = byCode(l.kode);
       txt.push("• " + i.nama + " (" + l.qty + " " + i.satuan.replace(/^per /, "") + "): " + rp(i.publikasi * l.qty));

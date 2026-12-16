@@ -109,7 +109,7 @@
     if (tier === "pro" && (page === "blog" || page === "home")) h += "<section><h3>" + t("blog") + "</h3>" + C.posts.map(function (p) { return '<div class="post"><b>' + esc(p.t) + "</b><br><small>" + esc(p.d) + "</small></div>"; }).join("") + "</section>";
     if (/^x\d+$/.test(page)) h += "<section><h3>" + esc(C.pages[+page.slice(1)]) + "</h3><p>Halaman baru hasil add-on A-01. Isi dapat diedit dari CMS.</p></section>";
     if (showAll || page === "contact") h += '<section id="kon"><h3>' + (tier === "pro" ? t("contact") : "Kontak") + '</h3><form id="cform"><input required placeholder="' + (tier === "pro" ? t("name") : "Nama") + '"><textarea required rows="3" placeholder="' + (tier === "pro" ? t("msg") : "Pesan") + '"></textarea><button class="cta">' + (tier === "pro" ? t("send") : "Kirim Pesan") + "</button></form></section>";
-    h += "<footer>© 2026 Klinik Gigi Senyum Sehat (klien contoh) · Jl. Contoh No. 1 · Dibuat oleh Kode Nusa Digital</footer><button class=\"wa\" data-wa=\"1\" aria-label=\"WhatsApp\">💬</button>";
+    h += "<footer>© 2026 Klinik Gigi Senyum Sehat (klien contoh) · Jl. Contoh No. 1 · Dibuat oleh Gaboet Nusa Kode</footer><button class=\"wa\" data-wa=\"1\" aria-label=\"WhatsApp\">💬</button>";
     s.innerHTML = h;
     $("#url").textContent = "senyumsehat-contoh.id" + (tier === "pro" ? (lang === "en" ? "/en" : "") + (page !== "home" ? "/" + page : "") : "");
   }

@@ -27,7 +27,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->profile(isSimple: false)
-            ->brandName('Kode Nusa Digital')
+            ->brandName('Gaboet Nusa Kode')
             ->favicon(asset('assets/img/favicon.svg'))
             ->colors([
                 'primary' => Color::Indigo,

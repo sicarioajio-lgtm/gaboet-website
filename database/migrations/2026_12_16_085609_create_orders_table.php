@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->string('code', 24)->unique();            // KND-20261216-AB12CD
+            $table->string('code', 24)->unique();            // GNK-20261216-AB12CD
             $table->string('token', 64);                     // rahasia untuk link status customer
             $table->string('status', 20)->default('pending')->index(); // status DP
             $table->string('stage', 20)->default('menunggu_dp')->index(); // tahapan proyek
