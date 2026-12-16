@@ -4,7 +4,7 @@
    ========================================================= */
 window.SITE_CONFIG = {
   companyName: "Gaboet Nusa Kode",
-  whatsapp: "6280000000000",   // contoh: 6281234567890
-  email: "hello@gaboet.com",
+  whatsapp: "6282119565897",   // 0821-1956-5897 (format internasional, tanpa + / spasi)
+  email: "gaboetnusakode@gmail.com",
   defaultLang: "id"            // "id" atau "en"
 };

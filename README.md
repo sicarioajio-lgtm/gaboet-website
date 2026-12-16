@@ -84,10 +84,34 @@ Butuh PHP 8.3+ (ekstensi pdo_sqlite atau pdo_mysql, curl, intl, mbstring) & Comp
 
 **Jangan** upload/commit file `.env` (berisi kunci rahasia) dan folder *Gaboet Nusa Kode - INTERNAL*.
 
+## Email notifikasi (Gmail)
+
+Email notifikasi order/pembayaran dikirim atas nama `gaboetnusakode@gmail.com`. Karena alamatnya Gmail,
+kirim lewat server Gmail (bukan SMTP hosting), supaya tidak ditolak atau masuk spam:
+
+1. Di akun Google tersebut aktifkan **Verifikasi 2 Langkah**, lalu buat **App Password**
+   (Google Account → Security → App passwords). Hasilnya 16 huruf.
+2. Isi `.env` di server:
+   ```
+   MAIL_MAILER=smtp
+   MAIL_HOST=smtp.gmail.com
+   MAIL_PORT=587
+   MAIL_SCHEME=null
+   MAIL_USERNAME=gaboetnusakode@gmail.com
+   MAIL_PASSWORD=<app password 16 huruf, tanpa spasi>
+   MAIL_FROM_ADDRESS="gaboetnusakode@gmail.com"
+   ```
+3. Di panel admin → **Pengaturan**, isi *Email notifikasi admin* dengan alamat yang ingin menerima
+   pemberitahuan pembayaran (mis. alamat Gmail ini juga).
+
+App Password bersifat rahasia — simpan hanya di `.env`, jangan di-commit atau dikirim lewat chat.
+
 ## Yang perlu diganti sebelum online
 
-1. **Kontak** — `public/assets/js/config.js` (WhatsApp & email), juga `6280000000000` dan
-   `hello@gaboet.com` di `public/index.html` (pastikan email ini sudah dibuat di hosting).
+1. **Kontak** — WhatsApp sudah diisi `6282119565897` (0821-1956-5897) di `public/assets/js/config.js`,
+   `public/index.html`, dan company profile. Email kontak: `gaboetnusakode@gmail.com`.
+   Agar email notifikasi bisa terkirim dari alamat Gmail ini, pakai SMTP Gmail dengan *App Password*
+   (lihat bagian "Email notifikasi (Gmail)").
 2. **Domain** — sudah diisi `https://gaboet.com/` (`public/index.html`, `public/sitemap.xml`, `public/robots.txt`).
 3. **Harga di halaman depan** — teks harga di `public/index.html` tidak otomatis mengikuti
    menu *Paket & Harga* di admin; ubah keduanya bila harga berubah. Teks "DP 50%" di FAQ juga.
