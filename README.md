@@ -19,7 +19,7 @@ composer install          # sekali saja (bila folder vendor belum ada)
 php artisan migrate       # membuat/memperbarui tabel database
 php artisan admin:owner   # membuat akun Owner panel admin
 php artisan serve         # buka http://localhost:8000
-php artisan test          # menjalankan 34 pengujian otomatis
+php artisan test          # menjalankan 37 pengujian otomatis
 ```
 
 Lokasi utama proyek: `D:\Software\wamp64\www\kodenusadigital`. Saat WAMP berjalan, situs bisa dibuka
