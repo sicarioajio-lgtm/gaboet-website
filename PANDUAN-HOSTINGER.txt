@@ -1,8 +1,8 @@
 PANDUAN UPLOAD KE HOSTINGER - GABOET NUSA KODE (gaboet.com)
 ==========================================================
-File yang diunggah : gaboet-siap-upload-hosting.zip  (Documents\Websites)
+File yang diunggah : gaboet-siap-upload-hosting.zip  (D:\Gaboet Nusa Kode\Upload-Hosting)
 Perkiraan waktu    : 30-45 menit
-Yang disiapkan     : login hPanel Hostinger, file PASSWORD-BARU-Gaboet-Nusa-Kode.txt
+Yang disiapkan     : login hPanel Hostinger, password admin & portal (file PASSWORD-BARU di D:\Gaboet Nusa Kode)
 
 Nama menu hPanel bisa sedikit berbeda dari tulisan di bawah. Gunakan kotak
 pencarian di sidebar hPanel bila menu tidak ketemu.

@@ -88,7 +88,7 @@ Butuh PHP 8.3+ (ekstensi pdo_sqlite atau pdo_mysql, curl, intl, mbstring) & Comp
    `php artisan admin:owner`, `php artisan optimize`.
 4. Pastikan HTTPS aktif (wajib untuk pembayaran).
 
-**Jangan** upload/commit file `.env` (berisi kunci rahasia) dan folder *Gaboet Nusa Kode - INTERNAL*.
+**Jangan** upload/commit file `.env` (berisi kunci rahasia) dan folder *D:\Gaboet Nusa Kode\INTERNAL*.
 
 ## Email notifikasi (Gmail)
 
@@ -142,4 +142,4 @@ tests/Feature/       pengujian otomatis (alur order, Xendit, panel admin)
 Simulasi Harga & Nego (data terenkripsi, butuh password tim), Demo Sistem Minimarket, dan
 Galeri Demo Layanan (34 demo). Tidak ditautkan dari website publik dan tidak diindeks Google.
 Cara memperbarui data & mengganti password: lihat
-`Documents\Gaboet Nusa Kode - INTERNAL\portal-tools\README.md`.
+`D:\Gaboet Nusa Kode\INTERNAL\portal-tools\README.md`.
