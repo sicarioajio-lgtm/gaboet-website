@@ -88,6 +88,9 @@ class OrderService
 
     public function createInvoice(Order $order, string $kind, int $dpp, int $ppn, string $label): Invoice
     {
+        if (XenditGateway::isOff()) {
+            throw new RuntimeException('Pembayaran online sedang nonaktif (PAYMENT_MODE=off). Catat pembayaran transfer lewat "Catat pembayaran manual".');
+        }
         $seq = $order->invoices()->where('kind', 'pelunasan')->count() + 1;
         $externalId = $kind === 'dp' ? $order->code : "{$order->code}-L{$seq}";
         $hours = (int) Setting::get('invoice_hours');

@@ -76,13 +76,13 @@ class Settings extends Page
                 ->columns(2)
                 ->schema([
                     TextEntry::make('mode')->label('Mode')->badge()
-                        ->state(['demo' => 'DEMO — simulasi, tanpa uang sungguhan', 'test' => 'UJI XENDIT — kunci development', 'live' => 'LIVE — pembayaran sungguhan'][$env])
+                        ->state(['off' => 'NONAKTIF — order online ditutup, pengunjung diarahkan ke WhatsApp', 'demo' => 'DEMO — simulasi, tanpa uang sungguhan', 'test' => 'UJI XENDIT — kunci development', 'live' => 'LIVE — pembayaran sungguhan'][$env])
                         ->color($env === 'live' ? 'success' : 'warning'),
                     TextEntry::make('webhook')->label('URL webhook untuk dashboard Xendit')->state(url('/webhooks/xendit'))->copyable(),
                     TextEntry::make('callback')->label('Callback token')
                         ->state(filled(config('payment.xendit.callback_token')) ? 'Sudah diisi' : 'Belum diisi')
                         ->color(filled(config('payment.xendit.callback_token')) ? 'success' : 'danger')
-                        ->visible($env !== 'demo'),
+                        ->visible(! in_array($env, ['demo', 'off'], true)),
                 ]),
             Form::make([EmbeddedSchema::make('form')])
                 ->id('form')

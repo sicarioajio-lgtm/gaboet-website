@@ -70,6 +70,12 @@ Peran: **Owner** = semua akses. **Staf** = lihat order, ubah tahap, tambah catat
 
 ## Upload ke hosting (cPanel)
 
+> **Hostinger:** ikuti `PANDUAN-HOSTINGER.txt` (langkah demi langkah, termasuk isi `.env`).
+>
+> Selama akun Xendit belum aktif, website online WAJIB memakai `PAYMENT_MODE=off`:
+> halaman order menampilkan "Pemesanan online segera dibuka" + tombol WhatsApp. Jangan pakai
+> `demo` di website publik, karena siapa pun bisa membuat order "lunas" palsu.
+
 Butuh PHP 8.3+ (ekstensi pdo_sqlite atau pdo_mysql, curl, intl, mbstring) & Composer/SSH bila ada.
 
 1. Upload seluruh folder proyek **di luar** `public_html` (mis. `/home/user/gaboet`).
@@ -115,8 +121,9 @@ App Password bersifat rahasia — simpan hanya di `.env`, jangan di-commit atau 
 2. **Domain** — sudah diisi `https://gaboet.com/` (`public/index.html`, `public/sitemap.xml`, `public/robots.txt`).
 3. **Harga di halaman depan** — teks harga di `public/index.html` tidak otomatis mengikuti
    menu *Paket & Harga* di admin; ubah keduanya bila harga berubah. Teks "DP 50%" di FAQ juga.
-4. **Ketentuan order** — tinjau 4 poin di `resources/views/order/create.blade.php`
-   (termasuk janji pengembalian DP) bersama tim/legal.
+4. **Ketentuan order** — sudah diputuskan (16-12-2026): DP kembali penuh bila tidak ada kesepakatan
+   sebelum pengerjaan dimulai; bila pengerjaan sudah dimulai hanya 40% DP yang dikembalikan
+   (`resources/views/order/create.blade.php`, FAQ di `public/index.html`).
 
 ## Struktur penting
 

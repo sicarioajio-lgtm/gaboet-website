@@ -42,7 +42,7 @@ class DemoPayController extends Controller
 
     private function find(Request $request, string $externalId): Invoice
     {
-        abort_unless(XenditGateway::isDemo(), 404);
+        abort_unless(XenditGateway::isDemo() && ! XenditGateway::isOff(), 404);
         $inv = Invoice::with('order')->where('external_id', $externalId)->first();
         $token = (string) $request->input('t', '');
         abort_unless($inv && $token !== '' && hash_equals($inv->order->token, $token), 404);

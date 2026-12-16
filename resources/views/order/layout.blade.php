@@ -39,7 +39,9 @@
   <footer class="order-foot">
     <div class="container">
       <span>© {{ date('Y') }} Gaboet Nusa Kode</span>
+      @unless (\App\Services\XenditGateway::isOff())
       <span class="order-foot__secure">🔒 <span data-t="secure">Pembayaran diproses aman oleh Xendit (berlisensi Bank Indonesia)</span></span>
+      @endunless
     </div>
   </footer>
 

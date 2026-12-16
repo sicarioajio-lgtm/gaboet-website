@@ -22,6 +22,10 @@ class OrderController extends Controller
     /** Halaman order: pilih paket, isi data, bayar DP. */
     public function create(Request $request): View
     {
+        if (XenditGateway::isOff()) {
+            return view('order.closed');
+        }
+
         $packages = Package::where('is_active', true)->orderBy('sort')->get();
         $quotes = $packages->mapWithKeys(fn ($p) => [$p->code => [
             'ID' => Pricing::quote($p, 'ID'),
@@ -40,6 +44,10 @@ class OrderController extends Controller
 
     public function store(Request $request, OrderService $orders): RedirectResponse
     {
+        if (XenditGateway::isOff()) {
+            return redirect()->route('order.create');
+        }
+
         $en = $request->input('lang') === 'en';
 
         // Honeypot: kolom tersembunyi yang hanya diisi bot.

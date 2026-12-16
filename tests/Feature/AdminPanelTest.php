@@ -201,4 +201,15 @@ class AdminPanelTest extends TestCase
         $this->assertSame(0, User::count());
         $this->assertSame(2, Package::count());
     }
+
+    public function test_settings_shows_off_mode_and_settlement_is_hidden(): void
+    {
+        $order = $this->paidOrder();
+        config(['payment.mode' => 'off']);
+        $this->actingAs($this->owner());
+
+        $this->get('/admin/settings')->assertOk()->assertSee('NONAKTIF');
+        Livewire::test(ViewOrder::class, ['record' => $order->getRouteKey()])
+            ->assertActionHidden('settlement');
+    }
 }

@@ -146,6 +146,25 @@ class OrderFlowTest extends TestCase
         $this->get("/demo-pay/{$inv->external_id}?t={$order->token}")->assertNotFound();
     }
 
+    public function test_off_mode_closes_online_ordering(): void
+    {
+        // Order dibuat saat mode demo, lalu website dinyalakan dengan PAYMENT_MODE=off.
+        $this->post('/order', $this->form());
+        $order = Order::first();
+        $inv = $order->invoices()->first();
+        config(['payment.mode' => 'off']);
+
+        $this->get('/order?paket=growth')->assertOk()
+            ->assertSee('Pemesanan online segera dibuka')->assertSee('js-wa', false)
+            ->assertDontSee('orderForm', false)->assertDontSee('MODE DEMO')->assertDontSee('diproses aman oleh Xendit');
+        $this->post('/order', $this->form(['email' => 'lain@contoh.com']))->assertRedirect(route('order.create'));
+        $this->assertSame(1, Order::count());
+        // Link bayar simulasi tidak boleh bisa dipakai saat website publik.
+        $this->get("/demo-pay/{$inv->external_id}?t={$order->token}")->assertNotFound();
+        $this->post("/demo-pay/{$inv->external_id}?t={$order->token}", ['method' => 'QRIS'])->assertNotFound();
+        $this->assertSame(PaymentStatus::Pending, $order->fresh()->status);
+    }
+
     public function test_order_rate_limit(): void
     {
         for ($i = 0; $i < 8; $i++) {

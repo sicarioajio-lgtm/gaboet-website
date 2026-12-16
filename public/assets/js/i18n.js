@@ -122,7 +122,7 @@ window.I18N_EN = {
   "faq.2.q": "Do I own the source code?",
   "faq.2.a": "Yes. After final payment, all source code, design assets and documentation are fully handed over to you.",
   "faq.3.q": "How does payment work?",
-  "faq.3.a": "Starter and Growth packages can be ordered online with a 50% down payment (virtual account, QRIS, e-wallet or credit card via Xendit); the balance is paid at handover. Custom projects are paid in milestones (for example 40% – 30% – 30%). International clients can pay by credit card or international bank transfer.",
+  "faq.3.a": "Starter and Growth packages can be ordered online with a 50% down payment (virtual account, QRIS, e-wallet or credit card via Xendit); the balance is paid at handover. Custom projects are paid in milestones (for example 40% – 30% – 30%). International clients can pay by credit card or international bank transfer. If no agreement is reached before work begins, the down payment is refunded in full; once work has started, only 40% of the down payment can be refunded.",
   "faq.4.q": "Do you work with clients outside Indonesia?",
   "faq.4.a": "Absolutely. We are used to remote work, communicate in English and schedule meetings around your time zone.",
   "faq.5.q": "Is there support after the project is finished?",

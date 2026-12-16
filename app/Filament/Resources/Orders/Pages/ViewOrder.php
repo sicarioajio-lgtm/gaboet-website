@@ -99,7 +99,7 @@ class ViewOrder extends ViewRecord
                 ->label('Buat invoice pelunasan')
                 ->icon('heroicon-o-document-plus')
                 ->color('success')
-                ->visible(fn () => $isOwner() && $active() && $this->record->status === PaymentStatus::Paid && $this->record->outstanding() > 0
+                ->visible(fn () => $isOwner() && $active() && ! XenditGateway::isOff() && $this->record->status === PaymentStatus::Paid && $this->record->outstanding() > 0
                     && ! $this->record->invoices()->where('kind', 'pelunasan')->where('status', PaymentStatus::Pending)->exists())
                 ->modalDescription(fn () => 'Invoice dikirim lewat ' . (XenditGateway::isDemo() ? 'simulasi (mode demo)' : 'Xendit') . '. PPN ditambahkan otomatis sesuai order. Bagikan link pembayarannya ke customer.')
                 ->fillForm(fn () => ['dpp' => $this->maxSettlementDpp()])

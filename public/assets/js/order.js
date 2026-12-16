@@ -12,6 +12,9 @@
 
   var EN = {
     skip: "Skip to content", back: "← Back to packages", secure: "Payments are securely processed by Xendit (licensed by Bank Indonesia)",
+    closedT: "Online ordering opens soon", closedLead: "Online payment is being set up. In the meantime, our team handles package orders directly.",
+    closedP: "Contact us on WhatsApp to order the Starter or Growth package. We will send you a formal quotation and down-payment instructions by bank transfer.",
+    closedWa: "Order via WhatsApp", closedBack: "View packages & pricing",
     eyebrow: "Online Order", title: "Order a package & start your project",
     lead: "Pay the down payment online. Our team will contact you within 1 business day for the kick-off and to agree on the final scope.",
     demoNote: "DEMO MODE — payment is simulated, no real money involved.", testNote: "XENDIT TEST MODE — use test payment details, no real money involved.",
@@ -22,7 +25,7 @@
     cID: "Indonesia", cOther: "Outside Indonesia", notes: "Briefly describe what you need (optional)",
     t1: "The down payment is deducted from the total project price. The remaining balance is paid at handover.",
     t2: "Package prices are starting prices. The final price follows the scope agreed at kick-off, before development begins.",
-    t3: "If we cannot agree on the scope, the down payment is refunded in full.",
+    t3: "If no agreement is reached before work begins, the down payment is refunded in full. Once work has started, only 40% of the down payment can be refunded.",
     t4: "Indonesian companies that withhold PPh 23 or need a tax invoice can contact us for a manual invoice.",
     agree: "I have read and agree to the order terms.",
     sum: "Payment summary", pkg: "Package", price: "Package price (from)", dp: "Down payment", payNow: "Pay now",

@@ -86,7 +86,7 @@
       <ul class="terms">
         <li data-t="t1">DP dipotongkan dari total harga proyek. Sisa tagihan dibayar saat serah terima.</li>
         <li data-t="t2">Harga paket adalah harga mulai. Harga final mengikuti ruang lingkup yang disepakati saat kick-off, sebelum pengerjaan dimulai.</li>
-        <li data-t="t3">Bila ruang lingkup tidak tercapai kesepakatan, DP dikembalikan penuh.</li>
+        <li data-t="t3">Bila tidak tercapai kesepakatan sebelum pengerjaan dimulai, DP dikembalikan penuh. Bila pengerjaan sudah dimulai, DP hanya dapat dikembalikan 40%.</li>
         <li data-t="t4">Klien badan usaha yang memotong PPh 23 atau membutuhkan faktur pajak dapat menghubungi kami untuk invoice manual.</li>
       </ul>
       <label class="check">

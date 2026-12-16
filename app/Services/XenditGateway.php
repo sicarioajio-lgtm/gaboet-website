@@ -13,9 +13,18 @@ class XenditGateway
         return config('payment.mode') !== 'xendit';
     }
 
-    /** demo | test | live — ditampilkan di panel admin. */
+    /** PAYMENT_MODE=off: order online ditutup sementara (mis. akun Xendit belum aktif). */
+    public static function isOff(): bool
+    {
+        return config('payment.mode') === 'off';
+    }
+
+    /** off | demo | test | live — ditampilkan di panel admin. */
     public static function environment(): string
     {
+        if (static::isOff()) {
+            return 'off';
+        }
         if (static::isDemo()) {
             return 'demo';
         }

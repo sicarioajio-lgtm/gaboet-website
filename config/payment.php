@@ -5,6 +5,8 @@
  |
  | PAYMENT_MODE=demo    simulasi tanpa Xendit (uji coba, JANGAN dipakai saat online)
  | PAYMENT_MODE=xendit  pembayaran sungguhan lewat Xendit
+ | PAYMENT_MODE=off     order online ditutup; pengunjung diarahkan ke WhatsApp
+ |                      (pakai ini saat website sudah online tapi Xendit belum aktif)
  */
 return [
     'mode' => env('PAYMENT_MODE', 'demo'),

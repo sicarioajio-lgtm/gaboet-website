@@ -106,3 +106,7 @@ fieldset.order-card legend + * { clear: both; }
   .order-card { padding: 20px; }
   .order-hero { padding: 40px 0 100px; }
 }
+
+/* Order online ditutup (PAYMENT_MODE=off) */
+.order-closed { max-width: 720px; padding-top: 32px; padding-bottom: 64px; }
+.order-closed__actions { display: flex; flex-wrap: wrap; gap: 12px; }
