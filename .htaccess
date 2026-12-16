@@ -1,0 +1,40 @@
+# =========================================================
+# Menjalankan Laravel dari subfolder WAMP:
+#   http://localhost/kodenusadigital/
+# Semua permintaan diarahkan ke folder public/, sehingga file
+# rahasia di akar proyek (.env, database, vendor, dll.) TIDAK
+# bisa dibuka dari browser. Di hosting, arahkan document root
+# langsung ke folder public/ (file ini tidak dipakai).
+# =========================================================
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Teruskan header Authorization ke PHP
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Permintaan yang sudah diarahkan (public/… atau index.php di akar) jangan diproses ulang
+    RewriteRule ^public/ - [L]
+    RewriteRule ^index\.php$ - [L]
+
+    # File yang ada di public/ (css, js, gambar, html statis) disajikan langsung
+    RewriteCond %{DOCUMENT_ROOT}/kodenusadigital/public/$1 -f
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # Folder di public/ yang punya index.html (mis. internal/)
+    RewriteCond %{DOCUMENT_ROOT}/kodenusadigital/public/$1/index.html -f
+    RewriteRule ^(.+?)/?$ public/$1/index.html [L]
+
+    # Selain itu → Laravel
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Cadangan bila mod_rewrite mati: tolak semua kecuali index.php
+<IfModule !mod_rewrite.c>
+    Require all denied
+    <Files "index.php">
+        Require all granted
+    </Files>
+</IfModule>
