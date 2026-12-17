@@ -1,173 +1,113 @@
-PANDUAN UPLOAD KE HOSTINGER - GABOET NUSA KODE (gaboet.com)
-==========================================================
-File yang diunggah : gaboet-siap-upload-hosting.zip  (D:\Gaboet Nusa Kode\Upload-Hosting)
-Perkiraan waktu    : 30-45 menit
-Yang disiapkan     : login hPanel Hostinger, password admin & portal (file PASSWORD-BARU di D:\Gaboet Nusa Kode)
+PANDUAN HOSTING - GABOET NUSA KODE (services.gaboet.com)
+=======================================================
+STATUS: sudah online sejak 17-12-2026 di https://services.gaboet.com
+(gaboet.com tetap dipakai Gaboet Store; akun hosting yang sama juga memuat
+website lain, jadi JANGAN mengubah folder selain services.gaboet.com.)
 
-Nama menu hPanel bisa sedikit berbeda dari tulisan di bawah. Gunakan kotak
-pencarian di sidebar hPanel bila menu tidak ketemu.
+Ringkasan pemasangan
+--------------------
+Server SSH   : u656085297@153.92.11.121  port 65002
+               (login dengan kunci SSH "gaboet-deploy-pc-kantor" dari PC kantor,
+                atau Terminal di hPanel > Advanced > SSH Access)
+Folder app   : ~/domains/services.gaboet.com        <- akar aplikasi Laravel
+Folder web   : ~/domains/services.gaboet.com/public_html -> public   (symlink)
+PHP terminal : /opt/alt/php83/usr/bin/php   (perintah "php" biasa masih 8.1!)
+Database     : SQLite, file database/database.sqlite (di luar folder web)
+.env         : APP_ENV=production, APP_DEBUG=false,
+               APP_URL=https://services.gaboet.com, DB_CONNECTION=sqlite,
+               SESSION_SECURE_COOKIE=true, PAYMENT_MODE=off
 
+PENTING: aplikasi harus berada LANGSUNG di folder domain, bukan di subfolder.
+Hostinger membaca public_html lewat jalur symlink, sehingga susunan
+public_html -> subfolder/public membuat website error 500.
 
-TAHAP A - PERSIAPAN DI hPanel (sekali saja)
--------------------------------------------
-A1. Websites > gaboet.com > Dashboard.
-
-A2. Versi PHP: cari "PHP Configuration" > pilih PHP 8.3 (atau lebih baru) > Simpan.
-    Di tab "PHP Extensions" pastikan aktif: intl, mbstring, pdo_mysql, curl,
-    fileinfo, openssl (biasanya sudah aktif).
-
-A3. Database: cari "MySQL Databases" (Databases > Management) > buat baru:
-       nama database : gaboet
-       nama user     : gaboet
-       password      : buat yang kuat (min. 12 karakter)
-    hPanel menambahkan awalan, mis. u123456789_gaboet. CATAT nama database,
-    nama user, dan password lengkapnya.
-
-A4. SSH: cari "SSH Access" > aktifkan. Catat IP, Port (biasanya 65002),
-    dan Username. Atur password SSH di halaman itu bila diminta.
-    (SSH tersedia di paket Premium/Business. Bila paket Anda tidak punya SSH,
-     lihat RENCANA B di bawah.)
-
-A5. SSL: cari "SSL" > pastikan SSL untuk gaboet.com berstatus Aktif.
+Singkatan di bawah:  PHP = /opt/alt/php83/usr/bin/php
 
 
-TAHAP B - UNGGAH FILE
----------------------
-B1. Buka "File Manager". Masuk ke folder:  domains/gaboet.com
-    (satu tingkat DI ATAS folder public_html, BUKAN di dalamnya).
-B2. Upload gaboet-siap-upload-hosting.zip ke folder itu.
-B3. Klik kanan ZIP > Extract. Hasilnya folder baru bernama:  gaboet
-    Struktur akhir:
-       domains/gaboet.com/gaboet/        <- aplikasi (aman, di luar web)
-       domains/gaboet.com/public_html/   <- folder web bawaan Hostinger
-B4. ZIP boleh dihapus setelah diekstrak.
+MEMPERBARUI WEBSITE (setelah ada perubahan di PC)
+-------------------------------------------------
+1. Kirim file yang berubah ke folder yang sama di server (scp / File Manager).
+2. Di terminal server:
+       cd ~/domains/services.gaboet.com
+       PHP artisan migrate --force        (bila ada tabel baru)
+       PHP artisan optimize
+3. Cek https://services.gaboet.com (tekan Ctrl+F5 bila tampilan lama).
+
+Setiap kali .env diubah, jalankan lagi:  PHP artisan optimize
 
 
-TAHAP C - PERINTAH DI TERMINAL (SSH)
-------------------------------------
-Buka Terminal di komputer (PowerShell/Command Prompt), lalu:
-
-    ssh -p 65002 USERNAME@IP_SERVER
-
-(ganti USERNAME, IP_SERVER, dan port sesuai Tahap A4)
-Setelah masuk, jalankan satu per satu:
-
-    cd ~/domains/gaboet.com
-    php -v
-        -> harus menampilkan 8.3 atau lebih baru. Bila lebih rendah, ulangi A2
-           lalu keluar dan login SSH lagi.
-
-    mv public_html public_html_lama
-    ln -s gaboet/public public_html
-        -> sekarang gaboet.com langsung membuka folder aplikasi yang aman.
-
-    cd gaboet
-    cp .env.example .env
-
-Lanjut ke TAHAP D untuk mengisi .env, lalu kembali ke sini:
-
-    php artisan key:generate --force
-    php artisan migrate --force
-        -> membuat tabel + paket Starter/Growth.
-    php artisan admin:owner
-        -> Nama  : Owner Gaboet Nusa Kode
-           Email : owner@gaboet.com
-           Password: pakai password ADMIN dari file PASSWORD-BARU (ketikan
-                     tidak tampil di layar, itu normal)
-    php artisan optimize
-    chmod -R 775 storage bootstrap/cache
+AKUN ADMIN
+----------
+Login   : https://services.gaboet.com/admin  (owner@gaboet.com)
+Ganti / reset password owner:
+       cd ~/domains/services.gaboet.com && PHP artisan admin:owner
+       (isi nama, email owner@gaboet.com, password baru; ketikan tidak tampil)
 
 
-TAHAP D - ISI FILE .env
------------------------
-Buka file  domains/gaboet.com/gaboet/.env  lewat File Manager (aktifkan
-"Show hidden files" bila tidak terlihat) > Edit. Ubah baris-baris berikut
-(tambahkan di bagian bawah bila barisnya belum ada), biarkan baris lain apa adanya:
-
-    APP_ENV=production
-    APP_DEBUG=false
-    APP_URL=https://gaboet.com
-    LOG_LEVEL=error
-
-    DB_CONNECTION=mysql
-    DB_HOST=localhost
-    DB_PORT=3306
-    DB_DATABASE=u123456789_gaboet        <- dari Tahap A3
-    DB_USERNAME=u123456789_gaboet        <- dari Tahap A3
-    DB_PASSWORD=password-database-anda   <- dari Tahap A3
-
-    SESSION_SECURE_COOKIE=true
-
-    PAYMENT_MODE=off
-        -> WAJIB "off" selama akun Xendit belum aktif. Halaman order akan
-           mengarahkan pengunjung ke WhatsApp. JANGAN pakai "demo" di website
-           online: di mode demo siapa pun bisa membuat order "lunas" palsu.
-
-Email notifikasi (boleh diisi belakangan):
+EMAIL NOTIFIKASI (boleh diisi belakangan)
+-----------------------------------------
+Tambahkan di .env (Anda sendiri yang mengisi, jangan kirim lewat chat):
     MAIL_MAILER=smtp
     MAIL_HOST=smtp.gmail.com
     MAIL_PORT=587
     MAIL_USERNAME=gaboetnusakode@gmail.com
     MAIL_PASSWORD=App-Password-16-huruf-dari-Google   (BUKAN password Gmail)
     MAIL_FROM_ADDRESS="gaboetnusakode@gmail.com"
-
-    Cara membuat App Password: akun Google gaboetnusakode@gmail.com >
-    Keamanan > aktifkan Verifikasi 2 Langkah > App passwords > buat baru.
-
-Simpan file. Setiap kali .env diubah setelah online, jalankan lagi:
-    php artisan optimize
-
-
-TAHAP E - PERIKSA SETELAH ONLINE
---------------------------------
-[ ] https://gaboet.com                 -> halaman depan tampil, ada gembok (HTTPS)
-[ ] https://gaboet.com/order           -> "Pemesanan online segera dibuka" + tombol WhatsApp
-[ ] https://gaboet.com/admin           -> login owner@gaboet.com berhasil
-[ ] Admin > Pengaturan                 -> Mode: NONAKTIF; isi email notifikasi
-                                          gaboetnusakode@gmail.com > Simpan
-[ ] https://gaboet.com/internal/       -> portal terbuka dengan password PORTAL
-[ ] https://gaboet.com/.env            -> HARUS "404 Not Found" (bukan isi file)
-[ ] https://gaboet.com/company-profile/Company-Profile-Gaboet-Nusa-Kode.pdf -> PDF terbuka
-[ ] Tombol WhatsApp di website membuka chat ke 0821-1956-5897
-Bila semua centang, folder public_html_lama boleh dihapus.
-
-Opsional: daftarkan https://gaboet.com/sitemap.xml di Google Search Console.
+Cara membuat App Password: akun Google gaboetnusakode@gmail.com > Keamanan >
+aktifkan Verifikasi 2 Langkah > App passwords > buat baru.
+Lalu: PHP artisan optimize
 
 
 SAAT AKUN XENDIT SUDAH AKTIF
 ----------------------------
 1. Dashboard Xendit > Settings > API Keys > buat Secret Key (izin Money-in: Write).
 2. Dashboard Xendit > Settings > Webhooks > Invoice paid:
-      https://gaboet.com/webhooks/xendit
+      https://services.gaboet.com/webhooks/xendit
    Salin "Verification token".
 3. Di .env:
       PAYMENT_MODE=xendit
       XENDIT_SECRET_KEY=xnd_production_...      (uji dulu dengan xnd_development_...)
       XENDIT_CALLBACK_TOKEN=token-dari-langkah-2
-4. php artisan optimize
+4. PHP artisan optimize
 5. Admin > Pengaturan harus menampilkan Mode: LIVE.
+JANGAN pernah memakai PAYMENT_MODE=demo di website online: di mode demo
+siapa pun bisa membuat order "lunas" palsu.
 
 
-RENCANA B - BILA SYMLINK TIDAK BERFUNGSI
-----------------------------------------
-Bila setelah langkah "ln -s" website menampilkan error 403/404, kembalikan
-folder lama (rm public_html && mv public_html_lama public_html), lalu salin
-SELURUH ISI folder gaboet ke dalam public_html (termasuk file .htaccess).
-File .htaccess di akar proyek sudah memblokir .env, vendor, database, storage.
-Perintah Tahap C dijalankan di dalam folder public_html.
+CADANGAN DATA ONLINE
+--------------------
+Seluruh data order ada di satu file: database/database.sqlite.
+Unduh file itu secara berkala (File Manager atau scp) sebagai cadangan,
+selain backup otomatis Hostinger.
 
-RENCANA C - BILA PAKET TIDAK PUNYA SSH
---------------------------------------
-Hubungi live chat Hostinger dan minta bantuan menjalankan perintah Tahap C,
-atau upgrade ke paket yang memiliki SSH. Perintah artisan (key:generate,
-migrate, admin:owner) wajib dijalankan sekali agar database dan akun admin
-terbentuk.
+
+PEMERIKSAAN BERKALA
+-------------------
+[ ] https://services.gaboet.com          -> halaman depan tampil, ada gembok (HTTPS)
+[ ] https://services.gaboet.com/order    -> "Pemesanan online segera dibuka" + WhatsApp
+[ ] https://services.gaboet.com/admin    -> login owner berhasil
+[ ] https://services.gaboet.com/.env     -> HARUS 403/404 (bukan isi file)
+[ ] https://services.gaboet.com/internal/ -> portal terbuka dengan password PORTAL
+
+
+MEMASANG ULANG DARI NOL (bila suatu saat diperlukan)
+----------------------------------------------------
+1. hPanel: buat website/subdomain, PHP 8.3+, aktifkan SSH, pasang kunci SSH.
+2. Ekstrak isi aplikasi LANGSUNG ke ~/domains/NAMA-DOMAIN/ (bukan subfolder).
+3. cd ~/domains/NAMA-DOMAIN
+   mv public_html public_html_lama && ln -s public public_html
+   cp .env.example .env      lalu isi nilai seperti "Ringkasan" di atas
+   touch database/database.sqlite
+   PHP artisan key:generate --force
+   PHP artisan migrate --force
+   PHP artisan admin:owner
+   PHP artisan optimize
+   chmod -R 775 storage bootstrap/cache
 
 
 KEAMANAN
 --------
-- Jangan pernah mengirim password database, SSH, Gmail, atau kunci Xendit
-  lewat chat/grup. Isi sendiri langsung di .env.
-- File .env, folder vendor/, database/, storage/ tidak bisa dibuka dari browser
-  (sudah diblokir), baik dengan symlink (Tahap C) maupun Rencana B.
-  Selalu cek Tahap E: https://gaboet.com/.env harus "404 Not Found".
+- Jangan pernah mengirim password admin, SSH, Gmail, atau kunci Xendit lewat
+  chat/grup. Isi sendiri langsung di .env.
+- Kunci SSH PC kantor bisa dicabut kapan saja di hPanel > SSH Access > SSH Keys.
+- Folder INTERNAL (daftar harga, HPP) tidak pernah diunggah ke hosting.

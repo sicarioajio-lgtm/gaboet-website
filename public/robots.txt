@@ -4,4 +4,4 @@ Disallow: /internal/
 Disallow: /order/
 Disallow: /demo-pay/
 Disallow: /webhooks/
-Sitemap: https://gaboet.com/sitemap.xml
+Sitemap: https://services.gaboet.com/sitemap.xml

@@ -118,7 +118,7 @@ App Password bersifat rahasia — simpan hanya di `.env`, jangan di-commit atau 
    `public/index.html`, dan company profile. Email kontak: `gaboetnusakode@gmail.com`.
    Agar email notifikasi bisa terkirim dari alamat Gmail ini, pakai SMTP Gmail dengan *App Password*
    (lihat bagian "Email notifikasi (Gmail)").
-2. **Domain** — sudah diisi `https://gaboet.com/` (`public/index.html`, `public/sitemap.xml`, `public/robots.txt`).
+2. **Domain** — sudah diisi `https://services.gaboet.com/` (online sejak 17-12-2026) (`public/index.html`, `public/sitemap.xml`, `public/robots.txt`).
 3. **Harga di halaman depan** — teks harga di `public/index.html` tidak otomatis mengikuti
    menu *Paket & Harga* di admin; ubah keduanya bila harga berubah. Teks "DP 50%" di FAQ juga.
 4. **Ketentuan order** — sudah diputuskan (16-12-2026): DP kembali penuh bila tidak ada kesepakatan
