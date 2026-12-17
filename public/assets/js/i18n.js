@@ -152,6 +152,7 @@ window.I18N_EN = {
 
   "footer.tag": "A technology partner for growing businesses — from Indonesia to the world.",
   "footer.company": "Company",
+  "footer.guide": "Customer Guide",
   "footer.contact": "Contact",
   "footer.rights": "All rights reserved.",
   "footer.top": "Back to top ↑"

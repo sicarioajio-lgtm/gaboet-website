@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panduan Pelanggan — Gaboet Nusa Kode</title>
+  <meta name="description" content="Panduan memesan layanan Gaboet Nusa Kode: memilih paket, konsultasi gratis, membayar DP, memantau status proyek, dan pelunasan.">
+  <link rel="canonical" href="https://gaboet.com/panduan.html">
+  <meta property="og:title" content="Panduan Pelanggan — Gaboet Nusa Kode">
+  <meta property="og:description" content="Cara memesan, membayar DP, dan memantau proyek Anda bersama Gaboet Nusa Kode.">
+  <meta property="og:url" content="https://gaboet.com/panduan.html">
+  <meta property="og:image" content="https://gaboet.com/assets/img/og-image.png">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/order.css?v=2">
+  <style>
+    .guide { display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: start; margin-top: -80px; position: relative; z-index: 2; padding-bottom: 80px; }
+    .toc { position: sticky; top: calc(var(--header-h) + 20px); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .toc h2 { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; counter-reset: t; }
+    .toc li { counter-increment: t; }
+    .toc a { display: flex; gap: 10px; padding: 7px 8px; border-radius: 10px; font-size: .9rem; font-weight: 600; color: var(--ink-2); }
+    .toc a::before { content: counter(t); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-alt); color: var(--brand); font-size: .75rem; display: grid; place-items: center; }
+    .toc a:hover { background: var(--bg-alt); color: var(--brand); }
+    .g-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); margin-bottom: 24px; }
+    .g-card h2 { font-size: 1.45rem; font-weight: 800; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .g-card h2 .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--grad); color: #fff; font-size: .95rem; display: grid; place-items: center; }
+    .g-card h3 { font-size: 1.02rem; font-weight: 700; margin: 20px 0 8px; }
+    .g-card p, .g-card li { color: var(--ink-2); line-height: 1.7; }
+    .g-card p + p { margin-top: 10px; }
+    .g-card ul, .g-card ol.steps { padding-left: 22px; margin: 10px 0; display: grid; gap: 6px; }
+    .g-card ul { list-style: disc; }
+    .g-card ol.steps { list-style: decimal; }
+    .g-card ol.steps li::marker { font-weight: 700; color: var(--brand); }
+    .g-card strong { color: var(--ink); }
+    .shot { margin: 18px 0 6px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 12px 30px -18px rgba(15,23,42,.35); }
+    .shot img { display: block; width: 100%; height: auto; }
+    .cap { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+    .tip { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: #eef2ff; border: 1px solid #c7d2fe; color: #312e81; font-size: .93rem; line-height: 1.6; }
+    .tip--warn { background: #fff7ed; border-color: #fed7aa; color: #7c2d12; }
+    .stages { display: grid; gap: 8px; margin-top: 12px; }
+    .stage { display: grid; grid-template-columns: 34px 190px 1fr; gap: 12px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: .93rem; }
+    .stage b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-alt); color: var(--brand); font-size: .8rem; }
+    .stage span:nth-child(2) { font-weight: 700; color: var(--ink); }
+    .stage span:last-child { color: var(--ink-2); }
+    .pay-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+    .pay-grid div { border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: .88rem; color: var(--ink-2); }
+    .pay-grid b { display: block; color: var(--ink); margin-bottom: 2px; }
+    .cta { background: var(--dark); color: #fff; border-radius: var(--radius); padding: 32px; display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .cta h2 { font-size: 1.35rem; font-weight: 800; }
+    .cta p { color: rgba(255,255,255,.72); margin-top: 4px; }
+    .cta .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cta .btn--ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
+    .g-foot { text-align: center; color: var(--muted); font-size: .85rem; padding: 0 0 40px; }
+    html[data-lang="en"] .t-id, html[data-lang="id"] .t-en { display: none !important; }
+    @media (max-width: 900px) {
+      .guide { grid-template-columns: 1fr; margin-top: -70px; }
+      .toc { position: static; }
+      .g-card { padding: 22px; }
+      .stage { grid-template-columns: 30px 1fr; }
+      .stage span:last-child { grid-column: 2; }
+      .pay-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body class="order-page">
+  <a class="skip-link" href="#main"><span class="t-id">Lewati ke konten</span><span class="t-en">Skip to content</span></a>
+  <header class="header is-scrolled">
+    <div class="container header__inner">
+      <a href="./" class="logo" aria-label="Gaboet Nusa Kode — Beranda">
+        <span class="logo__mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="logo__text"><span class="logo__name">GABOET</span><span class="logo__sub">NUSA KODE</span><span class="logo__tag">TECH &amp; INNOVATION</span></span>
+      </a>
+      <div class="header__actions order-head">
+        <a href="./" class="order-back"><span class="t-id">← Kembali ke beranda</span><span class="t-en">← Back to home</span></a>
+        <div class="lang-switch" role="group" aria-label="Bahasa / Language">
+          <button type="button" class="lang-switch__btn is-active" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="order-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow--light"><span class="t-id">Panduan Pelanggan</span><span class="t-en">Customer Guide</span></span>
+        <h1 class="t-id">Cara bekerja sama dengan Gaboet Nusa Kode</h1>
+        <h1 class="t-en">How to work with Gaboet Nusa Kode</h1>
+        <p class="t-id">Dari memilih paket, konsultasi gratis, membayar DP, sampai memantau proyek Anda. Semua langkahnya ada di sini.</p>
+        <p class="t-en">From choosing a package and a free consultation to paying the down payment and tracking your project, every step is explained here.</p>
+      </div>
+    </section>
+
+    <div class="container guide">
+      <nav class="toc" aria-label="Daftar isi">
+        <h2><span class="t-id">Daftar isi</span><span class="t-en">Contents</span></h2>
+        <ol>
+          <li><a href="#paket"><span class="t-id">Pilih paket</span><span class="t-en">Choose a package</span></a></li>
+          <li><a href="#konsultasi"><span class="t-id">Konsultasi gratis</span><span class="t-en">Free consultation</span></a></li>
+          <li><a href="#pesan"><span class="t-id">Pesan online</span><span class="t-en">Order online</span></a></li>
+          <li><a href="#bayar"><span class="t-id">Bayar DP</span><span class="t-en">Pay the down payment</span></a></li>
+          <li><a href="#status"><span class="t-id">Pantau status</span><span class="t-en">Track your order</span></a></li>
+          <li><a href="#pelunasan"><span class="t-id">Pelunasan</span><span class="t-en">Final payment</span></a></li>
+          <li><a href="#ketentuan"><span class="t-id">Ketentuan penting</span><span class="t-en">Key terms</span></a></li>
+          <li><a href="#bantuan"><span class="t-id">Bantuan</span><span class="t-en">Help</span></a></li>
+        </ol>
+      </nav>
+
+      <div>
+        <!-- 1 -->
+        <section class="g-card" id="paket">
+          <h2><span class="n">1</span><span class="t-id">Pilih paket yang sesuai</span><span class="t-en">Choose the right package</span></h2>
+          <div class="t-id">
+            <p>Buka bagian <strong>Paket</strong> di beranda. Ada tiga titik awal:</p>
+            <ul>
+              <li><strong>Starter</strong>: website company profile atau landing page untuk UMKM dan startup.</li>
+              <li><strong>Growth</strong>: web app atau aplikasi mobile kustom, lengkap dengan dashboard admin.</li>
+              <li><strong>Enterprise</strong>: sistem skala besar, cloud, dan tim dedikasi. Harganya disusun khusus setelah diskusi.</li>
+            </ul>
+            <p>Harga yang tertulis adalah <strong>harga mulai</strong> dan <strong>belum termasuk PPN 11%</strong>. Tombol IDR/USD mengganti mata uang tampilan.</p>
+          </div>
+          <div class="t-en">
+            <p>Open the <strong>Pricing</strong> section on the home page. There are three starting points:</p>
+            <ul>
+              <li><strong>Starter</strong>: a company profile website or landing page for small businesses and startups.</li>
+              <li><strong>Growth</strong>: a custom web app or mobile app, with an admin dashboard.</li>
+              <li><strong>Enterprise</strong>: large-scale systems, cloud and a dedicated team, priced after a discussion.</li>
+            </ul>
+            <p>Listed prices are <strong>starting prices</strong> and <strong>exclude 11% VAT</strong>. The IDR/USD switch changes the display currency.</p>
+          </div>
+          <figure class="shot"><img src="assets/img/panduan/c2-harga.jpg" width="1200" height="949" loading="lazy" alt="Bagian Paket di beranda: Starter, Growth, Enterprise"></figure>
+        </section>
+
+        <!-- 2 -->
+        <section class="g-card" id="konsultasi">
+          <h2><span class="n">2</span><span class="t-id">Konsultasi gratis dulu (disarankan)</span><span class="t-en">Start with a free consultation (recommended)</span></h2>
+          <div class="t-id">
+            <p>Belum yakin paket mana yang cocok? Isi formulir di bagian <strong>Kontak</strong> di beranda:</p>
+            <ol class="steps">
+              <li>Isi nama, email, layanan yang dibutuhkan, perkiraan anggaran, dan cerita singkat proyek Anda.</li>
+              <li>Tekan <strong>Kirim via WhatsApp</strong> atau <strong>Kirim via Email</strong>. Pesan Anda sudah tersusun otomatis, tinggal dikirim.</li>
+              <li>Kami membalas dalam <strong>1×24 jam kerja</strong> dengan pertanyaan lanjutan atau estimasi biaya.</li>
+            </ol>
+          </div>
+          <div class="t-en">
+            <p>Not sure which package fits? Fill in the form in the <strong>Contact</strong> section on the home page:</p>
+            <ol class="steps">
+              <li>Enter your name, email, the service you need, an estimated budget and a short description of your project.</li>
+              <li>Press <strong>Send via WhatsApp</strong> or <strong>Send via Email</strong>. Your message is composed for you; just send it.</li>
+              <li>We reply within <strong>1 business day</strong> with follow-up questions or a cost estimate.</li>
+            </ol>
+          </div>
+          <figure class="shot"><img src="assets/img/panduan/c3-kontak.jpg" width="1200" height="675" loading="lazy" alt="Formulir konsultasi dengan tombol Kirim via WhatsApp dan Email"></figure>
+        </section>
+
+        <!-- 3 -->
+        <section class="g-card" id="pesan">
+          <h2><span class="n">3</span><span class="t-id">Memesan paket secara online</span><span class="t-en">Ordering a package online</span></h2>
+          <div class="t-id">
+            <p>Paket Starter dan Growth bisa dipesan langsung dari website:</p>
+            <ol class="steps">
+              <li>Di bagian Paket, tekan <strong>Pesan Sekarang</strong> pada paket pilihan Anda.</li>
+              <li><strong>Pilih paket</strong>: paket Anda sudah terpilih. Anda masih bisa menggantinya.</li>
+              <li><strong>Data Anda</strong>: isi nama lengkap, email aktif, nomor WhatsApp, perusahaan (opsional), dan lokasi bisnis. Tuliskan juga kebutuhan Anda secara singkat. Catatan ini sangat membantu tim kami.</li>
+              <li><strong>Ketentuan</strong>: baca ketentuan pemesanan, lalu centang persetujuan.</li>
+              <li>Periksa <strong>Ringkasan pembayaran</strong> di sebelah kanan: DP 50% + PPN 11% = jumlah yang dibayar sekarang.</li>
+              <li>Tekan <strong>Lanjut ke pembayaran</strong>.</li>
+            </ol>
+            <div class="tip">Pastikan email dan nomor WhatsApp benar. Konfirmasi pembayaran dan link status order dikirim ke email tersebut, dan tim kami menghubungi Anda lewat WhatsApp.</div>
+          </div>
+          <div class="t-en">
+            <p>The Starter and Growth packages can be ordered directly on the website:</p>
+            <ol class="steps">
+              <li>In the Pricing section, press <strong>Order Now</strong> on the package you want.</li>
+              <li><strong>Choose a package</strong>: your package is already selected, and you can still switch it.</li>
+              <li><strong>Your details</strong>: enter your full name, a valid email, your WhatsApp number, your company (optional) and your business location. Briefly describe what you need; it helps our team a lot.</li>
+              <li><strong>Terms</strong>: read the ordering terms and tick the agreement box.</li>
+              <li>Check the <strong>Payment summary</strong> on the right: 50% down payment + VAT = the amount you pay now.</li>
+              <li>Press <strong>Continue to payment</strong>.</li>
+            </ol>
+            <div class="tip">Double-check your email and WhatsApp number. The payment confirmation and your order-status link are sent to that email, and our team contacts you on WhatsApp.</div>
+          </div>
+          <figure class="shot"><img src="assets/img/panduan/c4-order.jpg" width="1200" height="1362" loading="lazy" alt="Halaman pemesanan: pilih paket, data Anda, ketentuan, dan ringkasan pembayaran"></figure>
+          <p class="cap t-id">Contoh pengisian halaman pemesanan. Data pada gambar hanya contoh.</p>
+          <p class="cap t-en">An example of a filled-in order page. The data shown is sample data.</p>
+        </section>
+
+        <!-- 4 -->
+        <section class="g-card" id="bayar">
+          <h2><span class="n">4</span><span class="t-id">Membayar DP</span><span class="t-en">Paying the down payment</span></h2>
+          <div class="t-id">
+            <p>Anda diarahkan ke halaman pembayaran aman <strong>Xendit</strong>, payment gateway berizin Bank Indonesia. Pilih salah satu metode:</p>
+          </div>
+          <div class="t-en">
+            <p>You are taken to the secure <strong>Xendit</strong> payment page (a payment gateway licensed by Bank Indonesia). Choose a method:</p>
+          </div>
+          <div class="pay-grid">
+            <div><b>Virtual Account</b><span class="t-id">Transfer dari bank Anda</span><span class="t-en">Transfer from your bank</span></div>
+            <div><b>QRIS</b><span class="t-id">Scan dari aplikasi bank / e-wallet</span><span class="t-en">Scan with any banking / e-wallet app</span></div>
+            <div><b>E-wallet</b>OVO · DANA · ShopeePay</div>
+            <div><b><span class="t-id">Kartu kredit</span><span class="t-en">Credit card</span></b>Visa · Mastercard</div>
+          </div>
+          <div class="t-id">
+            <ul>
+              <li>Link pembayaran berlaku <strong>72 jam</strong>. Tagihan dalam Rupiah (IDR).</li>
+              <li>Setelah membayar, Anda otomatis kembali ke <strong>halaman status order</strong> dan menerima <strong>email konfirmasi</strong>.</li>
+              <li>Tim kami menghubungi Anda dalam <strong>1×24 jam kerja</strong> untuk menjadwalkan kick-off.</li>
+            </ul>
+            <div class="tip tip--warn">Kami <strong>tidak pernah</strong> meminta transfer ke rekening pribadi, dan tidak pernah meminta kode OTP atau PIN Anda. Pembayaran online hanya lewat halaman Xendit. Untuk pembayaran manual, kami mengirim invoice resmi atas nama Gaboet Nusa Kode.</div>
+          </div>
+          <div class="t-en">
+            <ul>
+              <li>The payment link is valid for <strong>72 hours</strong>. Invoices are in Indonesian Rupiah (IDR).</li>
+              <li>After paying, you return automatically to your <strong>order status page</strong> and receive a <strong>confirmation email</strong>.</li>
+              <li>Our team contacts you within <strong>1 business day</strong> to schedule the kick-off.</li>
+            </ul>
+            <div class="tip tip--warn">We <strong>never</strong> ask you to transfer to a personal account, and never ask for your OTP or PIN. Online payments go only through the Xendit page. For manual payments, we send an official invoice in the name of Gaboet Nusa Kode.</div>
+          </div>
+        </section>
+
+        <!-- 5 -->
+        <section class="g-card" id="status">
+          <h2><span class="n">5</span><span class="t-id">Memantau status order</span><span class="t-en">Tracking your order</span></h2>
+          <div class="t-id">
+            <p>Halaman status menampilkan kode order, progres proyek, dan ringkasan pembayaran. Link-nya ada di email konfirmasi. <strong>Simpan link ini</strong>: link tersebut bersifat pribadi, jadi jangan dibagikan ke orang lain. Tahapan proyek Anda:</p>
+          </div>
+          <div class="t-en">
+            <p>The status page shows your order code, project progress and a payment summary. The link is in your confirmation email. <strong>Keep this link</strong>: it is private, so don't share it. Your project goes through these stages:</p>
+          </div>
+          <div class="stages">
+            <div class="stage"><b>1</b><span><span class="t-id">Menunggu DP</span><span class="t-en">Awaiting down payment</span></span><span><span class="t-id">Order dibuat, pembayaran DP belum diterima.</span><span class="t-en">Order created; the down payment has not been received yet.</span></span></div>
+            <div class="stage"><b>2</b><span><span class="t-id">DP diterima</span><span class="t-en">Down payment received</span></span><span><span class="t-id">Pembayaran masuk. Kami segera menghubungi Anda.</span><span class="t-en">Payment received; we will contact you shortly.</span></span></div>
+            <div class="stage"><b>3</b><span><span class="t-id">Kick-off &amp; ruang lingkup</span><span class="t-en">Kick-off &amp; scope</span></span><span><span class="t-id">Rapat awal: fitur, jadwal, dan harga final disepakati.</span><span class="t-en">First meeting: features, timeline and final price are agreed.</span></span></div>
+            <div class="stage"><b>4</b><span><span class="t-id">Pengerjaan</span><span class="t-en">In development</span></span><span><span class="t-id">Tim mendesain dan membangun, dengan laporan progres rutin.</span><span class="t-en">The team designs and builds, with regular progress updates.</span></span></div>
+            <div class="stage"><b>5</b><span><span class="t-id">Review klien</span><span class="t-en">Client review</span></span><span><span class="t-id">Anda mencoba hasilnya dan memberi masukan.</span><span class="t-en">You try the result and give feedback.</span></span></div>
+            <div class="stage"><b>6</b><span><span class="t-id">Serah terima</span><span class="t-en">Handover</span></span><span><span class="t-id">Produk diserahkan, beserta akses dan dokumentasi.</span><span class="t-en">The product is handed over with access and documentation.</span></span></div>
+            <div class="stage"><b>7</b><span><span class="t-id">Selesai</span><span class="t-en">Completed</span></span><span><span class="t-id">Proyek selesai. Masa garansi berjalan.</span><span class="t-en">Project complete; the warranty period begins.</span></span></div>
+          </div>
+          <figure class="shot"><img src="assets/img/panduan/c5-status.jpg" width="1200" height="1090" loading="lazy" alt="Halaman status order dengan progres proyek dan ringkasan pembayaran"></figure>
+        </section>
+
+        <!-- 6 -->
+        <section class="g-card" id="pelunasan">
+          <h2><span class="n">6</span><span class="t-id">Pelunasan</span><span class="t-en">Final payment</span></h2>
+          <div class="t-id">
+            <ul>
+              <li>DP <strong>dipotongkan</strong> dari total harga proyek.</li>
+              <li>Sisa tagihan dihitung dari <strong>harga final</strong> yang disepakati saat kick-off, ditambah PPN.</li>
+              <li>Menjelang serah terima, kami mengirim <strong>invoice pelunasan</strong>. Tombol bayarnya juga muncul di halaman status order Anda.</li>
+              <li>Setelah lunas, status pembayaran di halaman status langsung diperbarui.</li>
+            </ul>
+          </div>
+          <div class="t-en">
+            <ul>
+              <li>The down payment is <strong>deducted</strong> from the total project price.</li>
+              <li>The remaining balance is based on the <strong>final price</strong> agreed at kick-off, plus VAT.</li>
+              <li>Before handover we send a <strong>final invoice</strong>. Its payment button also appears on your order status page.</li>
+              <li>Once paid, the payment status on your order page updates right away.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 7 -->
+        <section class="g-card" id="ketentuan">
+          <h2><span class="n">7</span><span class="t-id">Ketentuan penting</span><span class="t-en">Key terms</span></h2>
+          <div class="t-id">
+            <ul>
+              <li><strong>Harga mulai:</strong> harga paket adalah titik awal. Harga final mengikuti ruang lingkup yang disepakati sebelum pengerjaan dimulai.</li>
+              <li><strong>Pengembalian DP:</strong> bila tidak tercapai kesepakatan sebelum pengerjaan dimulai, DP dikembalikan penuh. Bila pengerjaan sudah dimulai, DP hanya dapat dikembalikan 40%.</li>
+              <li><strong>Pajak:</strong> seluruh harga belum termasuk PPN 11%. Klien badan usaha yang memotong PPh 23 atau membutuhkan faktur pajak dapat meminta invoice manual.</li>
+              <li><strong>Klien luar negeri:</strong> pilih "Luar negeri" pada lokasi bisnis. Tagihan tetap dalam Rupiah dan dapat dibayar dengan kartu kredit.</li>
+            </ul>
+          </div>
+          <div class="t-en">
+            <ul>
+              <li><strong>Starting price:</strong> package prices are a starting point. The final price follows the scope agreed before work begins.</li>
+              <li><strong>Down-payment refund:</strong> if no agreement is reached before work starts, the down payment is refunded in full. Once work has started, only 40% of the down payment can be refunded.</li>
+              <li><strong>Tax:</strong> all prices exclude 11% Indonesian VAT. Business clients who withhold income tax (PPh 23) or need a tax invoice can request a manual invoice.</li>
+              <li><strong>International clients:</strong> choose "Outside Indonesia" as your business location. Invoices are in IDR and can be paid by credit card.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 8 -->
+        <section class="g-card" id="bantuan">
+          <h2><span class="n">8</span><span class="t-id">Bantuan &amp; pertanyaan umum</span><span class="t-en">Help &amp; common questions</span></h2>
+          <div class="t-id">
+            <h3>Halaman order menampilkan "Pemesanan online segera dibuka"</h3>
+            <p>Artinya pembayaran online sedang kami siapkan. Tekan <strong>Pesan via WhatsApp</strong>. Kami kirimkan penawaran resmi dan instruksi pembayaran DP melalui transfer bank.</p>
+            <h3>Link status order saya hilang</h3>
+            <p>Cari email konfirmasi dari kami (periksa juga folder Spam), atau hubungi kami via WhatsApp dengan menyebutkan kode order (diawali <strong>GNK-</strong>).</p>
+            <h3>Link pembayaran kedaluwarsa sebelum saya membayar</h3>
+            <p>Hubungi kami via WhatsApp. Kami bantu membuat tagihan baru.</p>
+            <h3>Saya butuh fitur di luar paket</h3>
+            <p>Tuliskan di catatan kebutuhan saat memesan, atau konsultasikan dulu. Semuanya dibahas dan disepakati saat kick-off, sebelum pengerjaan dimulai.</p>
+          </div>
+          <div class="t-en">
+            <h3>The order page says "Online ordering opens soon"</h3>
+            <p>Online payment is being set up. Press <strong>Order via WhatsApp</strong> and we will send an official quotation and bank-transfer instructions for the down payment.</p>
+            <h3>I lost my order status link</h3>
+            <p>Look for our confirmation email (check your Spam folder too), or contact us on WhatsApp with your order code (it starts with <strong>GNK-</strong>).</p>
+            <h3>My payment link expired before I paid</h3>
+            <p>Contact us on WhatsApp and we will issue a new invoice.</p>
+            <h3>I need features beyond the package</h3>
+            <p>Write them in the notes when ordering, or consult us first. Everything is discussed and agreed at kick-off, before work begins.</p>
+          </div>
+        </section>
+
+        <div class="cta">
+          <div>
+            <h2 class="t-id">Siap memulai proyek Anda?</h2><h2 class="t-en">Ready to start your project?</h2>
+            <p class="t-id">WhatsApp +62 821-1956-5897 · gaboetnusakode@gmail.com</p><p class="t-en">WhatsApp +62 821-1956-5897 · gaboetnusakode@gmail.com</p>
+          </div>
+          <div class="btns">
+            <a href="./#harga" class="btn btn--primary"><span class="t-id">Lihat paket</span><span class="t-en">See packages</span></a>
+            <a href="https://wa.me/6282119565897" target="_blank" rel="noopener" class="btn btn--ghost"><span class="t-id">Chat WhatsApp</span><span class="t-en">Chat on WhatsApp</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="g-foot">© <span id="year">2026</span> Gaboet Nusa Kode</p>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement, btns = document.querySelectorAll(".lang-switch__btn");
+      function setLang(l) {
+        root.setAttribute("data-lang", l); root.lang = l;
+        btns.forEach(function (b) { var on = b.dataset.lang === l; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on); });
+        document.title = l === "en" ? "Customer Guide — Gaboet Nusa Kode" : "Panduan Pelanggan — Gaboet Nusa Kode";
+        try { localStorage.setItem("lang", l); } catch (e) {}
+      }
+      btns.forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); }); });
+      var stored = null; try { stored = localStorage.getItem("lang"); } catch (e) {}
+      var q = new URLSearchParams(location.search).get("lang");
+      setLang(q || stored || ((navigator.language || "").toLowerCase().indexOf("id") !== 0 ? "en" : "id"));
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
