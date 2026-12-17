@@ -18,7 +18,7 @@
   var top = $("#kit-top");
   if (top) {
     top.className = "topbar";
-    top.innerHTML = '<div class="topbar__in"><a class="logo" href="' + root + 'index.html"><span class="logo__mark">&lt;/&gt;</span>Gaboet Nusa <b>Kode</b></a>' +
+    top.innerHTML = '<div class="topbar__in"><a class="logo" href="' + root + 'index.html"><span class="logo__mark">&lt;/&gt;</span><span class="logo__text"><span class="logo__name">GABOET</span><span class="logo__sub">NUSA KODE</span><span class="logo__tag">TECH &amp; INNOVATION</span></span></a>' +
       '<span class="badge-int">Internal</span><nav class="tabs" aria-label="Menu portal">' +
       '<a href="' + root + 'index.html">Simulasi Harga &amp; Nego</a>' +
       '<a href="' + root + 'demo-minimarket.html">Demo Sistem Minimarket</a>' +

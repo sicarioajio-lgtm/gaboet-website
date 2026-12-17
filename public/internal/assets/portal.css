@@ -19,8 +19,8 @@ button, input, select { font: inherit; color: inherit; }
 .topbar { position: sticky; top: 0; z-index: 20; background: var(--dark); color: #fff; }
 .topbar__in { max-width: 1280px; margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; gap: 18px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: #fff; text-decoration: none; }
-.logo__mark { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--grad); font-size: .72rem; font-weight: 800; }
-.logo b { color: #a5b4fc; }
+.logo__mark { width: 46px; height: 29px; flex: none; display: block; background: url("../../assets/img/logo-gaboet.png") center / contain no-repeat; font-size: 0; color: transparent; }
+.logo__text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; text-transform: uppercase; font-family: "Montserrat", "Plus Jakarta Sans", sans-serif; } .logo__name { font-weight: 700; font-size: 1.3em; letter-spacing: .025em; } .logo__sub { font-weight: 600; font-size: .82em; letter-spacing: .07em; margin-top: .14em; } .logo__tag { font-weight: 500; font-size: .46em; letter-spacing: .1em; margin-top: .45em; opacity: .85; } .logo__text { font-size: 14px; color: inherit; }
 .badge-int { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; background: rgba(239,68,68,.18); color: #fecaca; padding: 4px 10px; border-radius: 999px; }
 .tabs { display: flex; gap: 4px; margin-left: 12px; }
 .tabs a { color: rgba(255,255,255,.7); text-decoration: none; padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: .92rem; }
@@ -75,7 +75,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .login::after { width: 420px; height: 420px; background: #0891b2; bottom: -160px; right: -100px; }
 .login__box { position: relative; z-index: 1; width: min(420px, 100%); background: #fff; border-radius: 20px; padding: 32px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); }
 .login__box .logo { color: var(--ink); margin-bottom: 18px; }
-.login__box .logo b { color: #8b5cf6; }
+.login__box .logo__text { color: #14234b; }
 .login__box h1 { font-size: 1.35rem; margin: 0 0 6px; }
 .login__box p { margin: 0 0 20px; color: var(--muted); font-size: .92rem; }
 .login__err { color: var(--bad); font-size: .88rem; min-height: 1.3em; margin: 10px 0 0; }

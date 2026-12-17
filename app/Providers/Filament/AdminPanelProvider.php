@@ -28,6 +28,8 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->profile(isSimple: false)
             ->brandName('Gaboet Nusa Kode')
+            ->brandLogo(fn () => view('filament.brand'))
+            ->brandLogoHeight('2.4rem')
             ->favicon(asset('assets/img/favicon.svg'))
             ->colors([
                 'primary' => Color::Indigo,
